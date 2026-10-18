@@ -241,7 +241,7 @@ def tim_ten_biet(cac_cau):
                 if _ten_hop_le(ten_name):
                     ten.add(ten_name)
 
-    return sorted(ten, key=len, reverse=True)
+    return sorted(ten, key=lambda ten_hat: (-len(ten_hat), ten_hat))
 
 
 def lay_ten_nguoi_phan_anh(van_ban, ten_biet):
