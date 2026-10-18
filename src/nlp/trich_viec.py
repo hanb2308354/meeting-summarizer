@@ -409,6 +409,9 @@ MAU_TACH_CAU = r"(?<=[.!?])\s+"
 # Từ nối bước đứng đầu mệnh đề không tên: "rồi gửi...", "sau đó lập...", "xong thì gửi..."
 MAU_NOI_TIEP_VIEC = r"^(?:(?:và|thì)\s+)?(?:rồi|sau\s+đó|xong(?:\s+rồi)?(?:\s+thì)?)\s+"
 
+# Tiền tố chờ-đợi: "[chủ ngữ] đợi/chờ ... xong" trước rồi/thì/mới (vd "mình đợi Ngân đối chiếu xong rồi xem")
+MAU_TIEN_TO_CHO_DOI = r"(?:(?:mình|tôi|em|anh|chị|bạn)\s+)?\b(?:đợi|chờ)\b(?:\s+\S+){1,6}?\s+\bxong\b(?=\s+(?:rồi|thì|mới)\b)"
+
 
 def loc_cau_khong_giao_viec(clause):
     """Trả (mệnh đề còn lại, lý do loại). Mệnh đề một câu: y hệt ly_do_khong_giao_viec.
@@ -712,6 +715,11 @@ def lay_viec(cac_cau, ten_biet):
                 continue
 
             clause_goc = clause
+            khop_cho_doi = re.search(MAU_TIEN_TO_CHO_DOI, clause_goc, flags=re.IGNORECASE)
+            if khop_cho_doi:
+                clause_goc = (clause_goc[: khop_cho_doi.start()] + clause_goc[khop_cho_doi.end() :]).strip()
+                ghi_vet("BO_TIEN_TO_CHO_DOI", stt_cau, clause, f"giữ: {clause_goc}")
+                clause = clause_goc
             clause, ly_do = loc_cau_khong_giao_viec(clause_goc)
             if ly_do:
                 ghi_vet("LOAI_KHONG_GIAO_VIEC", stt_cau, clause_goc, f"loại: {ly_do}")

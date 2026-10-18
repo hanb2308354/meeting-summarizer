@@ -172,6 +172,31 @@ DANH_SACH_CA = (
         "mong_doi": [("Quyên", "báo cáo doanh thu", None)],
         "dang_loi_da_biet": False,
     },
+    {
+        "ten": "E1 dương: 'đợi Quyên nhập xong rồi xem' không giao việc cho Quyên",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Kho vật tư báo chênh mấy thùng giấy, còn sổ ghi vẫn đủ. Anh không muốn mở thêm sổ theo dõi riêng; mình đợi Quyên nhập xong rồi xem có khớp một dòng không."],
+        "mong_doi": "không có việc",
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E1 âm: 'Đợi An gửi xong thì Thanh Hà cập nhật' vẫn giao việc cho Thanh Hà",
+        "cau": ["Chào anh An, chào chị Thanh Hà, chào cả nhà.", "Đợi An gửi xong thì Thanh Hà cập nhật lại số liệu."],
+        "mong_doi": [("Thanh Hà", "cập nhật lại số liệu", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E1 dương chưa đạt: 'Đợi Khang gửi xong thì Vân kiểm tra' phải ra việc của Vân",
+        "cau": ["Chào anh Khang, chào chị Vân, chào cả nhà.", "Đợi Khang gửi xong thì Vân kiểm tra số liệu."],
+        "mong_doi": [("Vân", "kiểm tra số liệu", None)],
+        # sau khi cắt tiền tố chờ-đợi, mệnh đề còn lại bắt đầu bằng 'thì <Tên> ...', tên không đứng đầu nên bị LOAI_KHONG_CHU_VIEC; chưa xác định nhóm xử lý
+        "dang_loi_da_biet": True,
+    },
+    {
+        "ten": "E1 bảo vệ: 'xong' trong việc thật không kèm từ nối thì không cắt",
+        "cau": ["Chào chị Lan, chào cả nhà.", "Chờ bên in gửi mẫu, Lan chốt xong bản thiết kế trước thứ Sáu."],
+        "mong_doi": [("Lan", "bản thiết kế", "thứ Sáu")],
+        "dang_loi_da_biet": False,
+    },
 )
 
 
