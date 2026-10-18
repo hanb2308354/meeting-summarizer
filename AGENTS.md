@@ -2,7 +2,7 @@
 
 ## Dự án
 
-Hệ thống tóm tắt cuộc họp tiếng Việt, hoàn toàn rule-based: ASR (faster-whisper) → tiền xử lý (`src/tien_xu_ly`) → NLP bằng TextRank + regex (`src/nlp`).
+Hệ thống tóm tắt cuộc họp tiếng Việt, hoàn toàn rule-based: ASR (faster-whisper) → tiền xử lý (trên nhánh `nlp` là `src/nlp/tien_xu_ly.py`) → NLP bằng TextRank + regex (`src/nlp`).
 Không có API hay LLM. Không đề xuất FastAPI, OpenRouter hay đổi cấu trúc thư mục.
 
 ## Nguyên tắc làm việc
@@ -30,10 +30,20 @@ Liệt kê: file nào, hàm nào, khoảng bao nhiêu dòng sẽ đổi. Chờ n
 ## Quy ước của repo
 
 - Tên hàm, biến, commit message bằng tiếng Việt.
-- Import dạng phẳng (ví dụ `from doc_van_ban_sach import ...`), không đổi thành package.
-- Không đổi định dạng file transcript và văn bản sạch (đã thống nhất với Hân).
-- Sửa cách làm sạch văn bản thì sửa ở `src/tien_xu_ly`, rồi chạy lại cho cả thư mục `data/transcripts/` và commit `data/processed/`.
+- Import dạng phẳng giữa các file trong `src/nlp` (ví dụ `from trich_viec import ...`), không đổi thành package.
+- Không đổi định dạng file transcript (đã thống nhất với Hân).
+- Nhánh `nlp` làm sạch văn bản ở `src/nlp/tien_xu_ly.py`. Nhánh của Hân tách thành `src/tien_xu_ly` và `data/processed/`; không tự thêm hai thứ đó vào nhánh `nlp`.
 - Làm việc trên nhánh `nlp`, không code trực tiếp trên `main`.
+
+## Quy trình mỗi lần sửa
+
+- Một nhóm lỗi mỗi phiên. Viết ca kiểm thử trong `src/nlp/kiem_cau.py` trước: ca dương phải đỏ, ca âm bảo vệ phải đạt. Ca phải mô phỏng đúng cấu trúc câu thật (tên người phải được giới thiệu ở một đoạn trước, vì câu dạng "Tên, em ..." chỉ nhận chủ việc khi tên đã được biết).
+- Dán kết quả `kiem_cau.py` chạy TRƯỚC khi sửa code (ca dương đỏ đúng lý do, ca âm và ca bảo vệ đạt), và dán `git diff` của file đã sửa sau khi sửa.
+- Không sửa ca kiểm thử cho vừa với code. Nếu phải đổi ca, ghi rõ lý do và ghi lỗi vừa lộ ra ở nơi khác.
+- Dùng `vet.py` xác nhận đúng chỗ cần sửa trước khi viết. Giả định sai thì dừng và báo, không tự đổi điểm sửa.
+- Báo lại nếu số dòng thêm vượt ước lượng đã duyệt.
+- Chạy kiểm thử xong thì `git checkout -- outputs/` (kiem_thu.py ghi đè outputs/).
+- Khi đã gửi kế hoạch và đang chờ duyệt, không tìm kiếm hay đọc thêm.
 
 ## Kiểm tra trước khi báo "xong"
 
@@ -43,15 +53,13 @@ Chạy từ thư mục gốc repo và dán kết quả:
 python src/nlp/kiem_thu.py
 python src/nlp/kiem_cau.py
 python src/nlp/do_chat_luong.py
-python src/tien_xu_ly/kiem_thu_tien_xu_ly.py   # chỉ khi có sửa src/tien_xu_ly
 ```
 
-Số liệu mốc (đo ngày 11/10/2026, sau nhóm D, G và C), không được tụt:
+Số liệu mốc (đo sau nhóm D, G, C và E1), không được tụt:
 
 - `kiem_thu.py`: 4/4 file OK.
-- `kiem_cau.py`: 22/23 ca đạt; ca 19 (đoạn chứa hai câu bị gộp thành một việc) là lỗi đã biết, xử lý ở nhóm H.
-- `do_chat_luong.py`: tập phát triển P=1.00, R=1.00; tập `giu_rieng_*` P=0.62, R=0.67.
-- `kiem_thu_tien_xu_ly.py`: 9/9 nhóm đạt.
+- `kiem_cau.py`: 25/27 ca đạt; ca 19 (đoạn chứa hai câu bị gộp thành một việc, xử lý ở nhóm H) và ca 26 ("Đợi X xong thì Y làm Z" chưa ra việc của Y, chưa xếp nhóm) là lỗi đã biết.
+- `do_chat_luong.py`: tập phát triển P=1.00, R=1.00; tập `giu_rieng_*` P=0.67, R=0.67.
 
 ## Khi kiểm thử vẫn đỏ
 
