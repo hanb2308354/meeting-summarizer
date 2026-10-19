@@ -128,6 +128,11 @@ def chuan_hoa_goi_ten(text, ten_biet):
     )
     moi = re.sub(rf"[.!?]\s+{goi_ten}", lambda m: ", " + m.group("ten") + " sẽ ", text)
     moi = re.sub(rf"^{goi_ten}", lambda m: m.group("ten") + " sẽ ", moi)
+    giao_phan = re.compile(
+        rf"^(?P<ten>{nhom_ten}),\s*phần\s+(?P<x>.+?)\s+(?:anh\s+)?giao\s+(?:cho\s+)?em\s+(?P<rest>.+)$",
+        flags=re.IGNORECASE,
+    )
+    moi = giao_phan.sub(lambda m: f"{m.group('ten')} sẽ {m.group('x')} {m.group('rest')}", moi)
     return moi, moi != text
 
 def co_dong_tu_trong_danh_sach(phan):

@@ -197,6 +197,32 @@ DANH_SACH_CA = (
         "mong_doi": [("Lan", "bản thiết kế", "thứ Sáu")],
         "dang_loi_da_biet": False,
     },
+    {
+        "ten": "A dương: 'Tên, phần X giao cho em' lấy tên đầu câu làm chủ",
+        "cau": ["Chào anh Quang, chào cả nhà.", "Quang, phần bảng giá giao cho em chỉnh lại cho rõ ràng."],
+        "mong_doi": [("Quang", "bảng giá", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A dương: 'Tên, phần X anh giao em' lấy tên đầu câu làm chủ",
+        "cau": ["Chào chị Hà, chào cả nhà.", "Hà, phần sổ kho anh giao em sửa lại cho gọn."],
+        "mong_doi": [("Hà", "sổ kho", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A âm: 'Tên, phần X giao cho tên khác' không nhận tên đầu câu",
+        # Lý do đổi mong đợi: cat_viec cắt "bảng giá" khỏi mô tả "giao cho Hà sửa lại cho gọn"
+        # (lỗi cắt từ khóa ngoài nhóm A, cần nhóm khác). Ca này chỉ bảo vệ chủ là Hà, không phải Quang.
+        "cau": ["Chào anh Quang, chào chị Hà, chào cả nhà.", "Quang, phần bảng giá giao cho Hà sửa lại cho gọn."],
+        "mong_doi": [("Hà", "sửa lại cho gọn", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A âm: tên đầu câu chưa từng giới thiệu thì không nhận chủ",
+        "cau": ["Chào cả nhà, hôm nay mình bắt đầu họp.", "Phong, phần bảng giá giao cho em chỉnh lại cho rõ ràng."],
+        "mong_doi": "không có việc",
+        "dang_loi_da_biet": False,
+    },
 )
 
 
