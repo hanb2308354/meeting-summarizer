@@ -49,6 +49,7 @@ Nếu trong lúc viết thấy sẽ vượt số dòng đã duyệt thì DỪNG 
 - Báo lại nếu số dòng thêm vượt ước lượng đã duyệt.
 - Chạy kiểm thử xong thì `git checkout -- outputs/` (kiem_thu.py ghi đè outputs/).
 - Khi đã gửi kế hoạch và đang chờ duyệt, không tìm kiếm hay đọc thêm.
+- Sau khi một nhóm đạt, cập nhật HANDOFF.md (đầu file, mục 6, 8, 11 nếu liên quan) và số mốc trong AGENTS.md trước khi commit tài liệu.
 
 ## Kiểm tra trước khi báo "xong"
 
@@ -60,11 +61,12 @@ python src/nlp/kiem_cau.py
 python src/nlp/do_chat_luong.py
 ```
 
-Số liệu mốc (đo sau nhóm D, G, C, E1, K0 và chia câu `giu_rieng_01`, `giu_rieng_02`, `thu_nghiem5`), không được tụt:
+Số liệu mốc (đo sau nhóm D, G, C, E1, K0, A và chia câu `giu_rieng_01`, `giu_rieng_02`, `thu_nghiem5`), không được tụt:
 
 - `kiem_thu.py`: 4/4 file OK.
-- `kiem_cau.py`: 25/27 ca đạt; ca 19 và ca 26 là lỗi đã biết (ca 19 viết theo hình dạng không còn giống đầu vào thật; ca 26 "Đợi X xong thì Y làm Z" chưa ra việc của Y).
-- `do_chat_luong.py`: tập phát triển P=1.00, R=1.00 (QĐ thừa=1 ở `thu_nghiem5`); tập `giu_rieng_*` P=0.46, R=0.50 (ĐÚNG=6, SAI_HẠN=1, THIẾU=5, GIẢ=6, QĐ thừa=3).
+- `kiem_cau.py`: 29/31 ca đạt (ca 28-31 mới đạt); ca 19 và ca 26 là lỗi đã biết (ca 19 viết theo hình dạng không còn giống đầu vào thật; ca 26 "Đợi X xong thì Y làm Z" chưa ra việc của Y).
+- `do_chat_luong.py`: tập phát triển P=1.00, R=1.00 (ĐÚNG=29, QĐ thừa=1 ở `thu_nghiem5`); tập `giu_rieng_*` P=0.40, R=0.50, Rck=0.75 (ĐÚNG=6, SAI_HẠN=3, THIẾU=3, GIẢ=6, QĐ thừa=3); `giu_rieng_01` P=0.67 R=0.80; `giu_rieng_02` P=0.22 R=0.29 Rck=0.71 (ĐÚNG=2, SAI_HẠN=3, THIẾU=2, GIẢ=4).
+- P tụt từ 0.46 xuống 0.40 vì hai việc đúng chủ chuyển từ THIẾU sang SAI_HẠN (Rck tăng 0.58 → 0.75), đã chấp nhận.
 
 ## Khi kiểm thử vẫn đỏ
 

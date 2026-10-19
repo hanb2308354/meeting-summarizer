@@ -1,7 +1,7 @@
 # HANDOFF: tài liệu bàn giao tự đủ
 
 Mục đích: một AI hoặc người chưa biết gì về dự án đọc file này là hiểu được dự án, trạng thái THẬT (kể cả những gì chưa được chứng minh) và biết cách làm tiếp.
-Bản này phản ánh trạng thái sau commit dữ liệu chia câu trên nhánh `nlp` (sau E1 và K0; H1 đã dừng); việc đang dở nằm ở mục 7. Xem `git log` để biết ngày.
+Bản này phản ánh trạng thái sau commit dữ liệu chia câu trên nhánh `nlp` (sau E1 và K0; H1 đã dừng) và nhóm A (commit 4fb1ad8); việc đang dở nằm ở mục 7. Xem `git log` để biết ngày.
 Thứ tự đọc: file này → `AGENTS.md` (luật cho AI sửa code, Cline đọc mỗi phiên) → `README.md` (cài đặt, thuật ngữ; có thể lệch với nhánh `nlp`, xem mục 2).
 Chỗ nào ghi "chưa xác nhận" hoặc "chưa đọc" thì đừng coi là sự thật, hãy kiểm tra bằng `git ls-files`, đọc code, hoặc hỏi chủ dự án (mục 13).
 
@@ -81,8 +81,8 @@ Theo `src/asr/chuyen_giong_noi.py` (đã đọc hàm tách câu ngày 19/10): AS
 - Rck là recall không tính đúng sai hạn ((ĐÚNG + SAI_HẠN + HẠN_BỊ_THAY) chia số việc bắt buộc; xác nhận trong `do_chat_luong.py`). P tính theo ĐÚNG chia (ĐÚNG + SAI_HẠN + GIẢ). QĐ x/y: quyết định đúng; "thừa" là quyết định giả. Lịch x/y: cuộc họp tiếp theo đúng.
 - **Số mốc (không được tụt), sau commit dữ liệu chia câu:**
   - `kiem_thu.py`: 4/4 file OK.
-  - `kiem_cau.py`: 25/27 ca đạt; ca 19 và ca 26 là lỗi đã biết.
-  - `do_chat_luong.py`: tập phát triển P=1.00, R=1.00 (ĐÚNG=29, QĐ thừa=1 ở `thu_nghiem5`); tập 2 P=0.46, R=0.50, Rck=0.58 (ĐÚNG=6, SAI_HẠN=1, THIẾU=5, GIẢ=6, QĐ thừa=3; `giu_rieng_01` P=0.67 R=0.80; `giu_rieng_02` P=0.29 R=0.29).
+  - `kiem_cau.py`: 29/31 ca đạt (ca 28-31 mới đạt); ca 19 và ca 26 là lỗi đã biết.
+  - `do_chat_luong.py`: tập phát triển P=1.00, R=1.00 (ĐÚNG=29, QĐ thừa=1 ở `thu_nghiem5`); tập 2 P=0.40, R=0.50, Rck=0.75 (ĐÚNG=6, SAI_HẠN=3, THIẾU=3, GIẢ=6, QĐ thừa=3); `giu_rieng_01` P=0.67 R=0.80; `giu_rieng_02` P=0.22 R=0.29 Rck=0.71 (ĐÚNG=2, SAI_HẠN=3, THIẾU=2, GIẢ=4).
 - **Tiến độ các nhóm sửa lỗi:**
 
 | Nhóm             | Nội dung                                                          | Trạng thái           |
@@ -94,21 +94,22 @@ Theo `src/asr/chuyen_giong_noi.py` (đã đọc hàm tách câu ngày 19/10): AS
 | K0               | `tim_ten_biet` sắp tên ổn định, không phụ thuộc hạt băm           | xong                 |
 | Chia câu dữ liệu | 3 file mẫu chia từng câu như đầu ra phần 1                        | xong                 |
 | H1               | tách mệnh đề theo dấu kết câu trong `lay_viec`                    | ĐÃ BỎ (mục 7)        |
-| A+B              | ngôi "em" khi người nói xưng "anh/chị"; "Tên, phần X giao cho em" | chưa                 |
+| A                | câu "Tên, phần X giao cho em / anh giao em" lấy tên đầu câu làm chủ (`chuan_hoa_goi_ten`) | xong                 |
+| B                | ngôi "em" khi người nói xưng "anh/chị"                           | chưa                 |
 | Q                | quyết định thừa (4 mục)                                           | chưa (cần chẩn đoán) |
 | X                | chủ ngầm xuyên câu + động từ "ghi"                                | chưa (cần chẩn đoán) |
 | E2(d), E3, F     | "tự anh/tự chị", từ trỏ "phần này", tên ba chữ                    | chưa                 |
 | K                | câu kể quá khứ, câu hỏi bị coi là việc                            | chưa (cần chẩn đoán) |
 
 - **Lỗi còn lại trên bản chia câu (tập 2):**
-  - THIẾU (5): `giu_rieng_01` Đặng Mỹ Duyên ("trích dẫn", thứ Năm), nhóm F, chưa xác minh trên bản chia câu. `giu_rieng_02` Bách ("lịch ca tuần tới", thứ Năm): câu "Tạm thời gửi lịch ca tuần tới vào thứ Sáu, như mọi lần." bị `LOAI_KHONG_CHU_VIEC` (chủ ngầm không kế thừa qua mục), nhóm X. Mỹ Linh ("tem giá khuyến mại", thứ Tư) và Tín ("phiếu nhận hàng", thứ Năm): nhóm A+B, chưa xác minh trên bản chia câu. Người chủ trì ("biên lợi nhuận tuần", thứ Năm): vế "Anh tự làm biên lợi nhuận tuần" bị `LOAI_KHONG_CHU_VIEC` vì "tự anh" chưa được nhận (nhóm E2(d)).
-  - GIẢ (6): `giu_rieng_01` Đạt "gửi đoạn a pi nhưng thiếu ví dụ trả về" (câu kể quá khứ, nhóm K); `giu_rieng_01` Người chủ trì "gom tình hình giao diện, rồi gửi cho cô hướng dẫn" (việc cùng ý với "báo cáo tiến độ"; cần xem lại nhãn đáp án); `giu_rieng_02` Bách "phần này giúp anh" (E3); Người chủ trì "bản mới vào thứ Tư trước khi cửa hàng nhận đợt hàng tiếp theo" (chưa chẩn đoán); Người chủ trì "mẫu ngắn" (chưa chẩn đoán); Mọi người "điều gì thật sự vướng trong ca" (câu hỏi bị cắt lẻ thành việc, nhóm K).
-  - SAI_HẠN (1): `giu_rieng_02` Mọi người "cập nhật sổ bàn giao cuối ca" (thứ Bảy → None): câu hạn có vế đầu `LOAI_KHONG_CHU_VIEC` và vế "ghi" bị `LOAI_KHONG_DONG_TU` ("ghi" thiếu trong danh sách động từ hành động), nên `GAN_HAN_NGUOC` không chạy (nhóm X).
+  - THIẾU (3): `giu_rieng_01` Đặng Mỹ Duyên ("trích dẫn", thứ Năm), nhóm F, chưa xác minh trên bản chia câu. `giu_rieng_02` Bách ("lịch ca tuần tới", thứ Năm): câu "Tạm thời gửi lịch ca tuần tới vào thứ Sáu, như mọi lần." bị `LOAI_KHONG_CHU_VIEC` (chủ ngầm không kế thừa qua mục), nhóm X. Người chủ trì ("biên lợi nhuận tuần", thứ Năm): vế "Anh tự làm biên lợi nhuận tuần" bị `LOAI_KHONG_CHU_VIEC` vì "tự anh" chưa được nhận (nhóm E2(d)).
+  - GIẢ (6): `giu_rieng_01` Đạt "gửi đoạn a pi nhưng thiếu ví dụ trả về" (câu kể quá khứ, nhóm K); `giu_rieng_01` Người chủ trì "gom tình hình giao diện, rồi gửi cho cô hướng dẫn" (việc cùng ý với "báo cáo tiến độ"; cần xem lại nhãn đáp án); `giu_rieng_02` Bách "phần này giúp anh" (E3); Người chủ trì "bản mới vào thứ Tư trước khi cửa hàng nhận đợt hàng tiếp theo" (nhóm B; chẩn đoán 19/10: luật dự phòng 'em + động từ → Người chủ trì' ở nhan_dien_ten.py khoảng dòng 292-293, người nói đã xưng anh); Người chủ trì "mẫu ngắn" (nhóm B; chẩn đoán 19/10: luật dự phòng 'em + động từ → Người chủ trì' ở nhan_dien_ten.py khoảng dòng 292-293, người nói đã xưng anh); Mọi người "điều gì thật sự vướng trong ca" (câu hỏi bị cắt lẻ thành việc, nhóm K).
+  - SAI_HẠN (3): `giu_rieng_02` Mọi người "cập nhật sổ bàn giao cuối ca" (thứ Bảy → None): câu hạn có vế đầu `LOAI_KHONG_CHU_VIEC` và vế "ghi" bị `LOAI_KHONG_DONG_TU` ("ghi" thiếu trong danh sách động từ hành động), nên `GAN_HAN_NGUOC` không chạy (nhóm X). `giu_rieng_02` Mỹ Linh "Mỹ tem giá khuyến mại chỉnh lại…" (hạn None): hạn thứ Tư nằm ở câu của Người chủ trì, nhóm B; nội dung việc bị cắt tên "Mỹ Linh" thành "Mỹ", nhóm F. `giu_rieng_02` Tín "phiếu nhận hàng xem lại" (hạn None): câu hạn "Phiếu nhận hàng sửa xong trước thứ Năm Tín, vì…" bị `LOAI_KHONG_CHU_VIEC`, chưa có nhóm; nguyên nhân tên ở cuối mệnh đề là suy luận từ code, chưa kiểm bằng thử.
   - QĐ_THỪA (4): `thu_nghiem5` "hôm trước chốt là team mình dùng Vue rồi."; `giu_rieng_01` "Đặng Mỹ Duyên, bạn rà lại … xong trước thứ Năm lúc 20 giờ.", "Cái em muốn chốt hôm nay là cách chạy bản trình diễn cuối.", "Như vậy hôm bảo vệ mạng trường có chập chờn thì vẫn mở được bản mẫu, mình ghi đây là quyết định của nhóm." (nhóm Q; cần xem luật quyết định và nhãn đáp án).
 
 ## 7. Việc đang dở
 
-Không có việc dở. K0 và dữ liệu chia câu đã commit (xem `git log`). Nhóm kế tiếp: chẩn đoán A+B (mục 8).
+Không có việc dở. K0 và dữ liệu chia câu đã commit (xem `git log`). Nhóm kế tiếp: chẩn đoán E3 (từ trỏ; mục 8), vì dễ sửa và ít lan nhất.
 Kết cục của H1 (tách mệnh đề theo dấu kết câu trong `lay_viec`), để khỏi lặp lại:
 
 - Bản thử sửa 2 lần đều làm tập 2 tụt (P/R 0.67 → 0.50, có việc mới cho Đạt, Bách, Mọi người) và vượt số dòng đã duyệt (23 dòng so với 15). Bản thử và 5 ca H1 (ca 28 đến 32) được lưu ngoài repo: `h1_pha2_lan2.diff` và `h1_ca_kiem_cau.diff`, ở thư mục cha của repo; có thể xem lại ý tưởng ca, nhưng ca 32 sai (xem dưới) và ca 30, 31 từng đỏ sẵn vì lỗi khác.
@@ -121,7 +122,7 @@ Kết cục của H1 (tách mệnh đề theo dấu kết câu trong `lay_viec`)
 Nguyên tắc: mỗi nhóm bắt đầu bằng pha chẩn đoán (chỉ chạy `vet.py` trên bản chia câu, không sửa code); mô tả dưới đây dựa phần lớn trên bản đo ngày 19/10 và trên dữ liệu cũ, nên phải được xác nhận lại bằng vết trước khi sửa. Mỗi nhóm hiện chỉ đổi khoảng 1 đến 2 mục lỗi, nên sau vài nhóm nữa nên chuyển sang dựng tập kiểm thử độc lập thay vì tiếp tục chỉnh theo dữ liệu mẫu.
 Thứ tự đề xuất (theo số mục lỗi và rủi ro, điều chỉnh sau khi chẩn đoán):
 
-1. **A+B** (2 THIẾU: Mỹ Linh, Tín; GIẢ: "bản mới vào thứ Tư…", "mẫu ngắn"): khi người nói đã xưng "anh/chị" trong cuộc họp, "em" là người nghe, tức người vừa được gọi tên gần nhất, không phải Người chủ trì; câu "<Tên>, phần X giao cho em/anh giao em <động từ>" lấy tên đầu câu làm chủ, X làm từ khóa. Chỉ áp dụng khi người nói đã xưng anh/chị (tránh tụt tập phát triển). Rủi ro cao nhất vì đụng cách gán chủ. Tiêu chí dự kiến: THIẾU 5→3, GIẢ 6→4.
+1. **B** (2 GIẢ của Người chủ trì: "bản mới vào thứ Tư…", "mẫu ngắn"): khi người nói đã xưng "anh/chị" trong cuộc họp, "em" là người nghe, tức người vừa được gọi tên gần nhất, không phải Người chủ trì. Phần A (câu "<Tên>, phần X giao cho em/anh giao em <động từ>" lấy tên đầu câu làm chủ, X làm từ khóa) đã xong ở commit 4fb1ad8. B cần nhớ tên được gọi gần nhất xuyên mục nên liên quan nhóm X. Chỉ áp dụng khi người nói đã xưng anh/chị (tránh tụt tập phát triển). Rủi ro cao nhất vì đụng cách gán chủ. Tiêu chí dự kiến: chưa chốt: hai việc này có thể đổi chủ sang Mỹ Linh/Tín mà vẫn bị tính GIẢ (từ khóa không khớp nhãn); xác nhận cách do_chat_luong.py tính trong pha chẩn đoán B trước khi hứa số.
 2. **Q** (4 QĐ thừa): chẩn đoán trước. Với từng câu, xem luật nào trích nó thành quyết định và so với nhãn đáp án: có thể là luật quá rộng (câu kể quá khứ "hôm trước chốt…", câu giao việc, câu dẫn nhập "cái em muốn chốt hôm nay…") hoặc nhãn thiếu quyết định (câu "mình ghi đây là quyết định của nhóm" có thể là câu kết của một quyết định thật).
 3. **X** (1 THIẾU Bách, 1 SAI_HẠN Mọi người): chủ ngầm không kế thừa qua mục (`sentence_owner` reset mỗi mục) và "ghi" thiếu trong danh sách động từ hành động. Cần chẩn đoán, thay đổi liên quan trạng thái giữa các mục nên rủi ro hồi quy cao; không sửa từ điển để thêm từ cho một mẫu duy nhất mà không đo `giu_rieng` trước và sau.
 4. **E2(d), E3, F**:
@@ -137,12 +138,14 @@ Thứ tự đề xuất (theo số mục lỗi và rủi ro, điều chỉnh sau
 
 - Một nhóm lỗi mỗi phiên. Cline đọc `AGENTS.md`; kế hoạch (file, hàm, số dòng) phải được duyệt trước khi viết; tối đa 2 lần sửa; không tự commit; dán nguyên kết quả kiểm thử (đã thấy Cline gõ lại làm sai số, nên tự kiểm tra số học: ĐÚNG + SAI_HẠN + HẠN_BỊ_THAY + THIẾU = số việc bắt buộc).
 - Ca kiểm thử trước, ca dương phải đỏ đúng lý do, ca âm bảo vệ phải đạt. Ca phải mô phỏng đúng cấu trúc câu thật, nếu không nó đạt mà lỗi thật còn nguyên (bài học nhóm D). Dùng động từ có trong từ điển (bài học H1).
+- Ca âm có thể đạt trên code cũ, vẫn giữ làm ca bảo vệ; ca dương mới phải đỏ trước khi sửa (bài học nhóm A).
 - Mỗi nhóm bắt đầu bằng chẩn đoán chỉ-đọc (vết, đo trên bản sao ngoài repo) rồi mới duyệt hướng sửa; không tin giải thích nguyên nhân của Cline nếu không kèm vết hoặc đầu ra chạy thật (H1: giải thích "không có tên" sai, nguyên nhân thật là "soạn" ngoài từ điển và bug regex).
 - Đo trên dữ liệu có hình dạng giống đầu vào thật. Tối ưu trên dữ liệu có hình dạng khác (H1) làm mất công và che số thật.
 - Câu dạng "Tên, em đối chiếu…" chỉ nhận chủ việc khi tên đã được biết trước đó, nên ca kiểm thử cần một đoạn mở đầu giới thiệu tên không sinh việc (ví dụ "Chào chị Quyên, chào cả nhà.") (bài học nhóm C).
 - Xác nhận điểm sửa bằng `vet.py` trước khi viết; giả định sai thì dừng. So khớp nội dung nên chạy khi mô tả việc đã đầy đủ (sau `NOI_VIEC_TIEP_NOI`), không phải ngay lúc tạo việc.
 - Không sửa ca kiểm thử cho vừa với code; nếu đổi thì ghi lý do và lỗi lộ ra vào nơi khác. Mong đợi của ca phải khớp thiết kế có sẵn (ví dụ "A, rồi B" là một việc ghép) trước khi chạy.
 - Báo cáo của Cline phải có kết quả `kiem_cau.py` chạy TRƯỚC khi sửa và `git --no-pager diff` của file đã sửa; thiếu thì yêu cầu bổ sung trước khi duyệt. Kiểm cả nhãn ca (ca dương không được gọi là ca âm) và ghi chú `dang_loi_da_biet` có đúng nguyên nhân quan sát được không.
+- Nếu bản chụp `kiem_cau.py` trước sửa mất, tái hiện bằng `trich_viec.py` từ `git show HEAD:...` trên bản sao (bài học nhóm A).
 - Vượt số dòng đã duyệt thì Cline phải dừng trước khi làm tiếp (H1: làm tiếp rồi mới báo, lần sửa 2 đã 23 dòng so với 15).
 - Kết quả phải ổn định giữa các lần chạy: kiểm tra với `PYTHONHASHSEED` từ 1 đến 10 khi code duyệt set (K0: ca 19 từng ra Khoa lúc Dung theo hạt băm; lỗi nằm ở sản phẩm, không ở bộ kiểm thử).
 - So hai file dữ liệu bằng cách đọc JSON, không so byte (kết quả hash khác nhau mà nội dung giống nhau); giữ đúng kiểu trình bày của file gốc khi ghi lại để `git diff` chỉ hiện thay đổi thật.
@@ -178,6 +181,8 @@ Thứ tự đề xuất (theo số mục lỗi và rủi ro, điều chỉnh sau
 - Câu kể quá khứ ("Võ Thành Đạt có gửi mình …") và câu hỏi ("điều gì thật sự vướng …") có thể thành việc giả (nhóm K).
 - Động từ ngoài từ điển ("soạn", "vẽ", "ghi") không nhận được chủ hoặc việc.
 - "Rồi gửi …" cùng chủ, cùng mục ra một việc ghép gồm hai bước (thiết kế, không phải lỗi).
+- `cat_viec` cắt từ khóa "bảng giá" khỏi "giao cho Hà sửa lại cho gọn" (lỗi cắt từ khóa, chưa có nhóm).
+- Câu hạn có tên người ở cuối mệnh đề không gắn được hạn cho việc đã giao (chưa có nhóm).
 
 ## 12. Ý tưởng để sau (chưa làm, không ưu tiên)
 
