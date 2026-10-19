@@ -18,6 +18,7 @@ MAU_DONG_TU_BO_SUNG = re.compile(
     r"\b(?:" + "|".join(re.escape(d) for d in sorted(DONG_TU_BO_SUNG, key=len, reverse=True)) + r")\b",
     re.IGNORECASE,
 )
+MAU_TU_TRO = re.compile(r"(?:(?:phần|việc|cái|mục)\s+)+(?:này|đó|kia|nọ)(?:\s+(?:giúp|giùm|hộ|cho)\s+(?:anh|chị|em|mình|tôi))?(?:\s+(?:nhé|nha|nhỉ|đi|với))?\W*$", re.IGNORECASE)
 # Động từ vị trí người làm (tu_dien.DONG_TU_VI_TRI_NGUOI_LAM): chỉ tính khi đứng sau tên chủ,
 # sau tự xưng/danh xưng, hoặc sau sẽ/phải/cần/giúp/rồi...; không tính "phiếu nhận hàng", "lo lắng"
 _NHOM_DONG_TU_NGUOI_LAM = "|".join(re.escape(d) for d in DONG_TU_VI_TRI_NGUOI_LAM)
@@ -765,6 +766,10 @@ def lay_viec(cac_cau, ten_biet):
                 task_text = cat_viec(clause, owner)
                 if not task_text or task_text.lower() in {"họp", "đầu tiên là", "tiếp theo là", "điều này", "theo điều này"}:
                     ghi_vet("LOAI_MO_TA_RONG", stt_cau, clause, "loại")
+                    continue
+
+                if task_text and MAU_TU_TRO.fullmatch(task_text):
+                    ghi_vet("LOAI_TU_TRO", stt_cau, clause, "loại")
                     continue
 
                                 # Chủ tự xưng/tập thể mà mô tả chỉ có động từ ("nhóm mình phải update lại"): không có đối tượng nên không là việc,

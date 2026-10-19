@@ -223,6 +223,45 @@ DANH_SACH_CA = (
         "mong_doi": "không có việc",
         "dang_loi_da_biet": False,
     },
+    {
+        "ten": "E3 dương: loại việc chỉ có từ trỏ, vẫn giữ việc tiếp theo",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần này giúp anh, xếp sao cho ca tối đừng bị thiếu người.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [("Diệp Lam", "danh sách", "thứ Năm")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E3 âm: phần có danh từ nội dung vẫn là việc",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần hồ sơ này giúp anh.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [
+            ("Thảo Vy", "hồ sơ", None),
+            ("Diệp Lam", "danh sách", "thứ Năm"),
+        ],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E3 âm: nội dung theo sau từ trỏ vẫn là việc",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần này: danh sách thẻ mới.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [
+            ("Thảo Vy", "danh sách thẻ mới", None),
+            ("Diệp Lam", "danh sách", "thứ Năm"),
+        ],
+        "dang_loi_da_biet": False,
+    },
 )
 
 
@@ -355,4 +394,3 @@ def chay_kiem_cau():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(chay_kiem_cau())
-
