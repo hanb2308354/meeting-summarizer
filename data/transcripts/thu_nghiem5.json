@@ -8,8 +8,14 @@
   {
     "speaker": "SPEAKER_00",
     "start": 3.0,
+    "end": 4.2,
+    "text": "đầu tiên là phần giao diện."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 4.2,
     "end": 6.2,
-    "text": "đầu tiên là phần giao diện. hôm trước chốt là team mình dùng view rồi nhé."
+    "text": "hôm trước chốt là team mình dùng view rồi nhé."
   },
   {
     "speaker": "SPEAKER_00",
@@ -26,8 +32,14 @@
   {
     "speaker": "SPEAKER_00",
     "start": 11.5,
+    "end": 12.9,
+    "text": "thứ 2 là về tính năng đăng nhập."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 12.9,
     "end": 15.0,
-    "text": "thứ 2 là về tính năng đăng nhập. phần back-end khi bạn nam sẽ làm api đăng nhập."
+    "text": "phần back-end khi bạn nam sẽ làm api đăng nhập."
   },
   {
     "speaker": "SPEAKER_00",
@@ -50,7 +62,13 @@
   {
     "speaker": "SPEAKER_00",
     "start": 26.5,
+    "end": 27.5,
+    "text": "có ai có câu hỏi gì không."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 27.5,
     "end": 30.0,
-    "text": "có ai có câu hỏi gì không. buổi họp tiếp theo là 9h sáng thứ 2 tuần sau tại phòng họp lớn."
+    "text": "buổi họp tiếp theo là 9h sáng thứ 2 tuần sau tại phòng họp lớn."
   }
 ]
