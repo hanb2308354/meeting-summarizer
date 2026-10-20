@@ -1865,6 +1865,35 @@ def loc_lai_bo_ca_chu_rac_trong_doan_giu():
         return f"chấm lại không bỏ chữ rác: {moi['a']['du_doan']!r}"
 
 
+
+@ca
+def tao_bo_hop_that_cat_dung_khuc_va_ghep_loi_goc():
+    import tao_bo_hop_that as th
+    if (th.doc_giay("5:00"), th.doc_giay("1:02:03"), th.doc_giay("90")) != (300, 3723, 90):
+        return "đọc mốc thời gian sai"
+    goc = th.THU_MUC_BO
+    with tempfile.TemporaryDirectory() as tm:
+        try:
+            th.THU_MUC_BO = Path(tm) / "bo"
+            ghi_wav(Path(tm) / "hop.wav", tieng_noi_gia(12))
+            (Path(tm) / "dap_an.txt").write_text("\ufeffBạn Tuấn làm phần API,\n  nộp trước thứ sáu.", encoding="utf-8")
+            (th.THU_MUC_BO / "hop_that").mkdir(parents=True)
+            (th.THU_MUC_BO / "hop_that" / "ket_qua__cu.json").write_text("{}", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                thu_muc = th.tao_bo(Path(tm) / "hop.wav", Path(tm) / "dap_an.txt", "hop_that", 2.0, 7.0)
+            nhan = json.loads((thu_muc / "nhan.json").read_text(encoding="utf-8"))
+            with wave.open(str(thu_muc / nhan[0]["tep"])) as f:
+                giay = f.getnframes() / f.getframerate()
+            con_ket_qua_cu = (thu_muc / "ket_qua__cu.json").exists()
+        finally:
+            th.THU_MUC_BO = goc
+    if nhan[0]["text"] != "Bạn Tuấn làm phần API, nộp trước thứ sáu." or nhan[0]["id"] != "hop_that_01":
+        return f"lời gốc / id sai: {nhan}"
+    if abs(giay - 5.0) > 0.01:
+        return f"khúc cắt phải dài 5 giây: {giay}"
+    if con_ket_qua_cu:
+        return "phải xóa kết quả chấm cũ khi tạo lại bộ"
+
 if __name__ == "__main__":
     so_dat = 0
     goc = (asr.THU_MUC_KET_QUA, asr.WhisperModel, list(sys.argv))

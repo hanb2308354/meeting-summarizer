@@ -140,6 +140,7 @@ python src/nlp/kiem_cau.py
 | `tai_bo_danh_gia.py`    | Tải mẫu các bộ giọng nói tiếng Việt có lời gốc (họp / gọi điện, LSVSC; tạo bộ kiểm tra giữ riêng) |
 | `danh_gia_bo.py`        | Chạy ASR trên các bộ đã tải, đo WER và phân tích lỗi         |
 | `ghep_file_dai.py`      | Ghép đoạn ngắn thành file dài giống cuộc họp để thử ASR      |
+| `tao_bo_hop_that.py`    | Tạo bộ chấm điểm từ bản ghi họp thật của nhóm + lời gốc gõ tay (cắt đúng khúc đã gõ) |
 | `kiem_thu_asr.py`       | Kiểm thử tự động (không cần tải model); tự chạy trên GitHub mỗi lần push (`.github/workflows/kiem_thu.yml`) |
 | `danh_gia_hf.py`        | Đo model chạy bằng transformers (wav2vec2, PhoWhisper bản gốc) để so với hệ thống |
 | `thu_do_ben.py`         | Thử RAM và thời gian với file rất dài (mặc định 2 giờ) |
