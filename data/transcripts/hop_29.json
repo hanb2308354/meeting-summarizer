@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Cảm ơn mọi người đã tham gia. Mình xin đi lần lượt theo agenda. Hôm nay mình trao đổi về sản xuất nội dung e-learning."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.78,
+    "end": 13.35,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.64,
+    "end": 19.43,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.87,
+    "end": 25.58,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.85,
+    "end": 31.35,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.8,
+    "end": 37.01,
+    "text": "Mục 1 là cấu trúc khóa học. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 37.19,
+    "end": 41.98,
+    "text": "Khóa học có sáu chương, mỗi chương gồm video ngắn và bài thực hành."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 42.43,
+    "end": 47.07,
+    "text": "Về ý vừa nêu, không cần biến mọi khái niệm thành một video riêng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 47.36,
+    "end": 51.29,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 51.65,
+    "end": 58.01,
+    "text": "Mình nói rõ thêm nhé: Khóa học có sáu chương, mỗi chương gồm video ngắn và bài thực hành."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 58.49,
+    "end": 64.28,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 64.58,
+    "end": 70.72,
+    "text": "Với phần cấu trúc khóa học, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 70.94,
+    "end": 76.3,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 76.58,
+    "end": 79.8,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 80.28,
+    "end": 86.14,
+    "text": "Mục 2 là tiến độ quay. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 86.49,
+    "end": 90.78,
+    "text": "Bốn chương đã quay xong, chương năm mới hoàn thành kịch bản."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 91.15,
+    "end": 97.15,
+    "text": "Mình hỏi thêm một chút: Số chương hoàn thành không đồng nghĩa phần hậu kỳ cũng xong."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 97.57,
+    "end": 102.07,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 102.43,
+    "end": 109.93,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bốn chương đã quay xong, chương năm mới hoàn thành kịch bản."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 110.3,
+    "end": 114.23,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 114.39,
+    "end": 120.18,
+    "text": "Với phần tiến độ quay, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 120.6,
+    "end": 125.95,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 126.26,
+    "end": 131.11,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 131.53,
+    "end": 137.74,
+    "text": "Mục 3 là kiểm tra nội dung. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 138.12,
+    "end": 141.05,
+    "text": "Chuyên gia đã duyệt phần kiến thức chính."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 141.35,
+    "end": 147.85,
+    "text": "Mình hỏi thêm một chút: Ví dụ trong bài cần kiểm tra để không dùng dữ liệu khách hàng thật."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 148.01,
+    "end": 153.29,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 153.65,
+    "end": 158.15,
+    "text": "Mình nói rõ thêm nhé: Chuyên gia đã duyệt phần kiến thức chính."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 158.41,
+    "end": 163.05,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 163.26,
+    "end": 169.4,
+    "text": "Với phần kiểm tra nội dung, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 169.76,
+    "end": 174.76,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 174.97,
+    "end": 179.83,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 180.22,
+    "end": 187.29,
+    "text": "Mục 4 là nền tảng học. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 187.69,
+    "end": 190.19,
+    "text": "Bài học phát trên nền tảng hiện có."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 190.59,
+    "end": 197.16,
+    "text": "Mình ghi nhận thông tin đó. Tính năng cấp chứng nhận tự động chưa nằm trong phạm vi bản đầu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 197.48,
+    "end": 201.41,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 201.75,
+    "end": 207.82,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bài học phát trên nền tảng hiện có."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 207.99,
+    "end": 212.49,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 212.74,
+    "end": 218.53,
+    "text": "Với phần nền tảng học, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 218.67,
+    "end": 224.03,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 224.41,
+    "end": 229.27,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 229.48,
+    "end": 234.27,
+    "text": "Mục 5 là ngày ra mắt. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 234.59,
+    "end": 236.31,
+    "text": "Kế hoạch cũ ghi ngày 20."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 236.73,
+    "end": 242.02,
+    "text": "Về ý vừa nêu, nếu bài kiểm tra chưa qua QA thì ngày 20 chỉ là mốc dự kiến."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 242.23,
+    "end": 246.73,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 246.85,
+    "end": 250.14,
+    "text": "Mình nói rõ thêm nhé: Kế hoạch cũ ghi ngày 20."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 250.62,
+    "end": 254.12,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 254.35,
+    "end": 260.06,
+    "text": "Với phần ngày ra mắt, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 260.2,
+    "end": 265.2,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 265.55,
+    "end": 268.77,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 269.23,
+    "end": 276.09,
+    "text": "Mục 6 là phân công. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 276.26,
+    "end": 281.11,
+    "text": "Bình quay chương năm và sáu, Huy rà nội dung, Nhi kiểm tra hiển thị."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 281.31,
+    "end": 286.81,
+    "text": "Về ý vừa nêu, quang tổng hợp tiến độ, nhưng quyết định ra mắt cần kết quả QA."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 287.15,
+    "end": 291.08,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 291.39,
+    "end": 298.89,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bình quay chương năm và sáu, Huy rà nội dung, Nhi kiểm tra hiển thị."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 299.29,
+    "end": 303.22,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 303.4,
+    "end": 308.97,
+    "text": "Với phần phân công, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 309.32,
+    "end": 314.68,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 315.1,
+    "end": 318.31,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 318.62,
+    "end": 325.33,
+    "text": "Mục 7 là đánh giá học viên. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 325.6,
+    "end": 329.45,
+    "text": "Khảo sát cuối khóa hỏi về độ rõ ràng và tính ứng dụng."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 329.76,
+    "end": 336.34,
+    "text": "Mình ghi nhận thông tin đó. Điểm hài lòng không thay thế việc đo khả năng làm bài thực hành."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 336.47,
+    "end": 341.76,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 341.89,
+    "end": 348.67,
+    "text": "Điểm cần giữ trong ghi chú là: Điểm hài lòng không thay thế việc đo khả năng làm bài thực hành."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 348.79,
+    "end": 352.29,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 352.47,
+    "end": 358.61,
+    "text": "Với phần đánh giá học viên, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 358.97,
+    "end": 363.97,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 364.13,
+    "end": 368.34,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 368.79,
+    "end": 373.36,
+    "text": "Mục 8 là kết luận. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 373.52,
+    "end": 377.23,
+    "text": "Nhóm giữ lịch dự kiến nhưng chưa thông báo ra ngoài."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 377.65,
+    "end": 383.37,
+    "text": "Về ý vừa nêu, ngày ra mắt chính thức xác nhận sau khi kiểm tra toàn bộ khóa học."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 383.69,
+    "end": 387.61,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 387.77,
+    "end": 394.7,
+    "text": "Điểm cần giữ trong ghi chú là: Ngày ra mắt chính thức xác nhận sau khi kiểm tra toàn bộ khóa học."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 395.03,
+    "end": 400.32,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 400.62,
+    "end": 406.12,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 406.49,
+    "end": 411.85,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 412.2,
+    "end": 417.63,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 417.85,
+    "end": 424.57,
+    "text": "Những đề xuất chưa được xác nhận sẽ để ở mục chờ phản hồi, không ghi thành quyết định đã chốt."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 424.89,
+    "end": 430.68,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 430.97,
+    "end": 434.9,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 435.03,
+    "end": 438.53,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 438.66,
+    "end": 446.16,
+    "text": "Quay lại phần cấu trúc khóa học, mình muốn giữ đúng ngữ cảnh: Khóa học có sáu chương, mỗi chương gồm video ngắn và bài thực hành."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 446.4,
+    "end": 452.69,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Không cần biến mọi khái niệm thành một video riêng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 452.94,
+    "end": 457.58,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 457.85,
+    "end": 462.78,
+    "text": "Điểm cần lưu ý là Không cần biến mọi khái niệm thành một video riêng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 463.07,
+    "end": 467.07,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục cấu trúc khóa học."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 467.35,
+    "end": 474.85,
+    "text": "Quay lại phần tiến độ quay, mình muốn giữ đúng ngữ cảnh: Bốn chương đã quay xong, chương năm mới hoàn thành kịch bản."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 475.12,
+    "end": 482.05,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Số chương hoàn thành không đồng nghĩa phần hậu kỳ cũng xong."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 482.29,
+    "end": 486.79,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 487.17,
+    "end": 492.74,
+    "text": "Điểm cần lưu ý là Số chương hoàn thành không đồng nghĩa phần hậu kỳ cũng xong."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 493.17,
+    "end": 496.82,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục tiến độ quay."
+  }
+]

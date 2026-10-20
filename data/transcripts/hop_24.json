@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Trước khi vào nội dung chính, có ai cần bổ sung gì từ buổi trước không? Hôm nay mình trao đổi về ngân sách quý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.79,
+    "end": 13.36,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.68,
+    "end": 19.47,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.77,
+    "end": 25.49,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.87,
+    "end": 31.37,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.61,
+    "end": 38.11,
+    "text": "Mục 1 là dự toán đầu kỳ. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 38.26,
+    "end": 41.47,
+    "text": "Bảng dự toán ban đầu là 950 triệu cho cả quý."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 41.94,
+    "end": 47.37,
+    "text": "Mình ghi nhận thông tin đó. Số này gồm khoản dự phòng 80 triệu chưa phân bổ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 47.5,
+    "end": 51.43,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 51.8,
+    "end": 58.59,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bảng dự toán ban đầu là 950 triệu cho cả quý."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 58.76,
+    "end": 63.33,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 63.46,
+    "end": 69.39,
+    "text": "Với phần dự toán đầu kỳ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 69.81,
+    "end": 75.16,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 75.51,
+    "end": 80.37,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 80.52,
+    "end": 87.8,
+    "text": "Mục 2 là chi phí đã dùng. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 88.22,
+    "end": 91.44,
+    "text": "Chi phí ghi nhận đến cuối tháng là 612 triệu."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 91.6,
+    "end": 96.46,
+    "text": "Về ý vừa nêu, một số hóa đơn chờ phê duyệt chưa được ghi vào số này."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 96.63,
+    "end": 100.56,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 100.91,
+    "end": 105.69,
+    "text": "Mình nói rõ thêm nhé: Chi phí ghi nhận đến cuối tháng là 612 triệu."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 105.97,
+    "end": 109.47,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 109.65,
+    "end": 115.65,
+    "text": "Với phần chi phí đã dùng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 115.98,
+    "end": 121.48,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 121.65,
+    "end": 126.51,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 126.83,
+    "end": 133.55,
+    "text": "Mục 3 là đề xuất bổ sung. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 133.68,
+    "end": 137.47,
+    "text": "Nhóm vận hành đề nghị thêm 45 triệu để thay thiết bị."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 137.6,
+    "end": 142.45,
+    "text": "Mình hỏi thêm một chút: Đây là đề xuất, không phải chi phí đã duyệt."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 142.89,
+    "end": 147.53,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 147.99,
+    "end": 153.35,
+    "text": "Điểm cần giữ trong ghi chú là: Đây là đề xuất, không phải chi phí đã duyệt."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 153.52,
+    "end": 158.09,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 158.47,
+    "end": 164.47,
+    "text": "Với phần đề xuất bổ sung, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 164.71,
+    "end": 170.06,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 170.37,
+    "end": 175.09,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 175.27,
+    "end": 181.84,
+    "text": "Mục 4 là cách tính tỷ lệ. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 182.04,
+    "end": 186.25,
+    "text": "Nếu lấy 612 chia 950 thì mức sử dụng khoảng 64,4 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 186.44,
+    "end": 193.01,
+    "text": "Về ý vừa nêu, nếu bỏ khoản dự phòng khỏi mẫu số thì tỷ lệ sử dụng ngân sách phân bổ sẽ khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 193.19,
+    "end": 198.98,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 199.4,
+    "end": 205.18,
+    "text": "Mình nói rõ thêm nhé: Nếu lấy 612 chia 950 thì mức sử dụng khoảng 64,4 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 205.5,
+    "end": 209.0,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 209.45,
+    "end": 215.45,
+    "text": "Với phần cách tính tỷ lệ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 215.86,
+    "end": 221.22,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 221.55,
+    "end": 226.98,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 227.38,
+    "end": 234.09,
+    "text": "Mục 5 là khoản tiết kiệm. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 234.31,
+    "end": 238.17,
+    "text": "Nhà cung cấp giảm báo giá 12 phần trăm so với bản đầu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 238.29,
+    "end": 245.22,
+    "text": "Mình ghi nhận thông tin đó. Mức giảm áp dụng cho hạng mục thiết bị, không phải toàn bộ ngân sách."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 245.58,
+    "end": 251.37,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 251.66,
+    "end": 258.81,
+    "text": "Điểm cần giữ trong ghi chú là: Mức giảm áp dụng cho hạng mục thiết bị, không phải toàn bộ ngân sách."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 259.19,
+    "end": 263.84,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 264.03,
+    "end": 270.03,
+    "text": "Với phần khoản tiết kiệm, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 270.16,
+    "end": 275.16,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 275.31,
+    "end": 280.02,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 280.27,
+    "end": 284.99,
+    "text": "Mục 6 là phạm vi kỳ. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 285.19,
+    "end": 287.69,
+    "text": "Bảng hiện tại là lũy kế từ đầu quý."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 288.17,
+    "end": 293.88,
+    "text": "Mình ghi nhận thông tin đó. Không so trực tiếp với số chi riêng của tháng trước."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 294.23,
+    "end": 298.73,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 298.9,
+    "end": 304.83,
+    "text": "Điểm cần giữ trong ghi chú là: Không so trực tiếp với số chi riêng của tháng trước."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 305.14,
+    "end": 310.92,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 311.05,
+    "end": 316.7,
+    "text": "Với phần phạm vi kỳ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 317.18,
+    "end": 322.53,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 322.75,
+    "end": 328.18,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 328.55,
+    "end": 335.41,
+    "text": "Mục 7 là phê duyệt. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 335.71,
+    "end": 340.28,
+    "text": "Các khoản ngoài kế hoạch cần trưởng bộ phận duyệt trước khi mua."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 340.44,
+    "end": 345.15,
+    "text": "Về ý vừa nêu, im lặng trong cuộc họp không có nghĩa là đồng ý chi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 345.48,
+    "end": 351.27,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 351.62,
+    "end": 359.12,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Các khoản ngoài kế hoạch cần trưởng bộ phận duyệt trước khi mua."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 359.55,
+    "end": 363.47,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 363.66,
+    "end": 369.23,
+    "text": "Với phần phê duyệt, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 369.62,
+    "end": 375.12,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 375.49,
+    "end": 378.71,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 379.18,
+    "end": 385.39,
+    "text": "Mục 8 là kết luận. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 385.83,
+    "end": 391.54,
+    "text": "Báo cáo phân biệt dự toán tổng, ngân sách phân bổ, khoản đã dùng và đề xuất mới."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 391.98,
+    "end": 396.91,
+    "text": "Mình hỏi thêm một chút: Phần bổ sung 45 triệu tiếp tục chờ phê duyệt."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 397.31,
+    "end": 401.89,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 402.09,
+    "end": 407.52,
+    "text": "Điểm cần giữ trong ghi chú là: Phần bổ sung 45 triệu tiếp tục chờ phê duyệt."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 407.77,
+    "end": 412.27,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 412.39,
+    "end": 417.89,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 418.06,
+    "end": 423.56,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 423.94,
+    "end": 428.16,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 428.43,
+    "end": 435.01,
+    "text": "Khi tổng hợp, cần ghi rõ định nghĩa, mẫu số, phạm vi và trạng thái xác nhận của từng con số."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 435.29,
+    "end": 441.07,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 441.49,
+    "end": 445.42,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 445.56,
+    "end": 449.06,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 449.49,
+    "end": 456.92,
+    "text": "Quay lại phần dự toán đầu kỳ, mình muốn giữ đúng ngữ cảnh: Bảng dự toán ban đầu là 950 triệu cho cả quý."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 457.24,
+    "end": 463.32,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Số này gồm khoản dự phòng 80 triệu chưa phân bổ."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 463.48,
+    "end": 468.13,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 468.52,
+    "end": 473.1,
+    "text": "Mình xác nhận lại: Bảng dự toán ban đầu là 950 triệu cho cả quý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 473.41,
+    "end": 477.2,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục dự toán đầu kỳ."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 477.6,
+    "end": 485.1,
+    "text": "Quay lại phần chi phí đã dùng, mình muốn giữ đúng ngữ cảnh: Chi phí ghi nhận đến cuối tháng là 612 triệu."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 485.29,
+    "end": 491.79,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Một số hóa đơn chờ phê duyệt chưa được ghi vào số này."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 492.19,
+    "end": 495.69,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 496.13,
+    "end": 501.28,
+    "text": "Điểm cần lưu ý là Một số hóa đơn chờ phê duyệt chưa được ghi vào số này."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 501.6,
+    "end": 505.46,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục chi phí đã dùng."
+  }
+]

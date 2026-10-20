@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Trước khi vào nội dung chính, có ai cần bổ sung gì từ buổi trước không? Hôm nay mình trao đổi về sự cố gián đoạn dịch vụ."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.8,
+    "end": 13.37,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.51,
+    "end": 19.3,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.69,
+    "end": 25.41,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.75,
+    "end": 31.25,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.62,
+    "end": 38.47,
+    "text": "Mục 1 là thời điểm phát sinh. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 38.77,
+    "end": 44.48,
+    "text": "Người dùng báo lỗi lúc 9 giờ 12, còn cảnh báo monitoring xuất hiện lúc 9 giờ 08."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 44.75,
+    "end": 50.39,
+    "text": "Về ý vừa nêu, đó là hai mốc khác nhau: cảnh báo trước, phản ánh người dùng sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 50.7,
+    "end": 55.34,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 55.54,
+    "end": 62.83,
+    "text": "Mình nói rõ thêm nhé: Người dùng báo lỗi lúc 9 giờ 12, còn cảnh báo monitoring xuất hiện lúc 9 giờ 08."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 63.16,
+    "end": 67.81,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 68.19,
+    "end": 74.48,
+    "text": "Với phần thời điểm phát sinh, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 74.85,
+    "end": 80.35,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 80.61,
+    "end": 84.82,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 85.05,
+    "end": 90.27,
+    "text": "Mục 2 là phạm vi ảnh hưởng. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 90.57,
+    "end": 94.15,
+    "text": "Ước tính ban đầu có khoảng 800 phiên bị ảnh hưởng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 94.37,
+    "end": 99.79,
+    "text": "Mình hỏi thêm một chút: Sau khi lọc retry tự động, số phiên duy nhất là 624."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 100.23,
+    "end": 104.16,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 104.4,
+    "end": 109.54,
+    "text": "Mình nói rõ thêm nhé: Ước tính ban đầu có khoảng 800 phiên bị ảnh hưởng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 109.8,
+    "end": 114.3,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 114.61,
+    "end": 120.75,
+    "text": "Với phần phạm vi ảnh hưởng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 121.1,
+    "end": 126.6,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 127.05,
+    "end": 132.48,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 132.64,
+    "end": 140.07,
+    "text": "Mục 3 là nguyên nhân sơ bộ. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 140.31,
+    "end": 143.67,
+    "text": "Log cho thấy pool kết nối cơ sở dữ liệu bị cạn."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 143.88,
+    "end": 151.38,
+    "text": "Mình ghi nhận thông tin đó. Chưa có bằng chứng cho thấy đây là tấn công; không ghi nguyên nhân bảo mật như kết luận."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 151.54,
+    "end": 156.25,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 156.69,
+    "end": 163.62,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Log cho thấy pool kết nối cơ sở dữ liệu bị cạn."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 163.98,
+    "end": 168.62,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 169.02,
+    "end": 175.16,
+    "text": "Với phần nguyên nhân sơ bộ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 175.28,
+    "end": 180.64,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 180.82,
+    "end": 184.04,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 184.19,
+    "end": 191.04,
+    "text": "Mục 4 là khôi phục dịch vụ. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 191.22,
+    "end": 194.65,
+    "text": "Khởi động lại worker giúp tỷ lệ lỗi giảm rõ rệt."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 195.08,
+    "end": 201.15,
+    "text": "Mình hỏi thêm một chút: Đây là biện pháp khôi phục tạm thời, chưa phải xử lý tận gốc."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 201.31,
+    "end": 206.02,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 206.49,
+    "end": 213.49,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Khởi động lại worker giúp tỷ lệ lỗi giảm rõ rệt."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 213.76,
+    "end": 218.33,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 218.5,
+    "end": 224.65,
+    "text": "Với phần khôi phục dịch vụ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 224.95,
+    "end": 229.95,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 230.23,
+    "end": 234.94,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 235.25,
+    "end": 241.96,
+    "text": "Mục 5 là thay đổi cấu hình. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 242.39,
+    "end": 245.75,
+    "text": "Bản cấu hình thử nghiệm tăng pool từ 40 lên 60."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 246.13,
+    "end": 250.91,
+    "text": "Về ý vừa nêu, mức 60 là cấu hình đề xuất, production vẫn đang ở 40."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 251.34,
+    "end": 255.84,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 256.05,
+    "end": 262.98,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bản cấu hình thử nghiệm tăng pool từ 40 lên 60."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 263.44,
+    "end": 266.94,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 267.38,
+    "end": 273.53,
+    "text": "Với phần thay đổi cấu hình, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 273.99,
+    "end": 279.34,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 279.64,
+    "end": 284.5,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 284.76,
+    "end": 292.26,
+    "text": "Mục 6 là theo dõi sau khôi phục. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 292.7,
+    "end": 296.84,
+    "text": "Dashboard ghi tỷ lệ lỗi 2,1 phần trăm trong mười phút đầu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 297.06,
+    "end": 303.71,
+    "text": "Mình hỏi thêm một chút: Sau khi loại health-check, tỷ lệ người dùng gặp lỗi là 0,8 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 303.83,
+    "end": 308.41,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 308.75,
+    "end": 315.89,
+    "text": "Điểm cần giữ trong ghi chú là: Sau khi loại health-check, tỷ lệ người dùng gặp lỗi là 0,8 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 316.16,
+    "end": 321.45,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 321.59,
+    "end": 328.09,
+    "text": "Với phần theo dõi sau khôi phục, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 328.55,
+    "end": 333.55,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 333.81,
+    "end": 338.66,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 338.86,
+    "end": 343.79,
+    "text": "Mục 7 là báo cáo sự cố. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 344.22,
+    "end": 349.22,
+    "text": "Bản nháp cần ghi thời gian phát hiện, thời gian khôi phục và tác động."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 349.44,
+    "end": 356.23,
+    "text": "Mình hỏi thêm một chút: Không dùng thời gian cảnh báo làm thời điểm người dùng bắt đầu gặp lỗi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 356.69,
+    "end": 360.19,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 360.46,
+    "end": 367.74,
+    "text": "Điểm cần giữ trong ghi chú là: Không dùng thời gian cảnh báo làm thời điểm người dùng bắt đầu gặp lỗi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 368.16,
+    "end": 372.88,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 373.27,
+    "end": 379.13,
+    "text": "Với phần báo cáo sự cố, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 379.48,
+    "end": 384.84,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 385.12,
+    "end": 389.98,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 390.29,
+    "end": 396.64,
+    "text": "Mục 8 là hành động tiếp theo. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 396.79,
+    "end": 400.72,
+    "text": "Nhóm chưa chốt tăng pool vĩnh viễn vì cần chạy tải thử."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 401.09,
+    "end": 408.37,
+    "text": "Mình ghi nhận thông tin đó. Quân tổng hợp log, Bình chuẩn bị phương án; lịch kiểm tra sẽ xác nhận sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 408.84,
+    "end": 413.41,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 413.78,
+    "end": 421.28,
+    "text": "Điểm cần giữ trong ghi chú là: Quân tổng hợp log, Bình chuẩn bị phương án; lịch kiểm tra sẽ xác nhận sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 421.58,
+    "end": 425.51,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 425.65,
+    "end": 431.93,
+    "text": "Với phần hành động tiếp theo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 432.31,
+    "end": 437.31,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 437.67,
+    "end": 440.89,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 441.03,
+    "end": 448.53,
+    "text": "Mình nhắc lại: có vài số liệu hoặc mốc thời gian vẫn đang chờ xác minh, nên chưa coi là quyết định cuối cùng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 448.95,
+    "end": 454.73,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 454.97,
+    "end": 458.89,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 459.22,
+    "end": 462.72,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 462.88,
+    "end": 470.38,
+    "text": "Quay lại phần thời điểm phát sinh, mình muốn giữ đúng ngữ cảnh: Người dùng báo lỗi lúc 9 giờ 12, còn cảnh báo monitoring xuất hiện lúc 9 giờ 08."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 470.51,
+    "end": 477.8,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Đó là hai mốc khác nhau: cảnh báo trước, phản ánh người dùng sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 478.15,
+    "end": 483.93,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 484.36,
+    "end": 490.29,
+    "text": "Điểm cần lưu ý là Đó là hai mốc khác nhau: cảnh báo trước, phản ánh người dùng sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 490.56,
+    "end": 494.7,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục thời điểm phát sinh."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 495.04,
+    "end": 502.54,
+    "text": "Quay lại phần phạm vi ảnh hưởng, mình muốn giữ đúng ngữ cảnh: Ước tính ban đầu có khoảng 800 phiên bị ảnh hưởng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 502.82,
+    "end": 509.18,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Sau khi lọc retry tự động, số phiên duy nhất là 624."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 509.45,
+    "end": 513.95,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 514.08,
+    "end": 518.01,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 518.35,
+    "end": 522.35,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục phạm vi ảnh hưởng."
+  }
+]

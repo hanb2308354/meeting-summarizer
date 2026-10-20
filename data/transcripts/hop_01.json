@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về sprint quản lý thư viện."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.67,
+    "end": 13.24,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.42,
+    "end": 19.2,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.46,
+    "end": 25.18,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.57,
+    "end": 31.07,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.26,
+    "end": 37.47,
+    "text": "Mục 1 là database. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 37.88,
+    "end": 43.17,
+    "text": "Sơ đồ quan hệ đã cập nhật, bảng bản sao sách có thêm trạng thái lưu thông."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 43.42,
+    "end": 49.06,
+    "text": "Mình hỏi thêm một chút: Nhóm thống nhất giữ khóa ngoại để tránh dữ liệu mồ côi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 49.33,
+    "end": 54.05,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 54.47,
+    "end": 61.33,
+    "text": "Mình nói rõ thêm nhé: Sơ đồ quan hệ đã cập nhật, bảng bản sao sách có thêm trạng thái lưu thông."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 61.54,
+    "end": 66.25,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 66.38,
+    "end": 71.88,
+    "text": "Với phần database, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 72.01,
+    "end": 77.51,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 77.7,
+    "end": 80.91,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 81.29,
+    "end": 88.65,
+    "text": "Mục 2 là api quản lý sách. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 89.0,
+    "end": 93.43,
+    "text": "Các API thêm, sửa, xóa và tìm kiếm đã chạy ở môi trường local."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 93.75,
+    "end": 99.18,
+    "text": "Về ý vừa nêu, tài liệu request và response sẽ được ghi trong kho dùng chung."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 99.35,
+    "end": 104.0,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 104.25,
+    "end": 110.25,
+    "text": "Mình nói rõ thêm nhé: Các API thêm, sửa, xóa và tìm kiếm đã chạy ở môi trường local."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 110.39,
+    "end": 115.03,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 115.38,
+    "end": 121.45,
+    "text": "Với phần api quản lý sách, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 121.93,
+    "end": 127.28,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 127.72,
+    "end": 133.15,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 133.33,
+    "end": 140.12,
+    "text": "Mục 3 là giao diện tìm kiếm. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 140.43,
+    "end": 144.79,
+    "text": "Bộ lọc theo tên sách, tác giả và thể loại đã có bản đầu tiên."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 145.23,
+    "end": 151.23,
+    "text": "Mình hỏi thêm một chút: Giao diện cần đơn giản để nhân viên thư viện thao tác nhanh."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 151.56,
+    "end": 156.2,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 156.42,
+    "end": 162.35,
+    "text": "Mình nói rõ thêm nhé: Bộ lọc theo tên sách, tác giả và thể loại đã có bản đầu tiên."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 162.83,
+    "end": 166.33,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 166.7,
+    "end": 172.92,
+    "text": "Với phần giao diện tìm kiếm, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 173.17,
+    "end": 178.67,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 178.88,
+    "end": 182.1,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 182.38,
+    "end": 189.81,
+    "text": "Mục 4 là kiểm thử tích hợp. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 190.09,
+    "end": 193.45,
+    "text": "Bộ test kiểm tra luồng mượn và trả sách cơ bản."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 193.82,
+    "end": 199.61,
+    "text": "Mình ghi nhận thông tin đó. Các trường hợp sách đã được mượn hết sẽ được bổ sung."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 199.87,
+    "end": 205.15,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 205.39,
+    "end": 211.39,
+    "text": "Điểm cần giữ trong ghi chú là: Các trường hợp sách đã được mượn hết sẽ được bổ sung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 211.67,
+    "end": 217.45,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 217.6,
+    "end": 223.75,
+    "text": "Với phần kiểm thử tích hợp, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 224.2,
+    "end": 229.56,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 230.02,
+    "end": 233.23,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 233.52,
+    "end": 239.67,
+    "text": "Mục 5 là tài liệu báo cáo. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 240.03,
+    "end": 244.17,
+    "text": "Bản mô tả kiến trúc đã có phần tổng quan và cơ sở dữ liệu."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 244.43,
+    "end": 250.0,
+    "text": "Mình ghi nhận thông tin đó. Nhóm sẽ rà thuật ngữ trước khi nộp bản hoàn chỉnh."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 250.38,
+    "end": 254.31,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 254.78,
+    "end": 260.56,
+    "text": "Điểm cần giữ trong ghi chú là: Nhóm sẽ rà thuật ngữ trước khi nộp bản hoàn chỉnh."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 260.82,
+    "end": 265.46,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 265.66,
+    "end": 271.73,
+    "text": "Với phần tài liệu báo cáo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 272.01,
+    "end": 277.51,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 277.68,
+    "end": 282.39,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 282.51,
+    "end": 288.94,
+    "text": "Mục 6 là chuẩn bị demo. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 289.17,
+    "end": 293.88,
+    "text": "Kịch bản demo đi theo luồng đăng nhập, tìm sách, mượn và trả sách."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 294.28,
+    "end": 301.14,
+    "text": "Mình hỏi thêm một chút: Mọi người thống nhất không trình bày lặp một chức năng ở nhiều màn hình."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 301.44,
+    "end": 306.08,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 306.51,
+    "end": 313.87,
+    "text": "Điểm cần giữ trong ghi chú là: Mọi người thống nhất không trình bày lặp một chức năng ở nhiều màn hình."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 314.01,
+    "end": 318.65,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 318.89,
+    "end": 324.75,
+    "text": "Với phần chuẩn bị demo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 325.14,
+    "end": 330.5,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 330.97,
+    "end": 335.83,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 336.1,
+    "end": 341.1,
+    "text": "Mục 7 là phân nhánh git. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 341.43,
+    "end": 345.22,
+    "text": "Các nhánh feature đã được gộp sau khi xử lý xung đột."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 345.51,
+    "end": 348.8,
+    "text": "Về ý vừa nêu, nhóm sẽ tạo tag cho bản ổn định."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 349.23,
+    "end": 353.73,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 353.9,
+    "end": 359.25,
+    "text": "Mình nói rõ thêm nhé: Các nhánh feature đã được gộp sau khi xử lý xung đột."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 359.44,
+    "end": 362.94,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 363.38,
+    "end": 369.3,
+    "text": "Với phần phân nhánh git, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 369.49,
+    "end": 374.85,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 375.25,
+    "end": 380.68,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 380.91,
+    "end": 385.84,
+    "text": "Mục 8 là lịch làm việc. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 386.23,
+    "end": 389.73,
+    "text": "Buổi kiểm tra tích hợp diễn ra vào chiều thứ năm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 389.92,
+    "end": 395.49,
+    "text": "Mình ghi nhận thông tin đó. Nếu có lỗi chặn demo thì báo ngay trong nhóm chat."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 395.79,
+    "end": 399.72,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 400.17,
+    "end": 405.96,
+    "text": "Điểm cần giữ trong ghi chú là: Nếu có lỗi chặn demo thì báo ngay trong nhóm chat."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 406.2,
+    "end": 410.85,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 411.12,
+    "end": 416.98,
+    "text": "Với phần lịch làm việc, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 417.16,
+    "end": 422.66,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 422.89,
+    "end": 427.61,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 427.76,
+    "end": 434.12,
+    "text": "Các nội dung chính đã rõ; những bước tiếp theo sẽ thực hiện theo quy trình đã thống nhất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 434.35,
+    "end": 440.13,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 440.48,
+    "end": 444.41,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 444.59,
+    "end": 448.09,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 448.54,
+    "end": 456.04,
+    "text": "Quay lại phần database, mình muốn giữ đúng ngữ cảnh: Sơ đồ quan hệ đã cập nhật, bảng bản sao sách có thêm trạng thái lưu thông."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 456.33,
+    "end": 462.9,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Nhóm thống nhất giữ khóa ngoại để tránh dữ liệu mồ côi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 463.26,
+    "end": 469.05,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 469.29,
+    "end": 473.22,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 473.65,
+    "end": 477.01,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục database."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 477.4,
+    "end": 484.9,
+    "text": "Quay lại phần api quản lý sách, mình muốn giữ đúng ngữ cảnh: Các API thêm, sửa, xóa và tìm kiếm đã chạy ở môi trường local."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 485.19,
+    "end": 492.26,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Tài liệu request và response sẽ được ghi trong kho dùng chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 492.64,
+    "end": 498.43,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 498.58,
+    "end": 502.51,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 502.73,
+    "end": 506.66,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục api quản lý sách."
+  }
+]

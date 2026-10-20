@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Trước khi vào nội dung chính, có ai cần bổ sung gì từ buổi trước không? Hôm nay mình trao đổi về đối soát tồn kho."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.66,
+    "end": 13.23,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.51,
+    "end": 19.29,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.62,
+    "end": 25.34,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.65,
+    "end": 31.15,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.63,
+    "end": 38.13,
+    "text": "Mục 1 là tồn đầu ngày. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 38.43,
+    "end": 41.86,
+    "text": "Báo cáo hệ thống hiển thị 1.250 đơn vị đầu ngày."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 42.25,
+    "end": 47.18,
+    "text": "Về ý vừa nêu, con số này chưa tính 35 đơn vị ở khu hàng chờ kiểm tra."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 47.65,
+    "end": 52.94,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 53.16,
+    "end": 60.16,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Báo cáo hệ thống hiển thị 1.250 đơn vị đầu ngày."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 60.33,
+    "end": 63.83,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 64.27,
+    "end": 70.05,
+    "text": "Với phần tồn đầu ngày, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 70.47,
+    "end": 75.47,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 75.94,
+    "end": 80.8,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 81.18,
+    "end": 87.32,
+    "text": "Mục 2 là hàng nhập. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 87.67,
+    "end": 90.88,
+    "text": "Kho nhận 180 đơn vị theo phiếu nhập sáng nay."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 91.26,
+    "end": 96.4,
+    "text": "Về ý vừa nêu, mười hai đơn vị đang chờ QC nên chưa đưa vào tồn khả dụng."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 96.8,
+    "end": 101.51,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 101.74,
+    "end": 106.52,
+    "text": "Mình nói rõ thêm nhé: Kho nhận 180 đơn vị theo phiếu nhập sáng nay."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 106.67,
+    "end": 110.6,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 111.08,
+    "end": 116.65,
+    "text": "Với phần hàng nhập, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 117.04,
+    "end": 122.39,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 122.82,
+    "end": 128.24,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 128.47,
+    "end": 133.12,
+    "text": "Mục 3 là hàng xuất. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 133.32,
+    "end": 138.82,
+    "text": "Phiếu xuất ghi 240 đơn vị, nhưng 8 phiếu đã hủy vẫn nằm trong bản trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 139.07,
+    "end": 145.14,
+    "text": "Mình ghi nhận thông tin đó. Sau khi loại phiếu hủy, lượng xuất thực tế là 232 đơn vị."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 145.57,
+    "end": 150.14,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 150.52,
+    "end": 158.02,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Phiếu xuất ghi 240 đơn vị, nhưng 8 phiếu đã hủy vẫn nằm trong bản trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 158.42,
+    "end": 162.99,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 163.4,
+    "end": 168.97,
+    "text": "Với phần hàng xuất, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 169.16,
+    "end": 174.16,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 174.38,
+    "end": 179.81,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 180.04,
+    "end": 186.4,
+    "text": "Mục 4 là tồn khả dụng. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 186.71,
+    "end": 190.71,
+    "text": "Nếu lấy tồn đầu 1.250 cộng 180 rồi trừ 240 thì ra 1.190."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 191.06,
+    "end": 195.92,
+    "text": "Về ý vừa nêu, phép tính đó chưa xử lý hàng chờ QC và phiếu xuất hủy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 196.27,
+    "end": 200.2,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 200.53,
+    "end": 208.03,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Nếu lấy tồn đầu 1.250 cộng 180 rồi trừ 240 thì ra 1.190."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 208.18,
+    "end": 212.9,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 213.35,
+    "end": 219.13,
+    "text": "Với phần tồn khả dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 219.39,
+    "end": 224.89,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 225.08,
+    "end": 228.29,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 228.6,
+    "end": 235.32,
+    "text": "Mục 5 là đối chiếu thực tế. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 235.57,
+    "end": 239.43,
+    "text": "Kiểm đếm tại kệ cho thấy 1.183 đơn vị có thể lấy ngay."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 239.72,
+    "end": 245.36,
+    "text": "Về ý vừa nêu, chênh lệch bảy đơn vị cần kiểm tra vị trí chuyển kho và hàng lỗi."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 245.77,
+    "end": 250.42,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 250.72,
+    "end": 258.15,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Kiểm đếm tại kệ cho thấy 1.183 đơn vị có thể lấy ngay."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 258.29,
+    "end": 262.79,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 263.18,
+    "end": 269.33,
+    "text": "Với phần đối chiếu thực tế, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 269.8,
+    "end": 274.8,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 275.02,
+    "end": 280.45,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 280.92,
+    "end": 285.99,
+    "text": "Mục 6 là phạm vi báo cáo. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 286.2,
+    "end": 290.62,
+    "text": "Báo cáo ca sáng chỉ tính kho A, còn file tổng hợp có cả kho B."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 290.78,
+    "end": 295.5,
+    "text": "Về ý vừa nêu, không so hai con số nếu chưa thống nhất phạm vi kho."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 295.97,
+    "end": 299.9,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 300.38,
+    "end": 307.88,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Báo cáo ca sáng chỉ tính kho A, còn file tổng hợp có cả kho B."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 308.01,
+    "end": 312.65,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 313.01,
+    "end": 319.01,
+    "text": "Với phần phạm vi báo cáo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 319.21,
+    "end": 324.57,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 324.97,
+    "end": 329.83,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 330.26,
+    "end": 336.55,
+    "text": "Mục 7 là phân công kiểm tra. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 336.83,
+    "end": 342.04,
+    "text": "Lộc rà phiếu xuất, Phúc xác nhận biên bản nhập và Vy kiểm tra khu chờ QC."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 342.34,
+    "end": 347.12,
+    "text": "Mình hỏi thêm một chút: Tạm thời chưa điều chỉnh tồn trên hệ thống."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 347.56,
+    "end": 353.34,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 353.82,
+    "end": 360.6,
+    "text": "Mình nói rõ thêm nhé: Lộc rà phiếu xuất, Phúc xác nhận biên bản nhập và Vy kiểm tra khu chờ QC."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 360.84,
+    "end": 365.34,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 365.61,
+    "end": 371.83,
+    "text": "Với phần phân công kiểm tra, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 372.03,
+    "end": 377.53,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 377.77,
+    "end": 383.2,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 383.61,
+    "end": 389.82,
+    "text": "Mục 8 là kết luận. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 390.11,
+    "end": 395.76,
+    "text": "Số 1.183 là kết quả đếm hàng khả dụng tại kệ, chưa phải tồn kế toán chính thức."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 396.14,
+    "end": 402.57,
+    "text": "Mình ghi nhận thông tin đó. Cuộc họp chưa chốt số cuối cùng; báo cáo ghi rõ đang đối soát."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 403.0,
+    "end": 408.28,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 408.64,
+    "end": 415.28,
+    "text": "Điểm cần giữ trong ghi chú là: Cuộc họp chưa chốt số cuối cùng; báo cáo ghi rõ đang đối soát."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 415.5,
+    "end": 420.0,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 420.43,
+    "end": 425.93,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 426.17,
+    "end": 431.67,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 431.94,
+    "end": 435.15,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 435.53,
+    "end": 443.03,
+    "text": "Mình nhắc lại: có vài số liệu hoặc mốc thời gian vẫn đang chờ xác minh, nên chưa coi là quyết định cuối cùng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 443.49,
+    "end": 449.28,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 449.75,
+    "end": 453.68,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 454.02,
+    "end": 457.52,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 457.74,
+    "end": 465.24,
+    "text": "Quay lại phần tồn đầu ngày, mình muốn giữ đúng ngữ cảnh: Báo cáo hệ thống hiển thị 1.250 đơn vị đầu ngày."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 465.6,
+    "end": 472.17,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Con số này chưa tính 35 đơn vị ở khu hàng chờ kiểm tra."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 472.65,
+    "end": 478.43,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 478.8,
+    "end": 483.58,
+    "text": "Mình xác nhận lại: Báo cáo hệ thống hiển thị 1.250 đơn vị đầu ngày."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 483.93,
+    "end": 487.57,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục tồn đầu ngày."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 487.98,
+    "end": 495.05,
+    "text": "Quay lại phần hàng nhập, mình muốn giữ đúng ngữ cảnh: Kho nhận 180 đơn vị theo phiếu nhập sáng nay."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 495.28,
+    "end": 502.07,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Mười hai đơn vị đang chờ QC nên chưa đưa vào tồn khả dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 502.54,
+    "end": 507.83,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 507.96,
+    "end": 512.54,
+    "text": "Mình xác nhận lại: Kho nhận 180 đơn vị theo phiếu nhập sáng nay."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 512.97,
+    "end": 516.4,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục hàng nhập."
+  }
+]

@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mình bắt đầu nhé, mục tiêu là thống nhất tình hình và ghi rõ những điểm còn mở. Hôm nay mình trao đổi về KPI và kế hoạch quý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.65,
+    "end": 13.22,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.34,
+    "end": 19.13,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.33,
+    "end": 25.05,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.29,
+    "end": 30.79,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.12,
+    "end": 37.69,
+    "text": "Mục 1 là kpi tổng quan. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 37.96,
+    "end": 40.96,
+    "text": "Bản tổng hợp ghi 74 phần trăm tiến độ KPI."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 41.17,
+    "end": 47.53,
+    "text": "Về ý vừa nêu, đây là tỷ lệ hoàn thành theo trọng số, không phải 74 phần trăm số đầu việc."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 47.88,
+    "end": 53.17,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 53.58,
+    "end": 60.15,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bản tổng hợp ghi 74 phần trăm tiến độ KPI."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 60.32,
+    "end": 66.11,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 66.54,
+    "end": 72.4,
+    "text": "Với phần kpi tổng quan, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 72.71,
+    "end": 78.07,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 78.48,
+    "end": 83.33,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 83.54,
+    "end": 90.11,
+    "text": "Mục 2 là kpi từng nhóm. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 90.42,
+    "end": 94.64,
+    "text": "Nhóm vận hành đạt 82 phần trăm, nhóm sản phẩm 68 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 95.1,
+    "end": 100.82,
+    "text": "Về ý vừa nêu, hai tỷ lệ có trọng số khác nhau nên không lấy trung bình đơn giản."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 101.17,
+    "end": 104.67,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 104.81,
+    "end": 110.6,
+    "text": "Mình nói rõ thêm nhé: Nhóm vận hành đạt 82 phần trăm, nhóm sản phẩm 68 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 111.01,
+    "end": 114.93,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 115.22,
+    "end": 121.08,
+    "text": "Với phần kpi từng nhóm, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 121.3,
+    "end": 126.8,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 126.93,
+    "end": 131.79,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 132.24,
+    "end": 137.6,
+    "text": "Mục 3 là mục tiêu người dùng. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 137.87,
+    "end": 141.51,
+    "text": "Mục tiêu là 10.000 người dùng hoạt động hàng tháng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 141.85,
+    "end": 147.35,
+    "text": "Về ý vừa nêu, số đăng ký tích lũy không thay thế chỉ số hoạt động hàng tháng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 147.52,
+    "end": 152.02,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 152.44,
+    "end": 159.15,
+    "text": "Điểm cần giữ trong ghi chú là: Số đăng ký tích lũy không thay thế chỉ số hoạt động hàng tháng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 159.52,
+    "end": 163.45,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 163.79,
+    "end": 170.08,
+    "text": "Với phần mục tiêu người dùng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 170.42,
+    "end": 175.42,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 175.57,
+    "end": 179.78,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 179.97,
+    "end": 186.11,
+    "text": "Mục 4 là chi phí. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 186.54,
+    "end": 191.11,
+    "text": "Chi phí thực hiện là 430 triệu trên ngân sách phân bổ 600 triệu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 191.44,
+    "end": 196.36,
+    "text": "Về ý vừa nêu, ngân sách tổng có thêm 100 triệu dự phòng chưa phân bổ."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 196.54,
+    "end": 201.11,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 201.44,
+    "end": 207.58,
+    "text": "Mình nói rõ thêm nhé: Chi phí thực hiện là 430 triệu trên ngân sách phân bổ 600 triệu."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 207.88,
+    "end": 213.17,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 213.37,
+    "end": 218.79,
+    "text": "Với phần chi phí, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 219.01,
+    "end": 224.01,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 224.46,
+    "end": 229.17,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 229.6,
+    "end": 236.81,
+    "text": "Mục 5 là rủi ro tiến độ. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 237.17,
+    "end": 240.38,
+    "text": "Một số hạng mục phụ thuộc dữ liệu từ đối tác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 240.69,
+    "end": 246.33,
+    "text": "Về ý vừa nêu, ngày dự kiến của hạng mục phụ thuộc không phải cam kết chắc chắn."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 246.68,
+    "end": 250.6,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 250.83,
+    "end": 257.68,
+    "text": "Điểm cần giữ trong ghi chú là: Ngày dự kiến của hạng mục phụ thuộc không phải cam kết chắc chắn."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 257.98,
+    "end": 262.7,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 263.09,
+    "end": 269.02,
+    "text": "Với phần rủi ro tiến độ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 269.21,
+    "end": 274.21,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 274.39,
+    "end": 279.1,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 279.54,
+    "end": 284.9,
+    "text": "Mục 6 là điều chỉnh mục tiêu. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 285.22,
+    "end": 289.29,
+    "text": "Có đề xuất giảm mục tiêu người dùng để phù hợp tình hình."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 289.5,
+    "end": 293.5,
+    "text": "Về ý vừa nêu, đề xuất chưa được ban điều hành thông qua."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 293.65,
+    "end": 298.94,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 299.08,
+    "end": 304.73,
+    "text": "Mình nói rõ thêm nhé: Có đề xuất giảm mục tiêu người dùng để phù hợp tình hình."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 305.21,
+    "end": 310.49,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 310.63,
+    "end": 316.91,
+    "text": "Với phần điều chỉnh mục tiêu, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 317.17,
+    "end": 322.67,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 322.9,
+    "end": 328.33,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 328.7,
+    "end": 335.55,
+    "text": "Mục 7 là chuẩn hóa báo cáo. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 335.78,
+    "end": 340.14,
+    "text": "Mỗi KPI cần ghi định nghĩa, kỳ đo, trọng số và nguồn dữ liệu."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 340.45,
+    "end": 346.09,
+    "text": "Mình hỏi thêm một chút: Nếu định nghĩa thay đổi giữa các kỳ thì phải chú thích."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 346.28,
+    "end": 350.21,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 350.46,
+    "end": 356.38,
+    "text": "Mình nói rõ thêm nhé: Mỗi KPI cần ghi định nghĩa, kỳ đo, trọng số và nguồn dữ liệu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 356.79,
+    "end": 361.29,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 361.58,
+    "end": 367.73,
+    "text": "Với phần chuẩn hóa báo cáo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 368.04,
+    "end": 373.04,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 373.46,
+    "end": 376.67,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 377.06,
+    "end": 383.27,
+    "text": "Mục 8 là kết luận. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 383.43,
+    "end": 389.65,
+    "text": "Bản trình bày tách KPI có trọng số, số đầu việc, người dùng hoạt động và người đăng ký."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 389.9,
+    "end": 394.68,
+    "text": "Mình ghi nhận thông tin đó. Các mục tiêu đề xuất vẫn chờ phê duyệt."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 394.89,
+    "end": 400.17,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 400.63,
+    "end": 408.13,
+    "text": "Mình nói rõ thêm nhé: Bản trình bày tách KPI có trọng số, số đầu việc, người dùng hoạt động và người đăng ký."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 408.4,
+    "end": 411.9,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 412.18,
+    "end": 417.68,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 418.1,
+    "end": 423.46,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 423.75,
+    "end": 428.47,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 428.8,
+    "end": 435.37,
+    "text": "Khi tổng hợp, cần ghi rõ định nghĩa, mẫu số, phạm vi và trạng thái xác nhận của từng con số."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 435.74,
+    "end": 441.52,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 441.7,
+    "end": 445.62,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 445.84,
+    "end": 449.34,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 449.61,
+    "end": 456.75,
+    "text": "Quay lại phần kpi tổng quan, mình muốn giữ đúng ngữ cảnh: Bản tổng hợp ghi 74 phần trăm tiến độ KPI."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 456.92,
+    "end": 464.42,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Đây là tỷ lệ hoàn thành theo trọng số, không phải 74 phần trăm số đầu việc."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 464.84,
+    "end": 469.55,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 469.79,
+    "end": 474.15,
+    "text": "Mình xác nhận lại: Bản tổng hợp ghi 74 phần trăm tiến độ KPI."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 474.37,
+    "end": 478.09,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục kpi tổng quan."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 478.34,
+    "end": 485.84,
+    "text": "Quay lại phần kpi từng nhóm, mình muốn giữ đúng ngữ cảnh: Nhóm vận hành đạt 82 phần trăm, nhóm sản phẩm 68 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 486.32,
+    "end": 493.68,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Hai tỷ lệ có trọng số khác nhau nên không lấy trung bình đơn giản."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 494.03,
+    "end": 499.32,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 499.57,
+    "end": 505.57,
+    "text": "Điểm cần lưu ý là Hai tỷ lệ có trọng số khác nhau nên không lấy trung bình đơn giản."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 505.7,
+    "end": 509.41,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục kpi từng nhóm."
+  }
+]

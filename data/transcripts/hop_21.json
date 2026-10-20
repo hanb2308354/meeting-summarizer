@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về hiệu quả email marketing."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.77,
+    "end": 13.35,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.68,
+    "end": 19.47,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.77,
+    "end": 25.48,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.91,
+    "end": 31.41,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.69,
+    "end": 37.4,
+    "text": "Mục 1 là quy mô gửi. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 37.7,
+    "end": 40.12,
+    "text": "Chiến dịch gửi tới 20.000 địa chỉ."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 40.58,
+    "end": 46.79,
+    "text": "Về ý vừa nêu, có 1.200 địa chỉ bị trả lại nên số email gửi thành công thấp hơn dự kiến."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 46.96,
+    "end": 50.46,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 50.65,
+    "end": 56.65,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Chiến dịch gửi tới 20.000 địa chỉ."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 56.94,
+    "end": 60.44,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 60.71,
+    "end": 66.36,
+    "text": "Với phần quy mô gửi, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 66.73,
+    "end": 72.09,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 72.51,
+    "end": 76.73,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 77.0,
+    "end": 83.78,
+    "text": "Mục 2 là tỷ lệ mở. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 83.91,
+    "end": 86.76,
+    "text": "Nền tảng hiển thị tỷ lệ mở 30 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 86.88,
+    "end": 94.31,
+    "text": "Mình ghi nhận thông tin đó. Chỉ số tính trên email gửi thành công, không phải toàn bộ danh sách ban đầu."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 94.65,
+    "end": 99.29,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 99.63,
+    "end": 104.06,
+    "text": "Mình nói rõ thêm nhé: Nền tảng hiển thị tỷ lệ mở 30 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 104.38,
+    "end": 110.17,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 110.32,
+    "end": 115.82,
+    "text": "Với phần tỷ lệ mở, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 116.07,
+    "end": 121.43,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 121.55,
+    "end": 126.27,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 126.48,
+    "end": 133.05,
+    "text": "Mục 3 là nhấp liên kết. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 133.3,
+    "end": 134.66,
+    "text": "Có 1.080 lượt nhấp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 134.93,
+    "end": 141.5,
+    "text": "Về ý vừa nêu, một người có thể nhấp nhiều lần, nên lượt nhấp không bằng người nhấp duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 141.71,
+    "end": 146.43,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 146.69,
+    "end": 149.62,
+    "text": "Mình nói rõ thêm nhé: Có 1.080 lượt nhấp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 149.8,
+    "end": 154.37,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 154.58,
+    "end": 160.44,
+    "text": "Với phần nhấp liên kết, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 160.89,
+    "end": 165.89,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 166.06,
+    "end": 171.49,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 171.87,
+    "end": 176.59,
+    "text": "Mục 4 là chuyển đổi. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 176.89,
+    "end": 180.17,
+    "text": "Hệ thống ghi nhận 240 đơn hàng sau chiến dịch."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 180.41,
+    "end": 187.48,
+    "text": "Mình hỏi thêm một chút: Chưa xác định tất cả đơn đều đến từ email vì khách có thể vào từ kênh khác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 187.89,
+    "end": 191.82,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 191.95,
+    "end": 199.45,
+    "text": "Điểm cần giữ trong ghi chú là: Chưa xác định tất cả đơn đều đến từ email vì khách có thể vào từ kênh khác."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 199.91,
+    "end": 205.7,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 206.14,
+    "end": 211.78,
+    "text": "Với phần chuyển đổi, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 212.26,
+    "end": 217.26,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 217.51,
+    "end": 222.22,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 222.65,
+    "end": 230.01,
+    "text": "Mục 5 là so sánh nội dung. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 230.14,
+    "end": 232.42,
+    "text": "Mẫu A có tỷ lệ mở cao hơn mẫu B."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 232.67,
+    "end": 239.52,
+    "text": "Về ý vừa nêu, hai mẫu gửi ở thời điểm khác nhau nên chưa thể quy toàn bộ chênh lệch cho tiêu đề."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 239.94,
+    "end": 244.51,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 244.72,
+    "end": 248.58,
+    "text": "Mình nói rõ thêm nhé: Mẫu A có tỷ lệ mở cao hơn mẫu B."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 248.96,
+    "end": 253.6,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 254.02,
+    "end": 260.09,
+    "text": "Với phần so sánh nội dung, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 260.55,
+    "end": 265.55,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 266.0,
+    "end": 270.21,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 270.68,
+    "end": 277.89,
+    "text": "Mục 6 là danh sách nhận. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 278.11,
+    "end": 281.25,
+    "text": "Danh sách có khách mới và khách đã mua hàng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 281.42,
+    "end": 286.5,
+    "text": "Mình hỏi thêm một chút: Nhóm đã loại địa chỉ hủy đăng ký trước khi gửi."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 286.64,
+    "end": 291.92,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 292.1,
+    "end": 298.81,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Danh sách có khách mới và khách đã mua hàng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 299.16,
+    "end": 303.88,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 304.05,
+    "end": 309.98,
+    "text": "Với phần danh sách nhận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 310.43,
+    "end": 315.93,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 316.18,
+    "end": 321.04,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 321.35,
+    "end": 327.49,
+    "text": "Mục 7 là báo cáo. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 327.88,
+    "end": 332.88,
+    "text": "Báo cáo tách gửi thành công, lượt mở, người nhấp duy nhất và đơn hàng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 333.02,
+    "end": 338.31,
+    "text": "Mình ghi nhận thông tin đó. Không gọi 1.080 lượt nhấp là 1.080 khách hàng."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 338.73,
+    "end": 344.01,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 344.38,
+    "end": 351.88,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Báo cáo tách gửi thành công, lượt mở, người nhấp duy nhất và đơn hàng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 352.35,
+    "end": 357.64,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 357.82,
+    "end": 363.25,
+    "text": "Với phần báo cáo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 363.67,
+    "end": 369.03,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 369.21,
+    "end": 372.43,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 372.84,
+    "end": 378.41,
+    "text": "Mục 8 là kết luận. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 378.79,
+    "end": 382.65,
+    "text": "Nhóm thử tiêu đề ở cùng khung giờ trong đợt tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 383.06,
+    "end": 389.92,
+    "text": "Mình ghi nhận thông tin đó. Kết quả hiện tại là tương quan, chưa đủ khẳng định quan hệ nhân quả."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 390.4,
+    "end": 395.04,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 395.16,
+    "end": 402.23,
+    "text": "Điểm cần giữ trong ghi chú là: Kết quả hiện tại là tương quan, chưa đủ khẳng định quan hệ nhân quả."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 402.64,
+    "end": 408.43,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 408.59,
+    "end": 414.09,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 414.37,
+    "end": 419.87,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 420.07,
+    "end": 424.78,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 425.02,
+    "end": 431.59,
+    "text": "Khi tổng hợp, cần ghi rõ định nghĩa, mẫu số, phạm vi và trạng thái xác nhận của từng con số."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 431.94,
+    "end": 437.73,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 437.99,
+    "end": 441.92,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 442.09,
+    "end": 445.59,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 445.77,
+    "end": 452.12,
+    "text": "Quay lại phần quy mô gửi, mình muốn giữ đúng ngữ cảnh: Chiến dịch gửi tới 20.000 địa chỉ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 452.3,
+    "end": 459.8,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Có 1.200 địa chỉ bị trả lại nên số email gửi thành công thấp hơn dự kiến."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 459.97,
+    "end": 463.9,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 464.23,
+    "end": 470.73,
+    "text": "Điểm cần lưu ý là Có 1.200 địa chỉ bị trả lại nên số email gửi thành công thấp hơn dự kiến."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 470.95,
+    "end": 474.45,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục quy mô gửi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 474.85,
+    "end": 481.49,
+    "text": "Quay lại phần tỷ lệ mở, mình muốn giữ đúng ngữ cảnh: Nền tảng hiển thị tỷ lệ mở 30 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 481.94,
+    "end": 489.44,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Chỉ số tính trên email gửi thành công, không phải toàn bộ danh sách ban đầu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 489.85,
+    "end": 494.57,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 494.9,
+    "end": 499.11,
+    "text": "Mình xác nhận lại: Nền tảng hiển thị tỷ lệ mở 30 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 499.44,
+    "end": 502.8,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục tỷ lệ mở."
+  }
+]

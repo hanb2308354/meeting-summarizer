@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Trước khi vào nội dung chính, có ai cần bổ sung gì từ buổi trước không? Hôm nay mình trao đổi về kiểm tra lô sản phẩm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.8,
+    "end": 13.37,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.56,
+    "end": 19.35,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.52,
+    "end": 25.23,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.38,
+    "end": 30.88,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.33,
+    "end": 38.69,
+    "text": "Mục 1 là số liệu kiểm tra. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 38.99,
+    "end": 42.35,
+    "text": "Bảng đầu tiên ghi 2.400 sản phẩm được kiểm tra."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 42.61,
+    "end": 48.46,
+    "text": "Mình hỏi thêm một chút: Con số này gồm cả 300 lượt kiểm tra lại sau khi chỉnh máy."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 48.94,
+    "end": 53.58,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 53.99,
+    "end": 60.35,
+    "text": "Điểm cần giữ trong ghi chú là: Con số này gồm cả 300 lượt kiểm tra lại sau khi chỉnh máy."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 60.83,
+    "end": 66.61,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 66.93,
+    "end": 73.0,
+    "text": "Với phần số liệu kiểm tra, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 73.33,
+    "end": 78.69,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 79.01,
+    "end": 83.22,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 83.67,
+    "end": 89.95,
+    "text": "Mục 2 là tỷ lệ lỗi. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 90.18,
+    "end": 93.18,
+    "text": "Có 96 sản phẩm lỗi trong lần kiểm tra đầu."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 93.63,
+    "end": 101.13,
+    "text": "Mình hỏi thêm một chút: Tỷ lệ 4 phần trăm áp dụng trên 2.400 lượt kiểm tra, không phải tỷ lệ sản phẩm duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 101.56,
+    "end": 106.85,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 107.33,
+    "end": 113.9,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Có 96 sản phẩm lỗi trong lần kiểm tra đầu."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 114.08,
+    "end": 119.37,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 119.7,
+    "end": 125.28,
+    "text": "Với phần tỷ lệ lỗi, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 125.64,
+    "end": 130.64,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 130.95,
+    "end": 135.81,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 136.02,
+    "end": 142.95,
+    "text": "Mục 3 là loại trùng. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 143.17,
+    "end": 147.74,
+    "text": "Sau khi loại lượt kiểm tra lại, mẫu duy nhất còn 2.100 sản phẩm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 148.17,
+    "end": 155.38,
+    "text": "Mình ghi nhận thông tin đó. Trong mẫu duy nhất có 72 sản phẩm không đạt, tỷ lệ khoảng 3,43 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 155.68,
+    "end": 160.4,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 160.7,
+    "end": 168.13,
+    "text": "Điểm cần giữ trong ghi chú là: Trong mẫu duy nhất có 72 sản phẩm không đạt, tỷ lệ khoảng 3,43 phần trăm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 168.46,
+    "end": 171.96,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 172.18,
+    "end": 177.82,
+    "text": "Với phần loại trùng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 178.2,
+    "end": 183.2,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 183.53,
+    "end": 187.74,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 188.01,
+    "end": 195.15,
+    "text": "Mục 4 là phân loại lỗi. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 195.42,
+    "end": 199.49,
+    "text": "Lỗi bề mặt chiếm nhiều nhất, tiếp theo là sai kích thước."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 199.62,
+    "end": 207.05,
+    "text": "Mình hỏi thêm một chút: Một sản phẩm có thể có hai lỗi nên tổng loại lỗi có thể lớn hơn số sản phẩm lỗi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 207.39,
+    "end": 212.03,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 212.25,
+    "end": 219.75,
+    "text": "Điểm cần giữ trong ghi chú là: Một sản phẩm có thể có hai lỗi nên tổng loại lỗi có thể lớn hơn số sản phẩm lỗi."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 219.98,
+    "end": 224.48,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 224.74,
+    "end": 230.6,
+    "text": "Với phần phân loại lỗi, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 230.92,
+    "end": 236.42,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 236.75,
+    "end": 241.47,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 241.63,
+    "end": 247.63,
+    "text": "Mục 5 là lô hàng bị giữ. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 247.8,
+    "end": 250.16,
+    "text": "Lô A tạm giữ để kiểm tra bổ sung."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 250.42,
+    "end": 255.49,
+    "text": "Mình ghi nhận thông tin đó. Tạm giữ không có nghĩa là lô đã bị loại bỏ."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 255.81,
+    "end": 260.31,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 260.66,
+    "end": 265.94,
+    "text": "Điểm cần giữ trong ghi chú là: Tạm giữ không có nghĩa là lô đã bị loại bỏ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 266.19,
+    "end": 270.83,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 271.0,
+    "end": 276.93,
+    "text": "Với phần lô hàng bị giữ, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 277.21,
+    "end": 282.56,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 282.81,
+    "end": 288.24,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 288.7,
+    "end": 295.56,
+    "text": "Mục 6 là kết quả khắc phục. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 295.74,
+    "end": 299.81,
+    "text": "Sau khi chỉnh máy, tỷ lệ lỗi ở mẫu kiểm tra lại thấp hơn."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 300.28,
+    "end": 307.57,
+    "text": "Mình hỏi thêm một chút: Mẫu kiểm tra lại không đại diện cho toàn bộ lô nếu đã chọn theo nhóm nghi ngờ."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 307.75,
+    "end": 311.68,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 312.06,
+    "end": 319.56,
+    "text": "Điểm cần giữ trong ghi chú là: Mẫu kiểm tra lại không đại diện cho toàn bộ lô nếu đã chọn theo nhóm nghi ngờ."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 319.94,
+    "end": 323.44,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 323.66,
+    "end": 329.8,
+    "text": "Với phần kết quả khắc phục, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 330.09,
+    "end": 335.45,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 335.65,
+    "end": 339.86,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 340.12,
+    "end": 347.62,
+    "text": "Mục 7 là quyết định xuất hàng. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 347.89,
+    "end": 351.53,
+    "text": "Nhóm chưa cho xuất lô A cho tới khi QA ký xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 351.99,
+    "end": 357.63,
+    "text": "Về ý vừa nêu, số lượng lỗi cuối cùng cần đối chiếu danh sách sản phẩm duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 358.09,
+    "end": 362.66,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 362.84,
+    "end": 370.06,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Nhóm chưa cho xuất lô A cho tới khi QA ký xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 370.18,
+    "end": 374.11,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 374.31,
+    "end": 380.67,
+    "text": "Với phần quyết định xuất hàng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 380.9,
+    "end": 385.9,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 386.18,
+    "end": 389.39,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 389.51,
+    "end": 395.01,
+    "text": "Mục 8 là báo cáo. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 395.17,
+    "end": 399.88,
+    "text": "Báo cáo phải phân biệt lượt kiểm tra, sản phẩm duy nhất và số lỗi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 400.27,
+    "end": 404.84,
+    "text": "Mình ghi nhận thông tin đó. Không dùng một mẫu số cho mọi tỷ lệ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 405.09,
+    "end": 410.87,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 411.29,
+    "end": 417.58,
+    "text": "Mình nói rõ thêm nhé: Báo cáo phải phân biệt lượt kiểm tra, sản phẩm duy nhất và số lỗi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 417.97,
+    "end": 421.9,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 422.13,
+    "end": 427.56,
+    "text": "Với phần báo cáo, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 427.72,
+    "end": 432.72,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 432.92,
+    "end": 436.14,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 436.51,
+    "end": 443.08,
+    "text": "Khi tổng hợp, cần ghi rõ định nghĩa, mẫu số, phạm vi và trạng thái xác nhận của từng con số."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 443.31,
+    "end": 449.09,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 449.23,
+    "end": 453.16,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 453.29,
+    "end": 456.79,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 457.14,
+    "end": 464.64,
+    "text": "Quay lại phần số liệu kiểm tra, mình muốn giữ đúng ngữ cảnh: Bảng đầu tiên ghi 2.400 sản phẩm được kiểm tra."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 464.89,
+    "end": 471.67,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Con số này gồm cả 300 lượt kiểm tra lại sau khi chỉnh máy."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 471.79,
+    "end": 476.5,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 476.66,
+    "end": 480.59,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 481.01,
+    "end": 484.94,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục số liệu kiểm tra."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 485.19,
+    "end": 492.05,
+    "text": "Quay lại phần tỷ lệ lỗi, mình muốn giữ đúng ngữ cảnh: Có 96 sản phẩm lỗi trong lần kiểm tra đầu."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 492.34,
+    "end": 499.84,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Tỷ lệ 4 phần trăm áp dụng trên 2.400 lượt kiểm tra, không phải tỷ lệ sản phẩm duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 500.25,
+    "end": 505.54,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 505.75,
+    "end": 509.68,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 510.14,
+    "end": 513.57,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục tỷ lệ lỗi."
+  }
+]

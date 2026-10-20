@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mình bắt đầu nhé, mục tiêu là thống nhất tình hình và ghi rõ những điểm còn mở. Hôm nay mình trao đổi về bản tin và hoạt động nhân viên."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.95,
+    "end": 13.52,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.83,
+    "end": 19.62,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.88,
+    "end": 25.59,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.92,
+    "end": 31.42,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.9,
+    "end": 36.9,
+    "text": "Mục 1 là chủ đề bản tin. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 37.23,
+    "end": 42.73,
+    "text": "Bản tin tháng này tập trung vào dự án đã hoàn thành và câu chuyện từ đội ngũ."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 43.09,
+    "end": 49.66,
+    "text": "Mình ghi nhận thông tin đó. Nội dung cần gần gũi, tránh thành danh sách thành tích khô cứng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 49.8,
+    "end": 53.73,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 53.85,
+    "end": 61.35,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bản tin tháng này tập trung vào dự án đã hoàn thành và câu chuyện từ đội ngũ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 61.57,
+    "end": 67.36,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 67.82,
+    "end": 73.75,
+    "text": "Với phần chủ đề bản tin, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 73.99,
+    "end": 79.34,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 79.76,
+    "end": 84.47,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 84.85,
+    "end": 91.43,
+    "text": "Mục 2 là bài phỏng vấn. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 91.74,
+    "end": 96.46,
+    "text": "Mỗi bài phỏng vấn nên có một thông điệp chính và một ví dụ cụ thể."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 96.91,
+    "end": 101.62,
+    "text": "Về ý vừa nêu, người được phỏng vấn duyệt trích dẫn trước khi đăng."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 102.06,
+    "end": 106.64,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 107.07,
+    "end": 114.57,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Mỗi bài phỏng vấn nên có một thông điệp chính và một ví dụ cụ thể."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 114.74,
+    "end": 119.46,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 119.62,
+    "end": 125.48,
+    "text": "Với phần bài phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 125.71,
+    "end": 131.21,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 131.6,
+    "end": 136.31,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 136.47,
+    "end": 143.97,
+    "text": "Mục 3 là ảnh và quyền riêng tư. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 144.36,
+    "end": 147.43,
+    "text": "Chỉ dùng ảnh đã được đồng ý chia sẻ nội bộ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 147.65,
+    "end": 153.44,
+    "text": "Về ý vừa nêu, ảnh có thông tin khách hàng hoặc màn hình làm việc cần kiểm tra kỹ."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 153.9,
+    "end": 158.62,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 158.75,
+    "end": 165.39,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Chỉ dùng ảnh đã được đồng ý chia sẻ nội bộ."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 165.64,
+    "end": 170.28,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 170.7,
+    "end": 177.12,
+    "text": "Với phần ảnh và quyền riêng tư, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 177.43,
+    "end": 182.43,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 182.68,
+    "end": 188.11,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 188.41,
+    "end": 193.41,
+    "text": "Mục 4 là lịch phát hành. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 193.83,
+    "end": 197.9,
+    "text": "Bản nháp gửi biên tập thứ ba, bản cuối phát hành thứ sáu."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 198.14,
+    "end": 203.57,
+    "text": "Mình hỏi thêm một chút: Nếu nội dung chưa được duyệt thì chuyển sang số sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 203.98,
+    "end": 209.76,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 209.93,
+    "end": 217.43,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bản nháp gửi biên tập thứ ba, bản cuối phát hành thứ sáu."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 217.89,
+    "end": 222.6,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 222.97,
+    "end": 228.9,
+    "text": "Với phần lịch phát hành, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 229.08,
+    "end": 234.44,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 234.88,
+    "end": 239.6,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 239.91,
+    "end": 246.62,
+    "text": "Mục 5 là hoạt động gắn kết. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 247.09,
+    "end": 251.09,
+    "text": "Đề xuất tổ chức buổi chia sẻ kỹ năng ngắn giữa các nhóm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 251.45,
+    "end": 256.87,
+    "text": "Mình ghi nhận thông tin đó. Không bắt buộc mọi người tham gia ngoài giờ làm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 257.04,
+    "end": 261.61,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 261.99,
+    "end": 269.49,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Đề xuất tổ chức buổi chia sẻ kỹ năng ngắn giữa các nhóm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 269.86,
+    "end": 273.36,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 273.51,
+    "end": 279.65,
+    "text": "Với phần hoạt động gắn kết, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 279.94,
+    "end": 285.44,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 285.58,
+    "end": 288.8,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 289.22,
+    "end": 294.22,
+    "text": "Mục 6 là kênh phân phối. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 294.37,
+    "end": 297.73,
+    "text": "Bản tin gửi qua email và đăng trên cổng nội bộ."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 298.01,
+    "end": 302.8,
+    "text": "Về ý vừa nêu, bản trên cổng nội bộ là nguồn chính nếu email có lỗi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 302.97,
+    "end": 307.47,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 307.82,
+    "end": 314.75,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Bản tin gửi qua email và đăng trên cổng nội bộ."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 315.17,
+    "end": 319.67,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 320.13,
+    "end": 326.06,
+    "text": "Với phần kênh phân phối, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 326.19,
+    "end": 331.19,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 331.64,
+    "end": 337.06,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 337.19,
+    "end": 343.4,
+    "text": "Mục 7 là đo lường. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 343.63,
+    "end": 347.77,
+    "text": "Nhóm xem lượt đọc và phản hồi để cải thiện cách trình bày."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 347.97,
+    "end": 353.05,
+    "text": "Mình hỏi thêm một chút: Không dùng lượt mở email làm thước đo duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 353.2,
+    "end": 357.91,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 358.31,
+    "end": 363.88,
+    "text": "Điểm cần giữ trong ghi chú là: Không dùng lượt mở email làm thước đo duy nhất."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 364.29,
+    "end": 368.93,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 369.29,
+    "end": 374.79,
+    "text": "Với phần đo lường, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 375.07,
+    "end": 380.43,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 380.68,
+    "end": 386.11,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 386.3,
+    "end": 390.87,
+    "text": "Mục 8 là kết luận. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 391.16,
+    "end": 396.73,
+    "text": "Mọi người thống nhất giữ giọng văn thân thiện và kiểm tra quyền dùng hình ảnh."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 396.86,
+    "end": 402.29,
+    "text": "Mình ghi nhận thông tin đó. Bản nháp đầu tiên sẽ được chia sẻ để nhận góp ý."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 402.66,
+    "end": 407.37,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 407.56,
+    "end": 414.7,
+    "text": "Mình nói rõ thêm nhé: Mọi người thống nhất giữ giọng văn thân thiện và kiểm tra quyền dùng hình ảnh."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 415.11,
+    "end": 419.68,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 420.1,
+    "end": 425.6,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 426.02,
+    "end": 431.38,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 431.62,
+    "end": 435.84,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 436.28,
+    "end": 442.63,
+    "text": "Các nội dung chính đã rõ; những bước tiếp theo sẽ thực hiện theo quy trình đã thống nhất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 442.99,
+    "end": 448.77,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 449.19,
+    "end": 453.12,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 453.37,
+    "end": 456.87,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 457.15,
+    "end": 464.65,
+    "text": "Quay lại phần chủ đề bản tin, mình muốn giữ đúng ngữ cảnh: Bản tin tháng này tập trung vào dự án đã hoàn thành và câu chuyện từ đội ngũ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 464.8,
+    "end": 472.01,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Nội dung cần gần gũi, tránh thành danh sách thành tích khô cứng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 472.24,
+    "end": 476.74,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 477.12,
+    "end": 482.97,
+    "text": "Điểm cần lưu ý là Nội dung cần gần gũi, tránh thành danh sách thành tích khô cứng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 483.33,
+    "end": 487.11,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục chủ đề bản tin."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 487.31,
+    "end": 494.81,
+    "text": "Quay lại phần bài phỏng vấn, mình muốn giữ đúng ngữ cảnh: Mỗi bài phỏng vấn nên có một thông điệp chính và một ví dụ cụ thể."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 495.27,
+    "end": 501.63,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Người được phỏng vấn duyệt trích dẫn trước khi đăng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 501.96,
+    "end": 507.74,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 508.07,
+    "end": 514.14,
+    "text": "Mình xác nhận lại: Mỗi bài phỏng vấn nên có một thông điệp chính và một ví dụ cụ thể."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 514.57,
+    "end": 518.28,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục bài phỏng vấn."
+  }
+]

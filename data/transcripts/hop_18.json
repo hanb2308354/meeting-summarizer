@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về beta ứng dụng di động."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.8,
+    "end": 13.37,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.64,
+    "end": 19.43,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.9,
+    "end": 25.62,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 26.04,
+    "end": 31.54,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.89,
+    "end": 38.89,
+    "text": "Mục 1 là số người thử nghiệm. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 39.18,
+    "end": 41.39,
+    "text": "Danh sách đăng ký có 430 người."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 41.59,
+    "end": 48.73,
+    "text": "Mình hỏi thêm một chút: Chỉ 286 người cài ứng dụng và 214 người hoàn tất ít nhất một phiên dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 49.04,
+    "end": 53.75,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 54.13,
+    "end": 61.63,
+    "text": "Điểm cần giữ trong ghi chú là: Chỉ 286 người cài ứng dụng và 214 người hoàn tất ít nhất một phiên dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 61.77,
+    "end": 66.41,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 66.68,
+    "end": 72.97,
+    "text": "Với phần số người thử nghiệm, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 73.44,
+    "end": 78.44,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 78.74,
+    "end": 84.17,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 84.49,
+    "end": 90.91,
+    "text": "Mục 2 là lỗi đăng nhập. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 91.3,
+    "end": 93.87,
+    "text": "Có 37 báo cáo về đăng nhập thất bại."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 94.17,
+    "end": 101.67,
+    "text": "Về ý vừa nêu, một số báo cáo là cùng người gửi nhiều lần; số tài khoản duy nhất bị ảnh hưởng đang xác minh."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 101.92,
+    "end": 107.21,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 107.49,
+    "end": 111.63,
+    "text": "Mình nói rõ thêm nhé: Có 37 báo cáo về đăng nhập thất bại."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 112.11,
+    "end": 115.61,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 116.01,
+    "end": 121.87,
+    "text": "Với phần lỗi đăng nhập, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 122.06,
+    "end": 127.06,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 127.49,
+    "end": 132.2,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 132.39,
+    "end": 139.32,
+    "text": "Mục 3 là mức độ lỗi. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 139.63,
+    "end": 143.28,
+    "text": "Lỗi đăng nhập được xếp mức cao vì chặn luồng chính."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 143.69,
+    "end": 148.62,
+    "text": "Về ý vừa nêu, lỗi icon lệch được xếp thấp và không cần chặn bản beta."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 148.76,
+    "end": 154.54,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 154.98,
+    "end": 161.12,
+    "text": "Điểm cần giữ trong ghi chú là: Lỗi icon lệch được xếp thấp và không cần chặn bản beta."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 161.51,
+    "end": 165.01,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 165.48,
+    "end": 171.12,
+    "text": "Với phần mức độ lỗi, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 171.49,
+    "end": 176.99,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 177.12,
+    "end": 181.33,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 181.53,
+    "end": 188.24,
+    "text": "Mục 4 là bản sửa. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 188.71,
+    "end": 190.78,
+    "text": "Bản sửa đã chạy trên staging."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 190.99,
+    "end": 196.85,
+    "text": "Mình hỏi thêm một chút: Staging đạt không chứng minh lỗi đã hết trên mọi thiết bị."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 197.33,
+    "end": 201.83,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 202.27,
+    "end": 205.91,
+    "text": "Mình nói rõ thêm nhé: Bản sửa đã chạy trên staging."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 206.1,
+    "end": 211.39,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 211.56,
+    "end": 216.99,
+    "text": "Với phần bản sửa, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 217.15,
+    "end": 222.65,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 222.84,
+    "end": 228.26,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 228.46,
+    "end": 235.67,
+    "text": "Mục 5 là ngày phát hành. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 235.95,
+    "end": 240.38,
+    "text": "Lịch ban đầu ghi thứ tư, nhưng đội kiểm thử xin thêm một ngày."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 240.79,
+    "end": 246.86,
+    "text": "Mình ghi nhận thông tin đó. Thứ tư là mốc cũ; lịch phát hành mới chưa được phê duyệt."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 247.23,
+    "end": 252.51,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 252.81,
+    "end": 258.81,
+    "text": "Mình nói rõ thêm nhé: Lịch ban đầu ghi thứ tư, nhưng đội kiểm thử xin thêm một ngày."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 259.05,
+    "end": 262.55,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 262.82,
+    "end": 268.75,
+    "text": "Với phần ngày phát hành, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 269.14,
+    "end": 274.5,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 274.78,
+    "end": 277.99,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 278.42,
+    "end": 284.57,
+    "text": "Mục 6 là phân công. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 284.92,
+    "end": 289.78,
+    "text": "Linh kiểm tra log, Thư rà báo cáo trùng và Tài chạy regression test."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 289.95,
+    "end": 296.38,
+    "text": "Mình ghi nhận thông tin đó. Nhã tổng hợp quyết định phát hành sau khi có kết quả kiểm thử."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 296.69,
+    "end": 300.19,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 300.37,
+    "end": 306.8,
+    "text": "Mình nói rõ thêm nhé: Linh kiểm tra log, Thư rà báo cáo trùng và Tài chạy regression test."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 306.96,
+    "end": 311.61,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 311.88,
+    "end": 317.45,
+    "text": "Với phần phân công, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 317.58,
+    "end": 322.93,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 323.25,
+    "end": 326.47,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 326.79,
+    "end": 333.21,
+    "text": "Mục 7 là phản hồi trải nghiệm. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 333.58,
+    "end": 339.29,
+    "text": "Người dùng thích luồng đăng ký ngắn nhưng muốn giải thích quyền truy cập rõ hơn."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 339.5,
+    "end": 344.43,
+    "text": "Về ý vừa nêu, đây là đề xuất cải thiện, chưa phải lỗi chặn phát hành."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 344.64,
+    "end": 349.21,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 349.37,
+    "end": 356.87,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Người dùng thích luồng đăng ký ngắn nhưng muốn giải thích quyền truy cập rõ hơn."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 357.04,
+    "end": 361.54,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 361.75,
+    "end": 368.11,
+    "text": "Với phần phản hồi trải nghiệm, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 368.29,
+    "end": 373.79,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 374.07,
+    "end": 377.28,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 377.46,
+    "end": 384.24,
+    "text": "Mục 8 là kết luận. Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 384.36,
+    "end": 389.22,
+    "text": "Nhóm chưa cam kết ngày phát hành cho tới khi xác nhận lỗi đăng nhập."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 389.56,
+    "end": 396.2,
+    "text": "Mình ghi nhận thông tin đó. Báo cáo phân biệt người đăng ký, người cài đặt và người dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 396.58,
+    "end": 400.08,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 400.35,
+    "end": 407.21,
+    "text": "Điểm cần giữ trong ghi chú là: Báo cáo phân biệt người đăng ký, người cài đặt và người dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 407.51,
+    "end": 412.01,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 412.38,
+    "end": 417.88,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 418.07,
+    "end": 423.07,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 423.5,
+    "end": 428.36,
+    "text": "Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 428.8,
+    "end": 436.3,
+    "text": "Mình nhắc lại: có vài số liệu hoặc mốc thời gian vẫn đang chờ xác minh, nên chưa coi là quyết định cuối cùng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 436.43,
+    "end": 442.21,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 442.59,
+    "end": 446.52,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 446.72,
+    "end": 450.22,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 450.59,
+    "end": 457.38,
+    "text": "Quay lại phần số người thử nghiệm, mình muốn giữ đúng ngữ cảnh: Danh sách đăng ký có 430 người."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 457.83,
+    "end": 465.33,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Chỉ 286 người cài ứng dụng và 214 người hoàn tất ít nhất một phiên dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 465.66,
+    "end": 470.16,
+    "text": "Mình bổ sung một ý nhỏ: phần này hiện mới là phương án đề xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 470.39,
+    "end": 477.11,
+    "text": "Điểm cần lưu ý là Chỉ 286 người cài ứng dụng và 214 người hoàn tất ít nhất một phiên dùng thử."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 477.4,
+    "end": 481.55,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục số người thử nghiệm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 481.7,
+    "end": 488.42,
+    "text": "Quay lại phần lỗi đăng nhập, mình muốn giữ đúng ngữ cảnh: Có 37 báo cáo về đăng nhập thất bại."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 488.57,
+    "end": 496.07,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Một số báo cáo là cùng người gửi nhiều lần; số tài khoản duy nhất bị ảnh hưởng đang xác minh."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 496.2,
+    "end": 500.77,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 501.02,
+    "end": 504.95,
+    "text": "Mình chưa có thông tin mới ngoài nội dung vừa trao đổi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 505.18,
+    "end": 508.9,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục lỗi đăng nhập."
+  }
+]

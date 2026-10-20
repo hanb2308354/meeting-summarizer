@@ -1,0 +1,548 @@
+[
+  {
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "text": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về kế hoạch tuyển dụng quý."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 7.9,
+    "end": 13.47,
+    "text": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 13.63,
+    "end": 19.42,
+    "text": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 19.55,
+    "end": 25.26,
+    "text": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 25.57,
+    "end": 31.07,
+    "text": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 31.24,
+    "end": 36.53,
+    "text": "Mục 1 là nhu cầu tuyển dụng. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 36.79,
+    "end": 40.72,
+    "text": "Nhóm kỹ thuật cần thêm một backend developer và một QA."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 41.0,
+    "end": 47.07,
+    "text": "Mình hỏi thêm một chút: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 47.34,
+    "end": 51.27,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 51.43,
+    "end": 58.93,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Nhóm kỹ thuật cần thêm một backend developer và một QA."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 59.09,
+    "end": 62.59,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 63.01,
+    "end": 69.22,
+    "text": "Với phần nhu cầu tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 69.64,
+    "end": 75.14,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 75.46,
+    "end": 79.68,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 79.93,
+    "end": 86.5,
+    "text": "Mục 2 là mô tả công việc. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 86.97,
+    "end": 91.61,
+    "text": "JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 91.95,
+    "end": 97.66,
+    "text": "Mình hỏi thêm một chút: QA cần biết viết test case và báo cáo lỗi tái hiện được."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 98.12,
+    "end": 102.76,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 103.1,
+    "end": 109.31,
+    "text": "Mình nói rõ thêm nhé: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 109.54,
+    "end": 114.83,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 115.12,
+    "end": 121.12,
+    "text": "Với phần mô tả công việc, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 121.51,
+    "end": 127.01,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 127.44,
+    "end": 130.66,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 130.89,
+    "end": 136.97,
+    "text": "Mục 3 là kênh tuyển dụng. Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 137.34,
+    "end": 141.91,
+    "text": "Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 142.03,
+    "end": 148.61,
+    "text": "Mình ghi nhận thông tin đó. Không dùng mô tả quá dài vì ứng viên thường đọc trên điện thoại."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 148.89,
+    "end": 153.47,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 153.88,
+    "end": 161.38,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 161.83,
+    "end": 166.47,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 166.62,
+    "end": 172.62,
+    "text": "Với phần kênh tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 172.93,
+    "end": 178.43,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 178.56,
+    "end": 181.77,
+    "text": "Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 182.06,
+    "end": 187.06,
+    "text": "Mục 4 là vòng phỏng vấn. Cho mình hỏi lại để tránh ghi biên bản sai ý."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 187.27,
+    "end": 191.7,
+    "text": "Vòng đầu trao đổi kinh nghiệm, vòng sau có bài thực hành ngắn."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 192.1,
+    "end": 197.17,
+    "text": "Mình ghi nhận thông tin đó. Bài thực hành phải giống công việc thực tế."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 197.49,
+    "end": 203.28,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 203.58,
+    "end": 208.87,
+    "text": "Điểm cần giữ trong ghi chú là: Bài thực hành phải giống công việc thực tế."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 209.29,
+    "end": 214.01,
+    "text": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 214.16,
+    "end": 220.09,
+    "text": "Với phần vòng phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 220.28,
+    "end": 225.63,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 225.75,
+    "end": 231.18,
+    "text": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 231.49,
+    "end": 238.13,
+    "text": "Mục 5 là lịch phỏng vấn. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 238.45,
+    "end": 241.38,
+    "text": "Các khung giờ sẽ cập nhật vào lịch chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 241.5,
+    "end": 245.36,
+    "text": "Về ý vừa nêu, người phỏng vấn cần phản hồi trong ngày."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 245.65,
+    "end": 249.15,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 249.41,
+    "end": 255.91,
+    "text": "Đúng, ở thời điểm này mình xác nhận được như sau: Các khung giờ sẽ cập nhật vào lịch chung."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 256.39,
+    "end": 259.89,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 260.1,
+    "end": 266.03,
+    "text": "Với phần lịch phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 266.49,
+    "end": 271.49,
+    "text": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 271.69,
+    "end": 276.4,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 276.73,
+    "end": 283.59,
+    "text": "Mục 6 là tiêu chí đánh giá. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 283.83,
+    "end": 288.62,
+    "text": "Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 288.83,
+    "end": 295.19,
+    "text": "Mình ghi nhận thông tin đó. Không nên loại ứng viên chỉ vì một câu trả lời chưa trọn vẹn."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 295.45,
+    "end": 300.02,
+    "text": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 300.45,
+    "end": 306.81,
+    "text": "Mình nói rõ thêm nhé: Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 307.06,
+    "end": 311.7,
+    "text": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 312.01,
+    "end": 318.15,
+    "text": "Với phần tiêu chí đánh giá, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 318.56,
+    "end": 323.91,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 324.33,
+    "end": 329.04,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 329.3,
+    "end": 335.52,
+    "text": "Mục 7 là onboarding. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 335.93,
+    "end": 339.22,
+    "text": "Nhân sự mới có người hướng dẫn trong tuần đầu."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 339.41,
+    "end": 345.7,
+    "text": "Mình hỏi thêm một chút: Tài liệu thiết lập môi trường cần cập nhật trước ngày nhận việc."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 346.09,
+    "end": 350.02,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 350.43,
+    "end": 355.29,
+    "text": "Mình nói rõ thêm nhé: Nhân sự mới có người hướng dẫn trong tuần đầu."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 355.63,
+    "end": 361.41,
+    "text": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 361.7,
+    "end": 367.34,
+    "text": "Với phần onboarding, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 367.49,
+    "end": 372.99,
+    "text": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 373.17,
+    "end": 377.88,
+    "text": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 378.25,
+    "end": 384.32,
+    "text": "Mục 8 là kết luận. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 384.45,
+    "end": 388.16,
+    "text": "Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 388.33,
+    "end": 393.55,
+    "text": "Về ý vừa nêu, buổi rà soát hồ sơ đầu tiên sẽ đặt lịch khi có đủ ứng viên."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 393.81,
+    "end": 397.31,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 397.78,
+    "end": 403.07,
+    "text": "Mình nói rõ thêm nhé: Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 403.32,
+    "end": 407.25,
+    "text": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 407.5,
+    "end": 413.0,
+    "text": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 413.19,
+    "end": 418.55,
+    "text": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 418.92,
+    "end": 423.13,
+    "text": "Mình nhắc lại phạm vi một chút để không trộn với phần khác."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 423.36,
+    "end": 429.72,
+    "text": "Các nội dung chính đã rõ; những bước tiếp theo sẽ thực hiện theo quy trình đã thống nhất."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 430.16,
+    "end": 435.95,
+    "text": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 436.19,
+    "end": 440.11,
+    "text": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?"
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 440.54,
+    "end": 444.04,
+    "text": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây."
+  },
+  {
+    "speaker": "SPEAKER_01",
+    "start": 444.32,
+    "end": 451.82,
+    "text": "Quay lại phần nhu cầu tuyển dụng, mình muốn giữ đúng ngữ cảnh: Nhóm kỹ thuật cần thêm một backend developer và một QA."
+  },
+  {
+    "speaker": "SPEAKER_03",
+    "start": 452.0,
+    "end": 459.0,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 459.24,
+    "end": 462.74,
+    "text": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 463.21,
+    "end": 468.49,
+    "text": "Mình xác nhận lại: Nhóm kỹ thuật cần thêm một backend developer và một QA."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 468.94,
+    "end": 473.01,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục nhu cầu tuyển dụng."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 473.32,
+    "end": 480.82,
+    "text": "Quay lại phần mô tả công việc, mình muốn giữ đúng ngữ cảnh: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ."
+  },
+  {
+    "speaker": "SPEAKER_04",
+    "start": 481.03,
+    "end": 487.67,
+    "text": "Mình nghĩ cần ghi kèm điều kiện này: QA cần biết viết test case và báo cáo lỗi tái hiện được."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 488.01,
+    "end": 493.3,
+    "text": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận."
+  },
+  {
+    "speaker": "SPEAKER_02",
+    "start": 493.44,
+    "end": 499.44,
+    "text": "Mình xác nhận lại: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ."
+  },
+  {
+    "speaker": "SPEAKER_00",
+    "start": 499.71,
+    "end": 503.56,
+    "text": "Mình đã ghi nhận phần bổ sung cho mục mô tả công việc."
+  }
+]
