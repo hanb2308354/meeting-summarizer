@@ -262,6 +262,57 @@ DANH_SACH_CA = (
         ],
         "dang_loi_da_biet": False,
     },
+    {
+        "ten": "D dương: chữ hoa sau ': ' thuộc từ chung không học thành tên",
+        # "Nhóm" học được ở câu đầu (sau dấu ':') làm câu sau ra việc của 'Nhóm'
+        "cau": [
+            "Chào anh Tài, chào cả nhà.",
+            "Điểm cần giữ là: Nhóm sẽ cập nhật nhật ký.",
+            "nhóm sẽ cập nhật nhật ký phần còn lại.",
+        ],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D dương: 'Mẫu A <động từ>' không học 'Mẫu A' hay 'A'",
+        "cau": ["Chào chị Phúc, chào cả nhà.", "Mẫu A chạy thử trước."],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D dương: 'Không' viết hoa sau 'là' không học thành tên",
+        "cau": [
+            "Chào chị Thủy, chào cả nhà.",
+            "Điểm cần lưu ý là Không phải mọi báo cáo sẽ gửi cùng lúc.",
+        ],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D âm: '<Tên> sẽ <động từ>' vẫn ra việc",
+        "cau": ["Chào anh Tài, chào cả nhà.", "Tài sẽ nộp hồ sơ trước thứ Sáu."],
+        "mong_doi": [("Tài", "nộp hồ sơ", "thứ Sáu")],
+    },
+    {
+        "ten": "D âm: 'Nhóm A sẽ gửi báo cáo' giữ nguyên chủ 'Nhóm A'",
+        "cau": ["Chào chị Phúc, chào cả nhà.", "Nhóm A sẽ gửi báo cáo."],
+        "mong_doi": [("Nhóm A", "gửi báo cáo", None)],
+    },
+    {
+        "ten": "D âm: tên ba chữ ở đầu câu vẫn ra việc",
+        "cau": ["Chào chị Thủy, chào cả nhà.", "Lê Minh Tuấn sẽ nộp hồ sơ."],
+        "mong_doi": [("Lê Minh Tuấn", "nộp hồ sơ", None)],
+    },
+    {
+        "ten": "D âm: tên thật sau ': ' đã biết từ trước vẫn ra việc",
+        "cau": ["Chào anh Tài, chào cả nhà.", "Kết luận: Tài sẽ nộp hồ sơ."],
+        "mong_doi": [("Tài", "nộp hồ sơ", None)],
+    },
+    {
+        "ten": "D âm: tên chỉ được giới thiệu sau ': ' vẫn ra việc",
+        "cau": [
+            "Chào anh Tài, chào cả nhà.",
+            "Điểm cần xong: Hạnh làm bảng đối chiếu trước thứ Ba.",
+        ],
+        "mong_doi": [("Hạnh", "bảng đối chiếu", "thứ Ba")],
+    },
 )
 
 
