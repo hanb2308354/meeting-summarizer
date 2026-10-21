@@ -16,7 +16,7 @@
 
 ```
 File ghi âm (.mp3)
-   → [src/asr] faster-whisper: chuyển giọng nói thành văn bản
+   → [src/asr] faster-whisper: chuyển giọng nói thành văn bản; pyannote: tách người nói (A, B, C...)
    → File JSON trong data/transcripts/
    → [src/tien_xu_ly] sửa lỗi nghe nhầm, bỏ từ đệm, đánh dấu câu xã giao, tách từ PyVi   (Hân)
    → File văn bản sạch trong data/processed/   ← ranh giới giữa hai phần
@@ -50,6 +50,17 @@ py -3.11 -m venv venv
 pip install -r requirements.txt
 ```
 
+**Tách người nói** (cài thêm, nặng hơn vì cần torch):
+
+```powershell
+pip install -r requirements_tach_nguoi.txt
+hf auth login        # dán token Hugging Face (loại Read) khi được hỏi
+```
+
+Mô hình `pyannote/speaker-diarization-community-1` yêu cầu đăng nhập huggingface.co, mở
+[trang mô hình](https://huggingface.co/pyannote/speaker-diarization-community-1) và bấm đồng ý điều khoản một lần.
+Chưa cài hoặc chưa có quyền thì chương trình vẫn chép lời, mọi câu gán người `A`.
+
 Nếu PowerShell báo `running scripts is disabled`, chạy lệnh sau một lần rồi kích hoạt lại venv:
 
 ```powershell
@@ -63,7 +74,7 @@ Mỗi file trong `data/transcripts/` là một danh sách các câu:
 ```json
 [
   {
-    "speaker": "SPEAKER_00",
+    "speaker": "A",
     "start": 0.0,
     "end": 2.14,
     "text": "Ok, mình bắt đầu meeting nha."
@@ -73,7 +84,7 @@ Mỗi file trong `data/transcripts/` là một danh sách các câu:
 
 | Trường         | Ý nghĩa                                                      |
 | -------------- | ------------------------------------------------------------ |
-| `speaker`      | Người nói. Hiện chưa tách người nói nên luôn là `SPEAKER_00` |
+| `speaker`      | Người nói: `A`, `B`, `C`... theo thứ tự lên tiếng (nhãn ẩn danh, không phải tên thật). Không tách được người nói thì mọi câu là `A` |
 | `start`, `end` | Thời điểm bắt đầu / kết thúc câu (giây)                      |
 | `text`         | Nội dung câu                                                 |
 
@@ -97,6 +108,7 @@ Quy ước: nếu người nói tự xưng ("mình", "tôi", "em") thì `owner` 
 
 ```powershell
 python src/asr/chuyen_giong_noi.py data/audio/ten_file.mp3
+python src/asr/chuyen_giong_noi.py data/audio/ten_file.mp3 --so-nguoi 3   # biết số người: tách người nói chuẩn hơn
 ```
 
 Kết quả được lưu vào `data/transcripts/ten_file.json`.
@@ -144,6 +156,8 @@ python src/nlp/kiem_cau.py
 | `kiem_thu_asr.py`       | Kiểm thử tự động (không cần tải model); tự chạy trên GitHub mỗi lần push (`.github/workflows/kiem_thu.yml`) |
 | `danh_gia_hf.py`        | Đo model chạy bằng transformers (wav2vec2, PhoWhisper bản gốc) để so với hệ thống |
 | `thu_do_ben.py`         | Thử RAM và thời gian với file rất dài (mặc định 2 giờ) |
+| `tach_nguoi_noi.py`     | Tách người nói (pyannote community-1) và gán người A, B... cho từng chữ |
+| `danh_gia_tach_nguoi.py`| Chấm tách người nói: hội thoại giả từ ViMD (DER) và họp thật có ghi tên người nói (tỉ lệ chữ gán đúng người) |
 
 Định dạng file JSON đầu ra (hợp đồng với phần tóm tắt): xem `docs/dinh_dang_dau_ra.md`.
 
@@ -356,6 +370,7 @@ Hướng mở rộng: gắn hạn theo vị trí (hạn đứng trước việc,
 
 - [x] Chọn công cụ nhận dạng giọng nói: faster-whisper, model `medium`, int8
 - [x] Code chuyển ghi âm thành JSON
+- [x] Tách người nói (pyannote community-1), nhãn A, B, C; chờ đo trên buổi họp thật
 - [x] Xử lý văn bản (`src/nlp`):
   - [x] Chuẩn hóa và tách từ
   - [x] Tóm tắt

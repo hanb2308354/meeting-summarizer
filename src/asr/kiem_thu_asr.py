@@ -37,6 +37,16 @@ asr.TUNG_LUOT_MAC_DINH = False
 # tự lùi về medium); ca kiểm thử chế độ tự tạo thư mục model giả
 asr.MODEL_CHINH_XAC = Path(tempfile.gettempdir()) / "khong_co_model_phowhisper"
 asr.MODEL_NHANH = Path(tempfile.gettempdir()) / "khong_co_model_phowhisper_small"
+tnn = asr.tnn
+
+
+def khong_co_tach_nguoi(*a, **k):
+    raise tnn.LoiTachNguoi("không dùng trong kiểm thử")
+
+
+# Kiểm thử không tải mô hình tách người nói thật (cần mạng + quyền Hugging Face): mặc định coi như
+# chưa cài; các ca tách người nói tự thay bằng mô hình giả
+tnn.nap_mo_hinh = khong_co_tach_nguoi
 CAC_CA = []
 
 
@@ -1404,7 +1414,7 @@ def json_dau_ra_qua_duoc_kiem_tra_cua_phan_tom_tat():
             cac_cau = doc_transcript(tep)
         except ValueError as loi:
             return f"phần tóm tắt không đọc được: {loi}"
-    if len(cac_cau) < 3 or any(c["speaker"] != "SPEAKER_00" or not c["text"].strip() for c in cac_cau):
+    if len(cac_cau) < 3 or any(c["speaker"] != "A" or not c["text"].strip() for c in cac_cau):
         return f"nội dung sai: {cac_cau}"
     if any(a["start"] > b["start"] for a, b in zip(cac_cau, cac_cau[1:])):
         return "các câu không theo thứ tự thời gian"
@@ -1893,6 +1903,169 @@ def tao_bo_hop_that_cat_dung_khuc_va_ghep_loi_goc():
         return f"khúc cắt phải dài 5 giây: {giay}"
     if con_ket_qua_cu:
         return "phải xóa kết quả chấm cũ khi tạo lại bộ"
+
+# ----------------------------------------------------------------------
+# Tách người nói
+# ----------------------------------------------------------------------
+@ca
+def gan_nguoi_theo_khoang_trung_nhieu_nhat_va_doi_ten_a_b():
+    """Chữ thuộc người có khoảng trùng nhiều nhất; chữ rơi vào khe lấy người gần nhất (<= 1 giây);
+    nhãn gốc của pyannote đổi sang A, B theo thứ tự lên tiếng."""
+    cac_tu = [tu(0.0, "một"), tu(0.5, "hai"), tu(2.0, "ba"), tu(2.5, "bốn"), tu(3.2, "năm"), tu(9.0, "sáu")]
+    cac_luot = [(0.0, 1.0, "SPEAKER_05"), (1.9, 3.0, "SPEAKER_02")]
+    nhan = tnn.gan_nguoi_noi(cac_tu, cac_luot)
+    # "năm" (3,2-3,55) không trùng khoảng nào, cách khoảng B 0,375 giây -> B;
+    # "sáu" (9,0) xa mọi khoảng -> theo chữ trước nó (B)
+    if nhan != ["A", "A", "B", "B", "B", "B"]:
+        return f"gán sai: {nhan}"
+    if tnn.gan_nguoi_noi(cac_tu, []) != ["A"] * 6:
+        return "không có khoảng nào thì mọi chữ phải là A"
+    if tnn.ten_nhan(1) != "B" or tnn.ten_nhan(26) != "A2":
+        return "đặt tên nhãn sai"
+
+
+@ca
+def lam_muot_bo_dao_nho_giu_doi_nguoi_that():
+    """Một chữ lạc người kẹp giữa hai cụm cùng người là lệch mốc thời gian -> gán lại; ba chữ thì là đổi
+    người thật -> giữ."""
+    cac_tu = [tu(i * 0.4, f"t{i}") for i in range(9)]
+    if tnn.lam_muot(list("XXXYXXXXX"), cac_tu) != list("XXXXXXXXX"):
+        return "không bỏ được đảo 1 chữ"
+    if tnn.lam_muot(list("XXXYYYXXX"), cac_tu) != list("XXXYYYXXX"):
+        return "xóa nhầm lượt nói 3 chữ"
+    if tnn.lam_muot(list("YXXXXXXXX"), cac_tu) != list("YXXXXXXXX"):
+        return "không được đổi chữ đầu (không có hai bên)"
+
+
+@ca
+def tach_cau_ngat_khi_doi_nguoi_va_ghi_speaker():
+    """Không có dấu câu, không có khoảng ngừng, nhưng đổi người -> phải là 2 câu, đúng người."""
+    cac_tu = chuoi_tu(0, "xong chưa em") + chuoi_tu(1.2, "dạ xong rồi anh")
+    cac_luot = [(0.0, 1.15, "S1"), (1.15, 3.0, "S0")]
+    cau = asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, cac_luot))
+    if [(c["speaker"], c["text"]) for c in cau] != [("A", "xong chưa em"), ("B", "dạ xong rồi anh")]:
+        return f"tách sai: {cau}"
+
+
+@ca
+def cac_khoang_doc_dung_ket_qua_pyannote():
+    """pyannote 4 trả DiarizeOutput: phải dùng bản exclusive (không nói chồng), bỏ khoảng dài 0."""
+    class Doan:
+        def __init__(self, b, k):
+            self.start, self.end = b, k
+
+    class Bang:
+        def __init__(self, ds):
+            self.ds = ds
+
+        def itertracks(self, yield_label=True):
+            return [(Doan(b, k), None, n) for b, k, n in self.ds]
+
+    class KetQua:
+        speaker_diarization = Bang([(0, 5, "S0"), (2, 3, "S1")])
+        exclusive_speaker_diarization = Bang([(3, 5, "S0"), (0, 2, "S0"), (2, 3, "S1"), (4, 4, "S1")])
+
+    if tnn.cac_khoang(KetQua()) != [(0.0, 2.0, "S0"), (2.0, 3.0, "S1"), (3.0, 5.0, "S0")]:
+        return f"đọc sai: {tnn.cac_khoang(KetQua())}"
+
+
+@ca
+def chay_ca_chuong_trinh_co_tach_nguoi():
+    """Chạy đủ dòng lệnh với mô hình tách người nói giả: JSON có người A/B, số người truyền đúng;
+    tách người nói lỗi thì vẫn ghi file (mọi câu là A)."""
+    da_goi = {}
+
+    def tach_gia(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None):
+        da_goi.update(pipeline=pipeline, so_nguoi=so_nguoi)
+        return [(0.0, 2.0, "SPEAKER_01"), (2.0, 9.0, "SPEAKER_00")]
+
+    goc = (tnn.nap_mo_hinh, tnn.tach)
+    try:
+        tnn.nap_mo_hinh = lambda *a, **k: "mo_hinh_gia"
+        tnn.tach = tach_gia
+        cac_doan = [doan(chuoi_tu(0, "Xong chưa em?")), doan(chuoi_tu(2.5, "Dạ xong rồi anh."))]
+        with tempfile.TemporaryDirectory() as tm:
+            tm = Path(tm)
+            ghi_wav(tm / "hop.wav", tieng_noi_gia(5))
+            with contextlib.redirect_stdout(io.StringIO()):
+                ma = chay_main(tm, cac_doan, [str(tm / "hop.wav"), "--so-nguoi", "2"])
+            cau = json.loads((tm / "transcripts" / "hop.json").read_text(encoding="utf-8"))
+            if ma != 0 or [c["speaker"] for c in cau] != ["A", "B"]:
+                return f"mã thoát {ma}, người nói: {[c['speaker'] for c in cau]}"
+            if da_goi != {"pipeline": "mo_hinh_gia", "so_nguoi": 2}:
+                return f"truyền sai tham số: {da_goi}"
+
+            def tach_hong(*a, **k):
+                raise RuntimeError("hết bộ nhớ")
+            tnn.tach = tach_hong
+            with contextlib.redirect_stdout(io.StringIO()) as ra:
+                ma = chay_main(tm, cac_doan, [str(tm / "hop.wav")])
+            cau = json.loads((tm / "transcripts" / "hop.json").read_text(encoding="utf-8"))
+            if ma != 0 or {c["speaker"] for c in cau} != {"A"} or "Tách người nói lỗi" not in ra.getvalue():
+                return f"tách lỗi phải vẫn ghi file, mọi câu A: mã {ma}, {cau}"
+    finally:
+        tnn.nap_mo_hinh, tnn.tach = goc
+
+
+@ca
+def thieu_thu_vien_tach_nguoi_van_chep_loi():
+    """Máy chưa cài pyannote (hoặc chưa có quyền tải mô hình): báo rõ, vẫn ghi file, mọi câu là A;
+    --khong-tach-nguoi thì không tải mô hình tách người nói."""
+    da_tai = []
+
+    def nap_gia(*a, **k):
+        da_tai.append(1)
+        raise tnn.LoiTachNguoi("chưa cài thư viện tách người nói (pyannote)")
+
+    goc = tnn.nap_mo_hinh
+    try:
+        tnn.nap_mo_hinh = nap_gia
+        with tempfile.TemporaryDirectory() as tm:
+            tm = Path(tm)
+            ghi_wav(tm / "hop.wav", tieng_noi_gia(5))
+            with contextlib.redirect_stdout(io.StringIO()) as ra:
+                ma = chay_main(tm, [doan(chuoi_tu(0, "Bạn Tuấn làm slide."))], [str(tm / "hop.wav")])
+            cau = json.loads((tm / "transcripts" / "hop.json").read_text(encoding="utf-8"))
+            if ma != 0 or cau[0]["speaker"] != "A" or "chưa cài thư viện" not in ra.getvalue():
+                return f"mã {ma}, {cau}"
+            with contextlib.redirect_stdout(io.StringIO()):
+                chay_main(tm, [doan(chuoi_tu(0, "Bạn Tuấn làm slide."))],
+                          [str(tm / "hop.wav"), "--khong-tach-nguoi"])
+            if len(da_tai) != 1:
+                return "--khong-tach-nguoi vẫn tải mô hình tách người nói"
+    finally:
+        tnn.nap_mo_hinh = goc
+
+
+@ca
+def loi_goc_ghi_ten_nguoi_noi_doc_dung():
+    """Lời gốc họp thật có thể ghi "Tên: lời" mỗi lượt; dòng không tên là nói tiếp; [chồng] không tính
+    là chữ. Bài không ghi tên (kể cả có "Lưu ý:" giữa câu, giờ "10:30") giữ nguyên như cũ."""
+    import tao_bo_hop_that as th
+    loi, luot = th.doc_loi_goc("Hân: Mình bắt đầu họp nhé.\nTuấn Anh: Ok, xong rồi [chồng] .\n"
+                               "còn slide nữa\nHân: Vậy thứ sáu nộp.")
+    if loi != "Mình bắt đầu họp nhé. Ok, xong rồi. còn slide nữa Vậy thứ sáu nộp.":
+        return f"lời gốc sai: {loi!r}"
+    if [(l["nguoi"], l["chong"]) for l in luot] != [("Hân", False), ("Tuấn Anh", True), ("Hân", False)]:
+        return f"lượt sai: {luot}"
+    for bai in ("Bạn Tuấn làm. Lưu ý: nộp trước 10:30.", "10:30 họp tiếp nhé"):
+        if th.doc_loi_goc(bai) != (bai, None):
+            return f"hiểu nhầm là có tên người nói: {bai!r} -> {th.doc_loi_goc(bai)}"
+
+
+@ca
+def cham_tach_nguoi_theo_chu_ghep_nhan_dung():
+    """Họp thật: ghép nhãn máy (A/B) với tên thật theo số chữ khớp nhiều nhất, đếm chữ gán đúng người;
+    chữ máy nghe sai vẫn tính (gióng hàng theo WER), số viết bằng số hay chữ là một."""
+    import danh_gia_tach_nguoi as dtn
+    goc = [{"nguoi": "Hân", "text": "Mình bắt đầu họp nhé"}, {"nguoi": "Anh", "text": "Ok phần tóm tắt xong rồi"},
+           {"nguoi": "Hân", "text": "Vậy thứ sáu nộp 20 trang"}]
+    may = [{"speaker": "B", "text": "Mình bắt đầu họp nhé."}, {"speaker": "A", "text": "Ok phần tóm tắt xong"},
+           {"speaker": "B", "text": "rồi vậy thứ sáu nộp hai mươi trang"}]
+    kq = dtn.cham_nguoi_theo_chu(goc, may)
+    if kq["anh_xa"] != {"A": "Anh", "B": "Hân"} or (kq["dung"], kq["so_chu"]) != (17, 18):
+        return f"chấm sai: {kq['anh_xa']}, {kq['dung']}/{kq['so_chu']}"
+
 
 if __name__ == "__main__":
     so_dat = 0

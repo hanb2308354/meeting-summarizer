@@ -1,0 +1,307 @@
+# -*- coding: utf-8 -*-
+"""
+Chấm phần tách người nói (tach_nguoi_noi.py) bằng hai cách.
+
+1. hoi_thoai_gia: hội thoại tiếng Việt GIẢ, biết chính xác ai nói lúc nào.
+   Bộ họp đang dùng để chấm nhận dạng không có thông tin người nói, nên lấy ViMD (giọng 63 tỉnh,
+   có mã người nói, CC BY-NC-ND 4.0, chỉ dùng để đánh giá, không phát tán lại). Ghép các câu của
+   2-5 người CÙNG một tỉnh (giọng gần nhau, giống một nhóm họp) thành các cuộc nói chuyện khoảng
+   2 phút, xen kẽ người nói, khoảng lặng 0,2-1 giây. Chấm bằng DER (tỉ lệ lỗi tách người nói, thước
+   đo chuẩn, pyannote.metrics), tách ra 3 phần: nhầm người, bỏ sót tiếng nói, báo nhầm tiếng nói.
+   Hạn chế (ghi khi báo cáo): không có nói chồng, mỗi người ghi bằng micro riêng nên DỄ hơn họp thật.
+   So các cấu hình định sẵn trong một lần chạy (không chỉnh thêm theo kết quả):
+       community-1, không biết số người   |   community-1, biết số người   |   bản cũ 3.1 (nếu tải được)
+
+2. hop_that: buổi họp thật của nhóm, lời gốc có ghi người nói (xem tao_bo_hop_that.py). Không có
+   mốc thời gian của lời gốc nên không tính được DER; thay vào đó so từng chữ máy nghe với lời gốc
+   rồi tính TỈ LỆ CHỮ GÁN ĐÚNG NGƯỜI (ghép nhãn A/B của máy với tên thật theo cách khớp nhiều chữ nhất).
+
+Cách dùng:
+    pip install -r requirements_tach_nguoi.txt
+    python src/asr/danh_gia_tach_nguoi.py hoi_thoai_gia                 (lần đầu tải ViMD ~450 MB)
+    python src/asr/chuyen_giong_noi.py data/bo_danh_gia/hop_that/audio/hop_that_01.wav --so-nguoi 3 --ghi-de
+    python src/asr/danh_gia_tach_nguoi.py hop_that
+"""
+import argparse
+import io
+import json
+import random
+import sys
+import time
+import wave
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import jiwer
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chuyen_giong_noi as asr  # noqa: E402
+import tach_nguoi_noi as tnn  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+SR = asr.TAN_SO_MAU
+THU_MUC_BO = asr.THU_MUC_GOC / "data" / "bo_danh_gia"
+THU_MUC_HOI_THOAI = THU_MUC_BO / "tach_nguoi_hoi_thoai"
+SO_HOI_THOAI = 12
+SO_NGUOI_MOI_HOI_THOAI = (2, 3, 4, 5)   # lần lượt, đủ các cỡ nhóm họp
+DO_DAI_HOI_THOAI = 120.0                # giây
+KHOANG_LANG = (0.2, 1.0)                # giây giữa hai câu
+SO_CAU_TOI_THIEU_MOI_NGUOI = 5
+HAT_GIONG = 2026
+VIEN_DER = 0.5   # bỏ 0,25 giây mỗi bên ranh giới khi tính DER (mốc ranh giới của lời gốc ghép không chính xác tuyệt đối)
+CAU_HINH = [
+    # (tên in ra, mô hình, có cho biết số người không)
+    ("community-1, không biết số người", tnn.MO_HINH_MAC_DINH, False),
+    ("community-1, biết số người", tnn.MO_HINH_MAC_DINH, True),
+    ("bản cũ 3.1, không biết số người", "pyannote/speaker-diarization-3.1", False),
+]
+
+
+# ======================================================================
+# 1. HỘI THOẠI GIẢ TỪ ViMD
+# ======================================================================
+def ghi_wav(duong_dan, song_am):
+    with wave.open(str(duong_dan), "wb") as f:
+        f.setnchannels(1)
+        f.setsampwidth(2)
+        f.setframerate(SR)
+        f.writeframes((np.clip(song_am, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def doc_wav(duong_dan):
+    with wave.open(str(duong_dan)) as f:
+        return np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(np.float32) / 32767
+
+
+def khoang_co_tieng(song_am):
+    """Đầu và cuối phần có tiếng nói trong một câu (bỏ im lặng ở hai đầu file gốc). None nếu không có."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    moc = get_speech_timestamps(song_am, VadOptions(min_silence_duration_ms=1000, speech_pad_ms=0))
+    if not moc:
+        return None
+    return moc[0]["start"] / SR, moc[-1]["end"] / SR
+
+
+def khoa_vung(dong):
+    for cot in ("province_name", "province", "province_code", "region"):
+        if dong.get(cot):
+            return str(dong[cot])
+    return "?"
+
+
+def lay_cau_vimd():
+    """Đọc một file ViMD (dùng lại hàm tải của tai_bo_danh_gia). Trả {vùng: {người: [dòng]}}."""
+    import tai_bo_danh_gia as tbd
+    cau_hinh = dict(tbd.CAC_BO["vimd"], cac_tep=tbd.CAC_BO["vimd"]["cac_tep"][:1])
+    cac_dong = tbd.cac_dong_parquet(cau_hinh, THU_MUC_BO / "vimd")
+    nhom = defaultdict(lambda: defaultdict(list))
+    for _, dong in cac_dong:
+        nguoi = dong.get("speakerID")
+        if nguoi and len(tbd.lay_van_ban(dong, cau_hinh).split()) >= 3:
+            nhom[khoa_vung(dong)][str(nguoi)].append(dong)
+    return {vung: {n: ds for n, ds in nguoi.items() if len(ds) >= SO_CAU_TOI_THIEU_MOI_NGUOI}
+            for vung, nguoi in nhom.items()}
+
+
+def song_am_cua_dong(dong):
+    import tai_bo_danh_gia as tbd
+    from faster_whisper import decode_audio
+    du_lieu, _ = tbd.am_thanh_parquet(dong["_tep"], dong["_dong"])
+    return decode_audio(io.BytesIO(du_lieu), sampling_rate=SR)
+
+
+def tao_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, hat_giong=HAT_GIONG):
+    """Tạo (hoặc dùng lại) các hội thoại giả: <id>.wav + <id>.json [{"start","end","nguoi"}]."""
+    THU_MUC_HOI_THOAI.mkdir(parents=True, exist_ok=True)
+    tep_ds = THU_MUC_HOI_THOAI / "danh_sach.json"
+    if tep_ds.exists():
+        ds = json.loads(tep_ds.read_text(encoding="utf-8"))
+        if len(ds) >= so_hoi_thoai and all((THU_MUC_HOI_THOAI / m["tep"]).exists() for m in ds):
+            return ds[:so_hoi_thoai]
+    print("Tạo hội thoại giả từ ViMD (chỉ làm lần đầu)...")
+    theo_vung = lay_cau_vimd()
+    ngau_nhien = random.Random(hat_giong)
+    ds = []
+    for i in range(so_hoi_thoai):
+        k = SO_NGUOI_MOI_HOI_THOAI[i % len(SO_NGUOI_MOI_HOI_THOAI)]
+        vung_du = sorted(v for v, nguoi in theo_vung.items() if len(nguoi) >= k)
+        if not vung_du:
+            print(f"  ⚠ Không vùng nào đủ {k} người có từ {SO_CAU_TOI_THIEU_MOI_NGUOI} câu, bỏ hội thoại {i + 1}")
+            continue
+        vung = ngau_nhien.choice(vung_du)
+        cac_nguoi = ngau_nhien.sample(sorted(theo_vung[vung]), k)
+        con_lai = {n: ngau_nhien.sample(theo_vung[vung][n], len(theo_vung[vung][n])) for n in cac_nguoi}
+        manh, nhan, t, truoc, so_cau_hong = [], [], 0.0, None, 0
+        while t < DO_DAI_HOI_THOAI and so_cau_hong < 50:
+            # Đổi người phần lớn thời gian; thỉnh thoảng một người nói hai câu liền
+            ung_vien = [n for n in cac_nguoi if n != truoc] if ngau_nhien.random() > 0.2 or truoc is None \
+                else [truoc]
+            nguoi = ngau_nhien.choice(ung_vien)
+            if not con_lai[nguoi]:
+                con_lai[nguoi] = ngau_nhien.sample(theo_vung[vung][nguoi], len(theo_vung[vung][nguoi]))
+            song = song_am_cua_dong(con_lai[nguoi].pop())
+            co_tieng = khoang_co_tieng(song)
+            if co_tieng is None:   # câu không có tiếng nói (file gốc hỏng): bỏ qua
+                so_cau_hong += 1
+                continue
+            lang = np.zeros(int(ngau_nhien.uniform(*KHOANG_LANG) * SR), dtype=np.float32)
+            manh += [lang, song.astype(np.float32)]
+            t += len(lang) / SR
+            nhan.append({"start": round(t + co_tieng[0], 3), "end": round(t + co_tieng[1], 3), "nguoi": nguoi})
+            t += len(song) / SR
+            truoc = nguoi
+        if not nhan:
+            print(f"  ⚠ Hội thoại {i + 1}: không lấy được câu nào có tiếng nói, bỏ qua")
+            continue
+        ma = f"hoi_thoai_{i + 1:02d}_{k}nguoi"
+        ghi_wav(THU_MUC_HOI_THOAI / f"{ma}.wav", np.concatenate(manh))
+        (THU_MUC_HOI_THOAI / f"{ma}.json").write_text(json.dumps(nhan, ensure_ascii=False), encoding="utf-8")
+        ds.append({"id": ma, "tep": f"{ma}.wav", "so_nguoi": k, "vung": vung, "do_dai": round(t, 1)})
+        print(f"  {ma}: {k} người, vùng {vung}, {t:.0f} giây, {len(nhan)} câu")
+    tep_ds.write_text(json.dumps(ds, ensure_ascii=False, indent=2), encoding="utf-8")
+    return ds
+
+
+def thanh_annotation(cac_khoang):
+    from pyannote.core import Annotation, Segment
+    bang = Annotation()
+    for i, (b, k, n) in enumerate(cac_khoang):
+        bang[Segment(b, k), i] = n
+    return bang
+
+
+def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
+    from pyannote.metrics.diarization import DiarizationErrorRate
+    ds = tao_hoi_thoai(so_hoi_thoai)
+    print(f"\n{len(ds)} hội thoại giả, tổng {sum(m['do_dai'] for m in ds) / 60:.1f} phút, "
+          f"số người: {dict(sorted(Counter(m['so_nguoi'] for m in ds).items()))}")
+    print("Chỉ số: DER (càng thấp càng tốt) = nhầm người + bỏ sót tiếng nói + báo nhầm tiếng nói, "
+          f"bỏ {VIEN_DER / 2:g} giây mỗi bên ranh giới.\n")
+    tong_ket = []
+    for ten, mo_hinh, biet_so_nguoi in CAU_HINH:
+        print(f"=== {ten} ({mo_hinh}) ===")
+        try:
+            pipeline = tnn.nap_mo_hinh(mo_hinh, so_luong)
+        except tnn.LoiTachNguoi as loi:
+            print(f"  bỏ qua: {loi}\n")
+            continue
+        do = DiarizationErrorRate(collar=VIEN_DER)
+        tong = Counter()
+        dung_so_nguoi = 0
+        thoi_gian = do_dai = 0.0
+        for m in ds:
+            song = doc_wav(THU_MUC_HOI_THOAI / m["tep"])
+            goc = json.loads((THU_MUC_HOI_THOAI / f"{m['id']}.json").read_text(encoding="utf-8"))
+            bd = time.time()
+            ra = tnn.tach(song, pipeline, so_nguoi=m["so_nguoi"] if biet_so_nguoi else None)
+            thoi_gian += time.time() - bd
+            do_dai += len(song) / SR
+            chi_tiet = do(thanh_annotation([(g["start"], g["end"], g["nguoi"]) for g in goc]),
+                          thanh_annotation(ra), detailed=True)
+            for khoa in ("confusion", "missed detection", "false alarm", "total"):
+                tong[khoa] += chi_tiet[khoa]
+            so_doan_ra = len({n for _, _, n in ra})
+            dung_so_nguoi += so_doan_ra == m["so_nguoi"]
+            print(f"  {m['id']:<22} DER {chi_tiet['diarization error rate']:6.1%} | đoán {so_doan_ra} người "
+                  f"(thật {m['so_nguoi']})")
+        der = (tong["confusion"] + tong["missed detection"] + tong["false alarm"]) / tong["total"]
+        dong = (f"{ten:<34} DER {der:6.1%} | nhầm người {tong['confusion'] / tong['total']:6.1%} | "
+                f"bỏ sót {tong['missed detection'] / tong['total']:5.1%} | báo nhầm "
+                f"{tong['false alarm'] / tong['total']:5.1%} | đúng số người {dung_so_nguoi}/{len(ds)} | "
+                f"tốc độ {thoi_gian / do_dai:.2f}x độ dài")
+        tong_ket.append(dong)
+        print(f"  -> {dong}\n")
+    print("=== TỔNG KẾT TÁCH NGƯỜI NÓI (hội thoại giả ViMD) ===")
+    for dong in tong_ket:
+        print(dong)
+
+
+# ======================================================================
+# 2. HỌP THẬT: TỈ LỆ CHỮ GÁN ĐÚNG NGƯỜI
+# ======================================================================
+def tu_kem_nguoi(cac_doan, khoa_nguoi, khoa_chu):
+    """[(chữ đã chuẩn hóa, người)] cho cả bài, chuẩn hóa giống lúc chấm lỗi nhận dạng."""
+    import danh_gia_bo as dg
+    ket_qua = []
+    for d in cac_doan:
+        for chu in dg.chuan_hoa_danh_gia(d[khoa_chu]).split():
+            ket_qua.append((chu, d[khoa_nguoi]))
+    return ket_qua
+
+
+def ghep_nhan(cap):
+    """Ghép nhãn máy (A, B...) với tên thật sao cho nhiều chữ khớp nhất (thuật toán Hungary)."""
+    from scipy.optimize import linear_sum_assignment
+    that = sorted({a for a, _ in cap})
+    may = sorted({b for _, b in cap})
+    dem = Counter(cap)
+    bang = np.array([[dem[(a, b)] for b in may] for a in that])
+    hang, cot = linear_sum_assignment(-bang)
+    return {may[c]: that[h] for h, c in zip(hang, cot)}, bang, that, may
+
+
+def cham_nguoi_theo_chu(cac_luot_goc, cac_cau_may):
+    """So từng chữ (theo cách gióng hàng của WER), trả số liệu tỉ lệ chữ gán đúng người."""
+    goc = tu_kem_nguoi(cac_luot_goc, "nguoi", "text")
+    may = tu_kem_nguoi(cac_cau_may, "speaker", "text")
+    do = jiwer.process_words(" ".join(c for c, _ in goc), " ".join(c for c, _ in may))
+    cap = []
+    for khuc in do.alignments[0]:
+        if khuc.type in ("equal", "substitute"):
+            for i, j in zip(range(khuc.ref_start_idx, khuc.ref_end_idx), range(khuc.hyp_start_idx, khuc.hyp_end_idx)):
+                cap.append((goc[i][1], may[j][1]))
+    if not cap:
+        return None
+    anh_xa, bang, that, nhan_may = ghep_nhan(cap)
+    dung = sum(1 for a, b in cap if anh_xa.get(b) == a)
+    return {"so_chu": len(cap), "dung": dung, "ty_le": dung / len(cap), "anh_xa": anh_xa,
+            "bang": bang, "that": that, "may": nhan_may, "wer": do.wer}
+
+
+def cham_hop_that(ten_bo="hop_that", tep_transcript=None):
+    nhan = json.loads((THU_MUC_BO / ten_bo / "nhan.json").read_text(encoding="utf-8"))[0]
+    if not nhan.get("luot"):
+        sys.exit("Lời gốc chưa ghi người nói. Ghi mỗi lượt một dòng dạng 'Tên: lời nói' rồi chạy lại "
+                 "tao_bo_hop_that.py (xem hướng dẫn trong file đó).")
+    tep = Path(tep_transcript) if tep_transcript else asr.THU_MUC_KET_QUA / (Path(nhan["tep"]).stem + ".json")
+    if not tep.exists():
+        sys.exit(f"Chưa có bản chép lời của máy: {tep}\nChạy trước:  python src/asr/chuyen_giong_noi.py "
+                 f"data/bo_danh_gia/{ten_bo}/{nhan['tep']} --ghi-de  (thêm --so-nguoi N nếu biết số người)")
+    cau = json.loads(tep.read_text(encoding="utf-8"))
+    kq = cham_nguoi_theo_chu(nhan["luot"], cau)
+    if kq is None:
+        sys.exit("Không gióng được chữ nào giữa lời gốc và bản máy.")
+    print(f"=== Tách người nói trên {ten_bo} ({tep.name}) ===")
+    print(f"Người nói thật: {len(kq['that'])} ({', '.join(kq['that'])}); máy tách ra: {len(kq['may'])} "
+          f"({', '.join(kq['may'])})")
+    print("Máy gán -> người thật: " + ", ".join(f"{b} -> {a}" for b, a in sorted(kq["anh_xa"].items())))
+    print(f"Chữ gán đúng người: {kq['dung']}/{kq['so_chu']} = {kq['ty_le']:.1%} "
+          f"(chỉ tính chữ gióng được với lời gốc; lỗi nhận dạng WER {kq['wer']:.1%})")
+    print("\nBảng chữ (hàng: người thật, cột: nhãn máy):")
+    print(" " * 14 + "".join(f"{m:>8}" for m in kq["may"]))
+    for ten, hang in zip(kq["that"], kq["bang"]):
+        print(f"{ten[:12]:<14}" + "".join(f"{x:>8}" for x in hang))
+    so_chong = sum(1 for l in nhan["luot"] if l.get("chong"))
+    if so_chong:
+        print(f"\nCó {so_chong} lượt đánh dấu nói chồng.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that"])
+    parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
+    parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
+    parser.add_argument("--transcript", default=None, help="File JSON máy chép (mặc định data/transcripts/<tên>.json)")
+    parser.add_argument("--so-luong", type=int, default=asr.SO_LUONG_CPU)
+    args = parser.parse_args()
+    if args.viec == "hoi_thoai_gia":
+        cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    else:
+        cham_hop_that(args.ten_bo, args.transcript)
+
+
+if __name__ == "__main__":
+    main()

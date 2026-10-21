@@ -9,8 +9,10 @@ Luồng xử lý:
     3. Nhận dạng giọng nói: faster-whisper, cắt từng lượt nói bằng VAD; chế độ chính xác dùng
                             PhoWhisper + đệm im lặng (xem CHE_DO), chế độ nhanh dùng Whisper medium
     4. Lọc lỗi nhận dạng  : bỏ đoạn "bịa chữ" ở chỗ im lặng/nhiễu, bỏ câu bị lặp
-    5. Tách câu           : theo dấu câu, theo khoảng ngừng, và cắt câu quá dài
-    6. Ghi JSON           : ghi an toàn, đúng format đã thống nhất với phần NLP
+    5. Tách người nói     : pyannote (tach_nguoi_noi.py) cho biết ai nói lúc nào, gán người A, B...
+                            cho từng chữ; thiếu thư viện / chưa có quyền tải mô hình thì mọi câu là "A"
+    6. Tách câu           : theo dấu câu, theo khoảng ngừng, theo chỗ đổi người, và cắt câu quá dài
+    7. Ghi JSON           : ghi an toàn, đúng format đã thống nhất với phần NLP
 
 RANH GIỚI VỚI BƯỚC SAU:
     File này chỉ lo "nghe đúng nhất có thể" và giữ NGUYÊN VĂN chữ Whisper nghe được.
@@ -19,7 +21,7 @@ RANH GIỚI VỚI BƯỚC SAU:
 
 FORMAT ĐẦU RA (đầu vào của src/tien_xu_ly, KHÔNG ĐƯỢC ĐỔI):
     data/transcripts/<tên file ghi âm>.json
-    [{"speaker": "SPEAKER_00", "start": 0.0, "end": 2.14, "text": "..."}]
+    [{"speaker": "A", "start": 0.0, "end": 2.14, "text": "..."}]   (speaker: A, B, C... theo thứ tự lên tiếng)
 
 Cách dùng:
     python src/asr/chuyen_giong_noi.py data/audio/hop_01.mp3
@@ -27,6 +29,7 @@ Cách dùng:
     python src/asr/chuyen_giong_noi.py data/audio/ --ghi-de   (chạy lại cả thư mục)
     python src/asr/chuyen_giong_noi.py data/audio/hop_01.mp3 --loc-nhieu
     python src/asr/chuyen_giong_noi.py data/audio/hop_01.mp3 --khong-tien-xu-ly
+    python src/asr/chuyen_giong_noi.py data/audio/hop_01.mp3 --so-nguoi 3   (biết trước số người: tách chuẩn hơn)
 """
 import argparse
 import dataclasses
@@ -35,12 +38,16 @@ import os
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
 from faster_whisper import BatchedInferencePipeline, WhisperModel, decode_audio
 from faster_whisper.transcribe import Word, get_compression_ratio
 from faster_whisper.vad import VadOptions, get_speech_timestamps
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tach_nguoi_noi as tnn  # noqa: E402  (chỉ nạp torch/pyannote khi thật sự tách người nói)
 
 # In tiếng Việt bằng UTF-8, tránh lỗi bảng mã trên PowerShell
 if hasattr(sys.stdout, "reconfigure"):
@@ -869,6 +876,26 @@ def loc_doan(cac_doan, nhat_ky=None, goi_y="day_du"):
 # ======================================================================
 # 5. TÁCH CÂU
 # ======================================================================
+NGUOI_MAC_DINH = "A"   # nhãn khi không tách người nói (thiếu thư viện, tắt bằng --khong-tach-nguoi)
+
+
+@dataclasses.dataclass
+class TuCoNguoi(Word):
+    """Chữ nhận dạng kèm người nói (A, B...) sau bước tách người nói."""
+    nguoi: str = NGUOI_MAC_DINH
+
+
+def gan_nguoi_vao_tu(cac_tu, cac_luot):
+    """Gắn người nói (từ các khoảng của tach_nguoi_noi.tach) vào từng chữ."""
+    nhan = tnn.gan_nguoi_noi(cac_tu, cac_luot)
+    return [TuCoNguoi(start=t.start, end=t.end, word=t.word, probability=t.probability, nguoi=n)
+            for t, n in zip(cac_tu, nhan)]
+
+
+def nguoi_cua(tu):
+    return getattr(tu, "nguoi", NGUOI_MAC_DINH)
+
+
 def ghep_tu(cac_tu):
     """Ghép các từ thành câu, giữ nguyên văn Whisper (chỉ bỏ khoảng trắng thừa)."""
     return re.sub(r"\s+", " ", "".join(tu.word for tu in cac_tu)).strip()
@@ -876,7 +903,9 @@ def ghep_tu(cac_tu):
 
 def tao_cau(cac_tu):
     return {
-        "speaker": "SPEAKER_00",  # Chưa tách người nói, tạm gán một người
+        # Câu luôn được ngắt ở chỗ đổi người (tach_cau) nên cả câu cùng một người; lấy người nói
+        # nhiều chữ nhất cho chắc
+        "speaker": Counter(nguoi_cua(tu) for tu in cac_tu).most_common(1)[0][0],
         "start": round(float(cac_tu[0].start), 2),
         # Mốc thời gian theo từ của Whisper đôi khi lệch: end không được nhỏ hơn start
         # (src/tien_xu_ly/doc_transcript.py báo lỗi cả file nếu start > end)
@@ -896,7 +925,7 @@ def cat_cau_qua_dai(cac_tu):
 
 
 def tach_cau(cac_tu):
-    """Gom từ thành câu: theo dấu câu, theo khoảng ngừng dài, rồi cắt câu quá dài."""
+    """Gom từ thành câu: theo dấu câu, theo khoảng ngừng dài, theo chỗ đổi người nói, rồi cắt câu quá dài."""
     cac_cau_tho = []
     cau_hien_tai = []
     for i, tu in enumerate(cac_tu):
@@ -905,7 +934,8 @@ def tach_cau(cac_tu):
         # Ngừng rất lâu thì luôn chốt, để câu sau không bị lệch mốc thời gian.
         khoang_ngung = tu.start - cau_hien_tai[-1].end if cau_hien_tai else 0.0
         if cau_hien_tai and (
-                khoang_ngung >= KHOANG_NGUNG_LUON_TACH
+                nguoi_cua(tu) != nguoi_cua(cau_hien_tai[-1])   # đổi người nói: luôn sang câu mới
+                or khoang_ngung >= KHOANG_NGUNG_LUON_TACH
                 or (khoang_ngung >= KHOANG_NGUNG_TACH_CAU
                     and cau_hien_tai[-1].end - cau_hien_tai[0].start >= DO_DAI_CAU_TOI_THIEU)):
             cac_cau_tho.append(cau_hien_tai)
@@ -963,11 +993,14 @@ def luu_json(ket_qua, duong_dan_am_thanh):
 # ======================================================================
 # CHƯƠNG TRÌNH CHÍNH
 # ======================================================================
-def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=False, goi_y=None):
+def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=False, goi_y=None,
+                   tach_nguoi=None, so_nguoi=None, toi_thieu_nguoi=None, toi_da_nguoi=None):
+    """tach_nguoi: pipeline pyannote đã tải (tach_nguoi_noi.nap_mo_hinh), None = không tách người nói."""
     print(f"\n=== {duong_dan.name} ===")
     bat_dau = time.time()
 
     song_am = doc_am_thanh(duong_dan)
+    song_am_goc = song_am   # tách người nói chạy trên âm thanh gốc (mô hình được huấn luyện như vậy)
     do_dai = len(song_am) / TAN_SO_MAU
     print(f"Độ dài: {do_dai / 60:.1f} phút")
     for cb in canh_bao_chat_luong(song_am):
@@ -983,6 +1016,19 @@ def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=Fals
     cac_tu, so_bi_loai = nhan_dang(model, song_am, goi_y=goi_y or GOI_Y_MAC_DINH,
                                    tung_luot=TUNG_LUOT_MAC_DINH, dem_im_lang=dem_im_lang,
                                    gop=GOP_LUOT_MAC_DINH if dem_im_lang else 0)
+    if tach_nguoi is not None and cac_tu:
+        print("Đang tách người nói...")
+        bd_tach = time.time()
+        try:
+            cac_luot = tnn.tach(song_am_goc, tach_nguoi, so_nguoi, toi_thieu_nguoi, toi_da_nguoi)
+            cac_tu = gan_nguoi_vao_tu(cac_tu, cac_luot)
+            dem = Counter(nguoi_cua(t) for t in cac_tu)
+            print(f"Tách người nói: {len(dem)} người ("
+                  + ", ".join(f"{n} {so} chữ" for n, so in sorted(dem.items()))
+                  + f"), mất {time.time() - bd_tach:.0f} giây")
+        except Exception as loi:
+            # Không vì tách người nói hỏng mà mất cả bản chép lời: vẫn ghi file, mọi câu là người A
+            print(f"  ⚠ Tách người nói lỗi ({type(loi).__name__}: {loi}), mọi câu gán người {NGUOI_MAC_DINH}")
     ket_qua = tach_cau(cac_tu)
     if not ket_qua:
         # Không ghi file rỗng: src/tien_xu_ly/doc_transcript.py coi danh sách rỗng là lỗi
@@ -1044,6 +1090,14 @@ def main():
                         help=f"Số luồng CPU cho model (mặc định = số nhân thật của máy: {SO_LUONG_CPU})")
     parser.add_argument("--ghi-de", action="store_true",
                         help="Khi chạy cả thư mục: chạy lại cả những file đã có JSON")
+    parser.add_argument("--khong-tach-nguoi", action="store_true",
+                        help="Không tách người nói (mọi câu là người A)")
+    parser.add_argument("--so-nguoi", type=int, default=None,
+                        help="Số người nói trong cuộc họp nếu biết trước (tách người nói chính xác hơn)")
+    parser.add_argument("--toi-thieu-nguoi", type=int, default=None, help="Số người nói ít nhất (nếu biết)")
+    parser.add_argument("--toi-da-nguoi", type=int, default=None, help="Số người nói nhiều nhất (nếu biết)")
+    parser.add_argument("--mo-hinh-tach-nguoi", default=tnn.MO_HINH_MAC_DINH,
+                        help=f"Mô hình tách người nói trên Hugging Face (mặc định {tnn.MO_HINH_MAC_DINH})")
     args = parser.parse_args()
     args.model, dem_im_lang, goi_y, canh_bao = chon_che_do(args.che_do, args.model)
 
@@ -1092,9 +1146,20 @@ def main():
         )
     print(f"Tải model xong ({time.time() - bat_dau:.1f} giây)")
 
+    tach_nguoi = None
+    if not args.khong_tach_nguoi:
+        print(f"Đang tải mô hình tách người nói {args.mo_hinh_tach_nguoi}...")
+        try:
+            tach_nguoi = tnn.nap_mo_hinh(args.mo_hinh_tach_nguoi, args.so_luong)
+            print("Tải mô hình tách người nói xong")
+        except tnn.LoiTachNguoi as loi:
+            print(f"  ⚠ Không tách người nói được: {loi}\n  ⚠ Vẫn chép lời bình thường, mọi câu gán người "
+                  f"{NGUOI_MAC_DINH}.")
+
     for duong_dan in hop_le:
         try:
-            xu_ly_mot_file(model, duong_dan, args.loc_nhieu, not args.khong_tien_xu_ly, dem_im_lang, goi_y)
+            xu_ly_mot_file(model, duong_dan, args.loc_nhieu, not args.khong_tien_xu_ly, dem_im_lang, goi_y,
+                           tach_nguoi, args.so_nguoi, args.toi_thieu_nguoi, args.toi_da_nguoi)
         except LoiDauVao as loi:
             so_loi += 1
             print(f"  ✗ {loi}")

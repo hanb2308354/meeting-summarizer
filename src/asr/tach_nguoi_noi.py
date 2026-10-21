@@ -1,0 +1,190 @@
+# -*- coding: utf-8 -*-
+"""
+Tách người nói (ai nói lúc nào) rồi gán người nói cho từng chữ của phần nhận dạng.
+
+Công cụ: pyannote.audio 4 với mô hình pyannote/speaker-diarization-community-1 (CC BY 4.0).
+Chọn vì là bộ tách người nói mã nguồn mở được dùng rộng rãi nhất, có số đo công khai trên nhiều bộ
+ghi âm họp (AMI, AliMeeting, AISHELL-4) và chạy được trên CPU. Mô hình nằm sau trang "đồng ý điều
+khoản" của Hugging Face: phải đăng nhập, bấm đồng ý một lần trên trang mô hình, rồi máy có token
+(`hf auth login` hoặc biến môi trường HF_TOKEN). Tải một lần, các lần sau dùng bản đã lưu trên máy.
+
+Thư viện này nặng (torch...) nên KHÔNG nằm trong requirements.txt (kiểm thử trên GitHub không cần):
+    pip install -r requirements_tach_nguoi.txt
+Thiếu thư viện hoặc chưa có quyền tải mô hình thì chuyen_giong_noi.py vẫn chạy, mọi câu gán người "A".
+
+Cách gán người cho chữ:
+    1. pyannote trả các khoảng (bắt đầu, kết thúc, người nói). Dùng bản "exclusive" (mỗi lúc chỉ một
+       người, dành sẵn cho việc ghép với chữ nhận dạng) thay vì bản có nói chồng.
+    2. Mỗi chữ thuộc người có khoảng trùng với chữ đó nhiều nhất; chữ không trùng khoảng nào thì lấy
+       người có khoảng gần nhất (trong 1 giây), không có thì lấy theo chữ bên cạnh.
+    3. Làm mượt: một cụm chữ rất ngắn (<= 2 chữ, < 0,6 giây) bị gán khác người, kẹp giữa hai cụm cùng
+       một người, thì gán theo người đó (thường là lệch mốc thời gian, không phải đổi người thật).
+    4. Đổi nhãn sang A, B, C... theo thứ tự người lên tiếng trước.
+Tách câu (chuyen_giong_noi.tach_cau) luôn ngắt câu ở chỗ đổi người.
+"""
+import os
+import warnings
+from collections import Counter
+
+MO_HINH_MAC_DINH = "pyannote/speaker-diarization-community-1"
+TAN_SO_MAU = 16000
+KHOANG_GAN_NHAT_TOI_DA = 1.0   # chữ không trùng khoảng nào: nhận người có khoảng cách xa nhất 1 giây
+DAO_TOI_DA_SO_TU = 2           # làm mượt: cụm lạc người tối đa 2 chữ...
+DAO_TOI_DA_GIAY = 0.6          # ...và ngắn hơn 0,6 giây
+
+
+class LoiTachNguoi(Exception):
+    pass
+
+
+# ======================================================================
+# TẢI MÔ HÌNH VÀ CHẠY
+# ======================================================================
+def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None):
+    """Tải pipeline pyannote. Báo lỗi rõ ràng (LoiTachNguoi) khi thiếu thư viện / chưa có quyền."""
+    try:
+        with warnings.catch_warnings():
+            # pyannote cảnh báo khi torchcodec (giải mã file âm thanh) không chạy được. Không sao:
+            # ở đây đưa thẳng sóng âm đã đọc sẵn vào, không cần torchcodec.
+            warnings.simplefilter("ignore")
+            import torch
+            from pyannote.audio import Pipeline
+    except ImportError as loi:
+        raise LoiTachNguoi(f"chưa cài thư viện tách người nói ({loi.name}). "
+                           "Chạy:  pip install -r requirements_tach_nguoi.txt")
+    if so_luong:
+        torch.set_num_threads(so_luong)
+    token = (os.environ.get("HF_TOKEN") or "").strip() or None
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            pipeline = Pipeline.from_pretrained(ten, token=token)
+    except Exception as loi:
+        noi_dung = f"{type(loi).__name__}: {loi}"
+        goi_y = ""
+        if any(k in noi_dung for k in ("401", "403", "gated", "Gated", "restricted", "authenticated", "token")):
+            goi_y = (f"\n  Cần: (1) đăng nhập huggingface.co, mở trang https://huggingface.co/{ten} và bấm đồng ý "
+                     "điều khoản; (2) máy có token: chạy `hf auth login` hoặc đặt biến môi trường HF_TOKEN.")
+        raise LoiTachNguoi(f"không tải được mô hình {ten}: {noi_dung[:300]}{goi_y}")
+    if pipeline is None:
+        raise LoiTachNguoi(f"không tải được mô hình {ten} (chưa bấm đồng ý điều khoản trên Hugging Face, "
+                           "hoặc máy chưa có token)")
+    return pipeline
+
+
+def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None):
+    """Chạy tách người nói trên sóng âm 16 kHz (numpy). Trả [(bắt đầu, kết thúc, nhãn gốc)] theo thời gian."""
+    import numpy as np
+    import torch
+
+    tham_so = {}
+    if so_nguoi:
+        tham_so["num_speakers"] = int(so_nguoi)
+    else:
+        if toi_thieu:
+            tham_so["min_speakers"] = int(toi_thieu)
+        if toi_da:
+            tham_so["max_speakers"] = int(toi_da)
+    song = torch.from_numpy(np.ascontiguousarray(song_am, dtype=np.float32)).unsqueeze(0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        ket_qua = pipeline({"waveform": song, "sample_rate": TAN_SO_MAU}, **tham_so)
+    return cac_khoang(ket_qua)
+
+
+def cac_khoang(ket_qua):
+    """Lấy danh sách khoảng từ kết quả pyannote (bản 4: DiarizeOutput; bản 3: Annotation)."""
+    if hasattr(ket_qua, "exclusive_speaker_diarization"):
+        bang = ket_qua.exclusive_speaker_diarization
+    elif hasattr(ket_qua, "speaker_diarization"):
+        bang = ket_qua.speaker_diarization
+    else:
+        bang = ket_qua
+    khoang = [(float(doan.start), float(doan.end), str(nhan))
+              for doan, _, nhan in bang.itertracks(yield_label=True) if doan.end > doan.start]
+    return sorted(khoang)
+
+
+# ======================================================================
+# GÁN NGƯỜI NÓI CHO CHỮ (không cần pyannote, kiểm thử được)
+# ======================================================================
+def nguoi_cua_tu(bat_dau, ket_thuc, cac_luot):
+    """Người có khoảng trùng chữ nhiều nhất; không trùng thì người có khoảng gần nhất (<= 1 giây)."""
+    trung = Counter()
+    for b, k, nhan in cac_luot:
+        do_trung = min(ket_thuc, k) - max(bat_dau, b)
+        if do_trung > 0:
+            trung[nhan] += do_trung
+    if trung:
+        return trung.most_common(1)[0][0]
+    giua = (bat_dau + ket_thuc) / 2
+    gan_nhat, khoang_cach = None, KHOANG_GAN_NHAT_TOI_DA
+    for b, k, nhan in cac_luot:
+        cach = b - giua if giua < b else giua - k if giua > k else 0.0
+        if cach <= khoang_cach:
+            gan_nhat, khoang_cach = nhan, cach
+    return gan_nhat
+
+
+def dien_cho_trong(nhan):
+    """Chữ chưa có người (None): lấy theo chữ ngay trước, đầu danh sách thì theo chữ ngay sau."""
+    ket_qua = list(nhan)
+    truoc = None
+    for i, n in enumerate(ket_qua):
+        if n is None:
+            ket_qua[i] = truoc
+        else:
+            truoc = n
+    sau = None
+    for i in range(len(ket_qua) - 1, -1, -1):
+        if ket_qua[i] is None:
+            ket_qua[i] = sau
+        else:
+            sau = ket_qua[i]
+    return ket_qua
+
+
+def lam_muot(nhan, cac_tu):
+    """Cụm chữ rất ngắn bị gán người khác, kẹp giữa hai cụm cùng một người -> gán theo người đó."""
+    ket_qua = list(nhan)
+    cum = []  # [(nhãn, vị trí đầu, vị trí cuối)]
+    for i, n in enumerate(ket_qua):
+        if cum and cum[-1][0] == n:
+            cum[-1] = (n, cum[-1][1], i)
+        else:
+            cum.append((n, i, i))
+    for j in range(1, len(cum) - 1):
+        n, dau, cuoi = cum[j]
+        ngan = (cuoi - dau + 1 <= DAO_TOI_DA_SO_TU
+                and cac_tu[cuoi].end - cac_tu[dau].start < DAO_TOI_DA_GIAY)
+        if ngan and cum[j - 1][0] == cum[j + 1][0] != n:
+            for i in range(dau, cuoi + 1):
+                ket_qua[i] = cum[j - 1][0]
+    return ket_qua
+
+
+def ten_nhan(thu_tu):
+    """0 -> A, 1 -> B, ..., 25 -> Z, 26 -> A2..."""
+    chu = chr(ord("A") + thu_tu % 26)
+    return chu if thu_tu < 26 else f"{chu}{thu_tu // 26 + 1}"
+
+
+def doi_ten_nhan(nhan):
+    """Đổi nhãn gốc (SPEAKER_03...) sang A, B, C theo thứ tự lên tiếng."""
+    bang = {}
+    for n in nhan:
+        if n not in bang:
+            bang[n] = ten_nhan(len(bang))
+    return [bang[n] for n in nhan]
+
+
+def gan_nguoi_noi(cac_tu, cac_luot):
+    """Gán người nói cho từng chữ. Trả danh sách nhãn A, B... cùng độ dài với cac_tu."""
+    if not cac_tu:
+        return []
+    if not cac_luot:
+        return ["A"] * len(cac_tu)
+    nhan = dien_cho_trong([nguoi_cua_tu(t.start, t.end, cac_luot) for t in cac_tu])
+    if nhan[0] is None:   # không chữ nào gần khoảng nào
+        return ["A"] * len(cac_tu)
+    return doi_ten_nhan(lam_muot(nhan, cac_tu))

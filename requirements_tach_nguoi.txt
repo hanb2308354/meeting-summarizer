@@ -1,0 +1,7 @@
+# Phần tách người nói (src/asr/tach_nguoi_noi.py), cài thêm sau requirements.txt:
+#     pip install -r requirements_tach_nguoi.txt
+# Tách riêng vì nặng (torch...) và kiểm thử trên GitHub không cần. Thiếu gói này thì
+# chuyen_giong_noi.py vẫn chép lời bình thường, mọi câu gán người "A".
+# Mô hình pyannote/speaker-diarization-community-1 cần bấm đồng ý điều khoản trên Hugging Face
+# và máy có token (hf auth login, hoặc biến môi trường HF_TOKEN).
+pyannote.audio==4.0.7

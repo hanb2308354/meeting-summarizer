@@ -22,7 +22,7 @@ Một **danh sách không rỗng** các câu, theo thứ tự thời gian. Mỗi
 
 | Trường | Kiểu | Ý nghĩa | Ràng buộc |
 |---|---|---|---|
-| `speaker` | chuỗi | người nói | hiện luôn là `"SPEAKER_00"` (chưa tách người nói, xem mục 4) |
+| `speaker` | chuỗi | người nói | `"A"`, `"B"`, `"C"`... theo thứ tự lên tiếng; không tách được người nói thì mọi câu là `"A"` (xem mục 4) |
 | `start` | số thực (giây) | lúc bắt đầu câu, tính từ đầu file | làm tròn 2 chữ số; không NaN; `>= 0` |
 | `end` | số thực (giây) | lúc kết thúc câu | làm tròn 2 chữ số; `end >= start` |
 | `text` | chuỗi | lời nói, giữ nguyên văn model nghe (có dấu câu, chữ hoa) | không rỗng |
@@ -31,8 +31,8 @@ Ví dụ:
 
 ```json
 [
-  {"speaker": "SPEAKER_00", "start": 0.0, "end": 1.95, "text": "Bạn Tuấn phụ trách frontend."},
-  {"speaker": "SPEAKER_00", "start": 2.4, "end": 6.1, "text": "Còn bạn Lan làm slide, nộp trước thứ sáu nha."}
+  {"speaker": "A", "start": 0.0, "end": 1.95, "text": "Bạn Tuấn phụ trách frontend."},
+  {"speaker": "B", "start": 2.4, "end": 6.1, "text": "Dạ, còn bạn Lan làm slide, nộp trước thứ sáu nha."}
 ]
 ```
 
@@ -41,15 +41,21 @@ Ví dụ:
 - Câu bịa của model đã bị bỏ: câu kiểu YouTube ("Cảm ơn các bạn đã theo dõi"), lặp chữ, lặp
   đoạn trước, đọc lại câu gợi ý / từ khóa, tốc độ nói bất khả thi (> 12 từ/giây), chữ nằm
   sau cuối âm thanh thật của lượt nói. Các đoạn bị bỏ được in ra màn hình với nhãn `[LOẠI - lý do]`.
-- Câu được tách theo dấu câu và khoảng ngừng; câu quá dài bị cắt ở dấu phẩy gần giữa.
+- Câu được tách theo dấu câu, khoảng ngừng và **chỗ đổi người nói** (một câu chỉ thuộc một người);
+  câu quá dài bị cắt ở dấu phẩy gần giữa.
 - `end` không bao giờ nhỏ hơn `start` (mốc theo từ của Whisper đôi khi ngược, đã sửa khi ghi).
 - Từ đệm ("ờ", "ừm"), sửa lỗi nghe nhầm, chuẩn hóa: **không** làm ở bước này mà ở bước tiền
   xử lý `src/tien_xu_ly/tien_xu_ly.py` (đầu ra `data/processed/`), cũng do Hân phụ trách.
 
 ## 4. Giới hạn đã biết
 
-- **Một người nói**: chưa tách người nói (diarization đã quyết định bỏ khỏi phạm vi).
-  Bên tóm tắt không được dựa vào `speaker` để gán việc cho người.
+- **Người nói là nhãn ẩn danh A, B, C**, không phải tên thật: máy chỉ phân biệt giọng, không biết
+  ai là ai. Muốn hiện tên thì người dùng tự đổi (vd A = Hân). Nhãn có thể sai, nhất là khi hai người
+  nói chồng lên nhau, giọng giống nhau, hoặc một người chỉ nói vài chữ; độ chính xác đo được xem
+  `src/asr/danh_gia_tach_nguoi.py`. Vì vậy vẫn nên lấy tên người được giao việc từ chính câu nói
+  ("bạn Lan làm slide"), dùng `speaker` để biết ai nói câu đó.
+- Máy chưa cài phần tách người nói (`requirements_tach_nguoi.txt`), chưa có quyền tải mô hình,
+  hoặc chạy với `--khong-tach-nguoi`: mọi câu là `"A"`.
 - `text` vẫn có thể sai chữ: tỷ lệ lỗi từ đo trên bộ đánh giá xem `README.md`.
 - Mốc thời gian là ước lượng của model, có thể lệch vài trăm mili giây.
 
@@ -67,3 +73,5 @@ Trong `src/asr/kiem_thu_asr.py` (chạy tự động trên GitHub mỗi lần pu
 - `json_dau_ra_qua_duoc_kiem_tra_cua_phan_tom_tat`: file ASR ghi ra (có cả mốc thời gian ngược
   và câu dài) đọc được bằng chính `doc_transcript.py`, câu theo thứ tự thời gian, `text` không rỗng.
 - `end_khong_nho_hon_start`, `khong_ghi_file_khi_khong_nghe_duoc_gi`.
+- `chay_ca_chuong_trinh_co_tach_nguoi`, `thieu_thu_vien_tach_nguoi_van_chep_loi`: có tách người nói thì
+  `speaker` là A/B, câu ngắt ở chỗ đổi người; tách người nói lỗi hay chưa cài thì vẫn ghi file, mọi câu là A.
