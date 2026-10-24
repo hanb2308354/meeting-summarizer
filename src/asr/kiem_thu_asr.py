@@ -46,6 +46,7 @@ def khong_co_tach_nguoi(*a, **k):
 
 # Kiểm thử không tải mô hình tách người nói thật (cần mạng + quyền Hugging Face): mặc định coi như
 # chưa cài; các ca tách người nói tự thay bằng mô hình giả
+NAP_MO_HINH_THAT = tnn.nap_mo_hinh
 tnn.nap_mo_hinh = khong_co_tach_nguoi
 CAC_CA = []
 
@@ -1975,7 +1976,7 @@ def chay_ca_chuong_trinh_co_tach_nguoi():
     tách người nói lỗi thì vẫn ghi file (mọi câu là A)."""
     da_goi = {}
 
-    def tach_gia(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None):
+    def tach_gia(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi=None):
         da_goi.update(pipeline=pipeline, so_nguoi=so_nguoi)
         return [(0.0, 2.0, "SPEAKER_01"), (2.0, 9.0, "SPEAKER_00")]
 
@@ -2065,6 +2066,113 @@ def cham_tach_nguoi_theo_chu_ghep_nhan_dung():
     kq = dtn.cham_nguoi_theo_chu(goc, may)
     if kq["anh_xa"] != {"A": "Anh", "B": "Hân"} or (kq["dung"], kq["so_chu"]) != (17, 18):
         return f"chấm sai: {kq['anh_xa']}, {kq['dung']}/{kq['so_chu']}"
+
+
+@ca
+def bao_tien_do_nghe_theo_giay_am_thanh():
+    """Giao diện cần biết đã nghe tới đâu: mỗi lượt xong báo (giây đã qua, tổng giây) tính từ lượt đầu."""
+    tien_do = []
+    cac_cau = iter(["Bạn Lan làm slide.", "Tuấn làm phần API."])
+
+    class ModelGhiLuot(ModelGia):
+        def transcribe(self, am_thanh, **tham_so):
+            self.cac_doan = [doan(chuoi_tu(0.2, next(cac_cau)))]
+            return super().transcribe(am_thanh, **tham_so)
+
+    goc = asr.cat_luot_noi
+    try:
+        asr.cat_luot_noi = lambda song_am: [(0, 3 * SR), (10 * SR, 14 * SR)]
+        asr.nhan_dang(ModelGhiLuot([]), np.zeros(20 * SR, dtype=np.float32), tung_luot=True,
+                      theo_doi=lambda *a: tien_do.append(a))
+    finally:
+        asr.cat_luot_noi = goc
+    if tien_do != [("nghe", 3.0, 14.0), ("nghe", 14.0, 14.0)]:
+        return f"báo tiến độ sai: {tien_do}"
+
+
+@ca
+def thong_so_toc_do_rieng_tung_may_doc_ghi_va_ap_dung():
+    """Thông số tốc độ tách người nói đo trên máy được ghi ra file và áp vào pipeline; file hỏng / chưa
+    có thì dùng mặc định (không làm hỏng lần chạy)."""
+    class PipelineGia:
+        embedding_batch_size = 1
+        segmentation_batch_size = 1
+
+        class _segmentation:
+            duration, step = 10.0, 1.0
+
+    with tempfile.TemporaryDirectory() as tm:
+        tep = Path(tm) / "may" / "toc_do.json"
+        if tnn.doc_toc_do_may(tep) != {}:
+            return "chưa có file phải trả {}"
+        tnn.ghi_toc_do_may(32, 0.2, None, "thử", tep=tep)
+        tt = tnn.doc_toc_do_may(tep)
+        if tt != {"lo": 32, "buoc": 0.2}:
+            return f"đọc lại sai: {tt}"
+        ra = tnn.dat_toc_do(PipelineGia(), tt["lo"], tt["buoc"])
+        if ra != {"embedding_batch_size": 32, "segmentation_batch_size": 32, "buoc_cua_so": 0.2}:
+            return f"áp thông số sai: {ra}"
+        tep.write_text("{hỏng", encoding="utf-8")
+        if tnn.doc_toc_do_may(tep) != {}:
+            return "file hỏng phải trả {}"
+
+
+@ca
+def tai_mo_hinh_tach_nguoi_khong_can_mang_khi_da_luu():
+    """Đã có bản lưu trên máy thì thử tải không mạng trước; hỏng mới lên mạng. Chưa lưu thì lên mạng ngay."""
+    try:
+        import torch  # noqa: F401
+        import pyannote.audio  # noqa: F401
+    except ImportError:
+        return None   # máy kiểm thử không cài pyannote: bỏ qua ca này
+    goc = (tnn._tai_pipeline, tnn.da_luu_tren_may, tnn.doc_toc_do_may)
+    nap = NAP_MO_HINH_THAT
+    lan_goi = []
+
+    def tai_gia(ten, token, khong_mang):
+        lan_goi.append(khong_mang)
+        if khong_mang and ten == "hong_khi_khong_mang":
+            raise OSError("thiếu file trong bộ nhớ đệm")
+        return "pipeline"
+    try:
+        tnn._tai_pipeline, tnn.doc_toc_do_may = tai_gia, lambda *a: {}
+        tnn.da_luu_tren_may = lambda ten: True
+        if nap("tot") != "pipeline" or lan_goi != [True]:
+            return f"đã lưu phải tải không mạng, một lần: {lan_goi}"
+        lan_goi.clear()
+        if nap("hong_khi_khong_mang") != "pipeline" or lan_goi != [True, False]:
+            return f"tải không mạng hỏng phải thử lại qua mạng: {lan_goi}"
+        lan_goi.clear()
+        tnn.da_luu_tren_may = lambda ten: False
+        if nap("moi") != "pipeline" or lan_goi != [False]:
+            return f"chưa lưu phải tải qua mạng ngay: {lan_goi}"
+    finally:
+        tnn._tai_pipeline, tnn.da_luu_tren_may, tnn.doc_toc_do_may = goc
+
+
+@ca
+def loi_goc_hoi_thoai_gia_khong_tinh_cho_im_lang_trong_cau():
+    """Chấm tách người nói: tách câu theo chỗ ngừng; VAD dò hụt (im lặng, hay chỉ thấy mẩu nhỏ) thì giữ
+    nguyên cả câu như lời gốc cũ, không làm lời gốc mất tiếng nói."""
+    import danh_gia_tach_nguoi as dtn
+    im = np.zeros(4 * SR, dtype=np.float32)
+    if dtn.khoang_noi_trong_cau(im, 1.0, 3.0) != [(1.0, 3.0)]:
+        return f"câu không dò ra tiếng phải giữ nguyên: {dtn.khoang_noi_trong_cau(im, 1.0, 3.0)}"
+    goc = dtn.khoang_noi_trong_cau
+    try:
+        import faster_whisper.vad as vad
+        goc_vad = vad.get_speech_timestamps
+        vad.get_speech_timestamps = lambda song, tuy_chon: [{"start": 0, "end": 1 * SR}, {"start": 2 * SR, "end": 3 * SR}]
+        ra = dtn.khoang_noi_trong_cau(np.zeros(4 * SR, dtype=np.float32), 1.0, 4.0)
+        if ra != [(1.0, 2.0), (3.0, 4.0)]:
+            return f"phải tách hai cụm, bỏ chỗ ngừng giữa, mốc cộng vị trí câu: {ra}"
+        vad.get_speech_timestamps = lambda song, tuy_chon: [{"start": 0, "end": int(0.1 * SR)}]
+        ra = dtn.khoang_noi_trong_cau(np.zeros(4 * SR, dtype=np.float32), 1.0, 4.0)
+        if ra != [(1.0, 4.0)]:
+            return f"dò hụt phải giữ nguyên câu: {ra}"
+    finally:
+        vad.get_speech_timestamps = goc_vad
+        dtn.khoang_noi_trong_cau = goc
 
 
 if __name__ == "__main__":

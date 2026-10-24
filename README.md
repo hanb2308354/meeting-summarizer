@@ -60,6 +60,13 @@ hf auth login        # dán token Hugging Face (loại Read) khi được hỏi
 Mô hình `pyannote/speaker-diarization-community-1` yêu cầu đăng nhập huggingface.co, mở
 [trang mô hình](https://huggingface.co/pyannote/speaker-diarization-community-1) và bấm đồng ý điều khoản một lần.
 Chưa cài hoặc chưa có quyền thì chương trình vẫn chép lời, mọi câu gán người `A`.
+Tải về một lần là đủ: các lần sau mô hình được tải từ bản đã lưu trên máy, **không cần mạng**.
+
+**Giao diện demo** (cài thêm):
+
+```powershell
+pip install -r requirements_giao_dien.txt
+```
 
 Nếu PowerShell báo `running scripts is disabled`, chạy lệnh sau một lần rồi kích hoạt lại venv:
 
@@ -104,6 +111,31 @@ Quy ước: nếu người nói tự xưng ("mình", "tôi", "em") thì `owner` 
 
 ## Cách chạy
 
+**Giao diện** (chọn hoặc tải file ghi âm lên, nhập số người nói, xem bản chép lời có người nói và bản tóm tắt):
+
+```powershell
+streamlit run src/giao_dien.py
+```
+
+Trình duyệt tự mở `http://localhost:8501`. Mục "Kết quả đã chạy trước" dùng bản chép lời có sẵn trong
+`data/transcripts/`, chỉ chạy lại phần tóm tắt (vài giây), hợp cho cuộc họp dài đã chạy từ trước.
+
+**Cả hệ thống bằng một lệnh** (file ghi âm → bản chép lời → văn bản sạch → tóm tắt), giống hệt giao diện:
+
+```powershell
+python src/chay_he_thong.py data/audio/ten_file.mp3 --so-nguoi 3
+python src/chay_he_thong.py data/transcripts/ten_file.json      # đã có bản chép lời: bỏ bước nghe
+```
+
+**Tốc độ tách người nói trên máy mình** (đo một lần, cần bộ `hop_that`, xem `tao_bo_hop_that.py`):
+
+```powershell
+python src/asr/danh_gia_tach_nguoi.py toc_do
+```
+
+Lệnh này so vài cấu hình tốc độ, chọn cấu hình nhanh nhất mà vẫn đủ chính xác theo luật đặt trước, rồi ghi vào
+`data/cau_hinh_may/toc_do_tach_nguoi.json` (riêng từng máy, không đưa lên git). Mọi lần chạy sau tự dùng.
+
 **Nhận dạng giọng nói** (file ghi âm → JSON):
 
 ```powershell
@@ -140,6 +172,12 @@ python src/nlp/kiem_thu.py --chi-tiet thu_nghiem1.json
 ```powershell
 python src/nlp/do_chat_luong.py
 python src/nlp/kiem_cau.py
+```
+
+**Kiểm thử nối cả hệ thống và giao diện** (không cần mô hình nghe, vài giây):
+
+```powershell
+python src/kiem_thu_he_thong.py
 ```
 
 ## Các file trong src/asr

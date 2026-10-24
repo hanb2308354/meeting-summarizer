@@ -32,9 +32,8 @@ for thu_muc in ("asr", "tien_xu_ly", "nlp"):
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-# Thông số tốc độ tách người nói (số mẩu xử lý cùng lúc, bước trượt cửa sổ); None = mặc định pyannote.
-# Chốt theo kết quả đo `danh_gia_tach_nguoi.py toc_do`.
-TOC_DO_TACH_NGUOI = {"lo": None, "buoc": None}
+# Thông số tốc độ tách người nói: không ghi ở đây. `danh_gia_tach_nguoi.py toc_do` đo trên máy rồi ghi
+# data/cau_hinh_may/toc_do_tach_nguoi.json, tach_nguoi_noi.nap_mo_hinh tự đọc file đó.
 
 _bo_nho = {}   # model đã tải, dùng lại giữa các lần chạy (giao diện chạy nhiều file không phải tải lại)
 
@@ -69,8 +68,7 @@ def nap_model_tach_nguoi(bao=print):
         tnn = asr.tnn
         bao("Đang tải mô hình tách người nói (pyannote)...")
         try:
-            pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, asr.SO_LUONG_CPU)
-            tnn.dat_toc_do(pipeline, TOC_DO_TACH_NGUOI["lo"], TOC_DO_TACH_NGUOI["buoc"])
+            pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, asr.SO_LUONG_CPU, bao=lambda s: bao(f"  ({s})"))
         except tnn.LoiTachNguoi as loi:
             bao(f"⚠ Không tách người nói được: {loi}. Vẫn chạy, mọi câu gán người A.")
             pipeline = None
@@ -78,9 +76,10 @@ def nap_model_tach_nguoi(bao=print):
     return _bo_nho["tach"]
 
 
-def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False):
+def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None):
     """Chạy cả hệ thống. duong_dan: file ghi âm, hoặc file transcript .json đã có (bỏ qua bước nghe).
     bao: hàm nhận một dòng chữ để báo tiến độ. an_chi_tiet: không in chi tiết từng câu của các bước.
+    theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ chi tiết trong bước nghe (giao diện).
     Trả dict: đường dẫn các file, kết quả tóm tắt (dict của phần NLP) và thời gian từng bước."""
     import chuyen_giong_noi as asr
     duong_dan = Path(duong_dan).resolve()
@@ -97,9 +96,9 @@ def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False):
         bao("Bước 1/3: nghe và tách người nói (bước lâu nhất)...")
         bd = time.time()
         with lang:
-            asr.xu_ly_mot_file(model, duong_dan, False, True, dem_im_lang, goi_y, tach_nguoi, so_nguoi)
+            tep_transcript = asr.xu_ly_mot_file(model, duong_dan, False, True, dem_im_lang, goi_y, tach_nguoi,
+                                                so_nguoi, theo_doi=theo_doi)
         thoi_gian["nghe"] = time.time() - bd
-        tep_transcript = asr.THU_MUC_KET_QUA / (duong_dan.stem + ".json")
 
     bao("Bước 2/3: làm sạch văn bản...")
     bd = time.time()

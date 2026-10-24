@@ -27,3 +27,6 @@ ket_qua_*.txt
 
 # Nhật ký kỹ thuật cá nhân của phần ASR: chỉ giữ trên máy
 docs/nhat_ky_asr.md
+
+# Thông số đo riêng cho từng máy (tốc độ tách người nói...): mỗi máy tự đo
+data/cau_hinh_may/

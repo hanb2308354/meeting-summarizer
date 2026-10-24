@@ -1,0 +1,5 @@
+# Demo UI (src/giao_dien.py), install after requirements.txt:
+#     pip install -r requirements_giao_dien.txt
+#     streamlit run src/giao_dien.py
+# (ASCII-only on purpose: old pip on Windows cannot read Vietnamese text in this file.)
+streamlit==1.66.1

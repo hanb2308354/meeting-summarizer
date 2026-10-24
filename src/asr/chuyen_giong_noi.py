@@ -618,8 +618,9 @@ def doi_moc_thoi_gian(doan, lech):
 def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, theo_khuc=False,
               tung_luot=False, nhat_ky=None, khong_moc_thoi_gian=False, dem_im_lang=None, beam=None,
               token_moi_giay=None, token_cong_them=None, nghe_lai=True, cat_ngoai=True, gop=0,
-              le_cuoi=None, ngung_ms=None):
+              le_cuoi=None, ngung_ms=None, theo_doi=None):
     """Nhận dạng giọng nói, trả về danh sách từ (có mốc thời gian) và số đoạn bị loại.
+    theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ theo lượt nói (giao diện), có thể None.
 
     Các tham số dưới chỉ đổi khi đánh giá so sánh (src/asr/danh_gia_bo.py):
     goi_y    : "cau_mo_dau" (mặc định) = chỉ câu mở đầu; "day_du" = câu mở đầu + từ khóa;
@@ -701,6 +702,9 @@ def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, t
             if nghe_lai and luot_hong(doan_luot, bat_dau, ket_thuc, goi_y):
                 doan_luot = nghe_lai_luot(nghe_doan, cac_luot, i, doan_luot, nhat_ky, goi_y)
             cac_doan.extend(doan_luot)
+            if theo_doi is not None:
+                theo_doi("nghe", (ket_thuc - cac_luot[0][0]) / TAN_SO_MAU,
+                         (cac_luot[-1][1] - cac_luot[0][0]) / TAN_SO_MAU)
         return loc_doan(cac_doan, nhat_ky, goi_y)
     if theo_khuc:
         bo_nhan_dang = BatchedInferencePipeline(model)
@@ -994,8 +998,10 @@ def luu_json(ket_qua, duong_dan_am_thanh):
 # CHƯƠNG TRÌNH CHÍNH
 # ======================================================================
 def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=False, goi_y=None,
-                   tach_nguoi=None, so_nguoi=None, toi_thieu_nguoi=None, toi_da_nguoi=None):
-    """tach_nguoi: pipeline pyannote đã tải (tach_nguoi_noi.nap_mo_hinh), None = không tách người nói."""
+                   tach_nguoi=None, so_nguoi=None, toi_thieu_nguoi=None, toi_da_nguoi=None, theo_doi=None):
+    """tach_nguoi: pipeline pyannote đã tải (tach_nguoi_noi.nap_mo_hinh), None = không tách người nói.
+    theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ cho giao diện; bước "nghe" tính theo giây âm thanh,
+    các bước khác là của pyannote. Trả đường dẫn file JSON đã ghi."""
     print(f"\n=== {duong_dan.name} ===")
     bat_dau = time.time()
 
@@ -1015,12 +1021,12 @@ def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=Fals
     print("Đang nhận dạng giọng nói, vui lòng chờ...")
     cac_tu, so_bi_loai = nhan_dang(model, song_am, goi_y=goi_y or GOI_Y_MAC_DINH,
                                    tung_luot=TUNG_LUOT_MAC_DINH, dem_im_lang=dem_im_lang,
-                                   gop=GOP_LUOT_MAC_DINH if dem_im_lang else 0)
+                                   gop=GOP_LUOT_MAC_DINH if dem_im_lang else 0, theo_doi=theo_doi)
     if tach_nguoi is not None and cac_tu:
         print("Đang tách người nói...")
         bd_tach = time.time()
         try:
-            cac_luot = tnn.tach(song_am_goc, tach_nguoi, so_nguoi, toi_thieu_nguoi, toi_da_nguoi)
+            cac_luot = tnn.tach(song_am_goc, tach_nguoi, so_nguoi, toi_thieu_nguoi, toi_da_nguoi, theo_doi)
             cac_tu = gan_nguoi_vao_tu(cac_tu, cac_luot)
             dem = Counter(nguoi_cua(t) for t in cac_tu)
             print(f"Tách người nói: {len(dem)} người ("
@@ -1041,6 +1047,7 @@ def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=Fals
     if so_bi_loai:
         print(f"Đã loại {so_bi_loai} đoạn nghi bị nhận dạng sai (xem các dòng [LOẠI] ở trên)")
     print(f"Thời gian xử lý: {thoi_gian:.1f} giây (gấp {thoi_gian / do_dai:.1f} lần độ dài file)")
+    return tep_json
 
 
 def da_co_json(duong_dan):
@@ -1150,8 +1157,9 @@ def main():
     if not args.khong_tach_nguoi:
         print(f"Đang tải mô hình tách người nói {args.mo_hinh_tach_nguoi}...")
         try:
-            tach_nguoi = tnn.nap_mo_hinh(args.mo_hinh_tach_nguoi, args.so_luong)
-            print("Tải mô hình tách người nói xong")
+            tach_nguoi = tnn.nap_mo_hinh(args.mo_hinh_tach_nguoi, args.so_luong,
+                                         bao=lambda s: print(f"  ({s})"))
+            print(f"Tải mô hình tách người nói xong, thông số tốc độ: {tnn.thong_so_toc_do(tach_nguoi)}")
         except tnn.LoiTachNguoi as loi:
             print(f"  ⚠ Không tách người nói được: {loi}\n  ⚠ Vẫn chép lời bình thường, mọi câu gán người "
                   f"{NGUOI_MAC_DINH}.")

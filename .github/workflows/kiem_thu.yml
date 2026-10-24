@@ -30,3 +30,5 @@ jobs:
         run: python src/asr/kiem_thu_asr.py
       - name: Kiểm thử phần tiền xử lý văn bản
         run: python src/tien_xu_ly/kiem_thu_tien_xu_ly.py
+      - name: Kiểm thử nối cả hệ thống (bản chép lời -> làm sạch -> tóm tắt)
+        run: python src/kiem_thu_he_thong.py

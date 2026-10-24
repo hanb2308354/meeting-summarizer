@@ -22,15 +22,21 @@ Cách gán người cho chữ:
     4. Đổi nhãn sang A, B, C... theo thứ tự người lên tiếng trước.
 Tách câu (chuyen_giong_noi.tach_cau) luôn ngắt câu ở chỗ đổi người.
 """
+import json
 import os
 import warnings
 from collections import Counter
+from pathlib import Path
 
 MO_HINH_MAC_DINH = "pyannote/speaker-diarization-community-1"
 TAN_SO_MAU = 16000
 KHOANG_GAN_NHAT_TOI_DA = 1.0   # chữ không trùng khoảng nào: nhận người có khoảng cách xa nhất 1 giây
 DAO_TOI_DA_SO_TU = 2           # làm mượt: cụm lạc người tối đa 2 chữ...
 DAO_TOI_DA_GIAY = 0.6          # ...và ngắn hơn 0,6 giây
+
+# Thông số tốc độ đã chọn cho RIÊNG máy này (do `danh_gia_tach_nguoi.py toc_do` đo rồi ghi ra).
+# Tốc độ phụ thuộc máy nên không ghi cứng trong code; không có file thì dùng mặc định của pyannote.
+TEP_TOC_DO_MAY = Path(__file__).resolve().parents[2] / "data" / "cau_hinh_may" / "toc_do_tach_nguoi.json"
 
 
 class LoiTachNguoi(Exception):
@@ -47,6 +53,24 @@ def thong_so_toc_do(pipeline):
     if phan_doan is not None and getattr(phan_doan, "duration", None):
         tt["buoc_cua_so"] = round(phan_doan.step / phan_doan.duration, 3)   # tỉ lệ so với cửa sổ 10 giây
     return tt
+
+
+def doc_toc_do_may(tep=None):
+    """{"lo", "buoc", "luong"} đã chọn cho máy này, hoặc {} nếu chưa đo / file hỏng."""
+    tep = Path(tep or TEP_TOC_DO_MAY)
+    try:
+        du_lieu = json.loads(tep.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return {k: du_lieu.get(k) for k in ("lo", "buoc", "luong") if du_lieu.get(k)}
+
+
+def ghi_toc_do_may(lo=None, buoc=None, luong=None, ghi_chu="", tep=None):
+    tep = Path(tep or TEP_TOC_DO_MAY)
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_text(json.dumps({"lo": lo, "buoc": buoc, "luong": luong, "ghi_chu": ghi_chu},
+                              ensure_ascii=False, indent=2), encoding="utf-8")
+    return tep
 
 
 def dat_toc_do(pipeline, lo=None, buoc=None):
@@ -68,27 +92,64 @@ def dat_toc_do(pipeline, lo=None, buoc=None):
 # ======================================================================
 # TẢI MÔ HÌNH VÀ CHẠY
 # ======================================================================
-def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None):
-    """Tải pipeline pyannote. Báo lỗi rõ ràng (LoiTachNguoi) khi thiếu thư viện / chưa có quyền."""
+def da_luu_tren_may(ten):
+    """Mô hình đã tải về bộ nhớ đệm Hugging Face của máy chưa (để chạy không cần mạng)."""
+    if os.path.isdir(ten):
+        return True
+    try:
+        from huggingface_hub import try_to_load_from_cache
+        return isinstance(try_to_load_from_cache(ten, "config.yaml"), str)
+    except Exception:
+        return False
+
+
+def _tai_pipeline(ten, token, khong_mang):
+    """Tải pipeline; khong_mang=True: chỉ dùng bản đã lưu trên máy, không gọi mạng."""
+    import huggingface_hub.constants as hf_hang_so
+    from pyannote.audio import Pipeline
+    cu = hf_hang_so.HF_HUB_OFFLINE
+    hf_hang_so.HF_HUB_OFFLINE = bool(khong_mang) or cu
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            return Pipeline.from_pretrained(ten, token=token)
+    finally:
+        hf_hang_so.HF_HUB_OFFLINE = cu
+
+
+def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None, toc_do_may=True, bao=None):
+    """Tải pipeline pyannote. Báo lỗi rõ ràng (LoiTachNguoi) khi thiếu thư viện / chưa có quyền.
+    Đã có bản lưu trên máy thì tải KHÔNG cần mạng (demo không phụ thuộc wifi); hỏng thì mới lên mạng.
+    toc_do_may: áp thông số tốc độ đã đo cho máy này (TEP_TOC_DO_MAY) nếu có."""
+    os.environ["PYANNOTE_METRICS_ENABLED"] = "0"   # tắt gửi thống kê sử dụng của pyannote
     try:
         with warnings.catch_warnings():
             # pyannote cảnh báo khi torchcodec (giải mã file âm thanh) không chạy được. Không sao:
             # ở đây đưa thẳng sóng âm đã đọc sẵn vào, không cần torchcodec.
             warnings.simplefilter("ignore")
             import torch
-            from pyannote.audio import Pipeline
+            from pyannote.audio import Pipeline  # noqa: F401
     except ImportError as loi:
         raise LoiTachNguoi(f"chưa cài thư viện tách người nói ({loi.name}). "
                            "Chạy:  pip install -r requirements_tach_nguoi.txt")
-    if so_luong:
-        torch.set_num_threads(so_luong)
+    toc_do = doc_toc_do_may() if toc_do_may else {}
+    if toc_do.get("luong") or so_luong:
+        torch.set_num_threads(int(toc_do.get("luong") or so_luong))
     token = (os.environ.get("HF_TOKEN") or "").strip() or None
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            pipeline = Pipeline.from_pretrained(ten, token=token)
-    except Exception as loi:
-        noi_dung = f"{type(loi).__name__}: {loi}"
+    pipeline, loi_cuoi = None, None
+    lan_thu = ([True] if da_luu_tren_may(ten) else []) + [False]
+    for khong_mang in lan_thu:
+        try:
+            pipeline = _tai_pipeline(ten, token, khong_mang)
+        except Exception as loi:
+            loi_cuoi = loi
+            pipeline = None
+        if pipeline is not None:
+            if bao:
+                bao("tải từ bản đã lưu trên máy (không cần mạng)" if khong_mang else "tải qua mạng")
+            break
+    if pipeline is None and loi_cuoi is not None:
+        noi_dung = f"{type(loi_cuoi).__name__}: {loi_cuoi}"
         goi_y = ""
         if any(k in noi_dung for k in ("401", "403", "gated", "Gated", "restricted", "authenticated", "token")):
             goi_y = (f"\n  Cần: (1) đăng nhập huggingface.co, mở trang https://huggingface.co/{ten} và bấm đồng ý "
@@ -97,6 +158,8 @@ def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None):
     if pipeline is None:
         raise LoiTachNguoi(f"không tải được mô hình {ten} (chưa bấm đồng ý điều khoản trên Hugging Face, "
                            "hoặc máy chưa có token)")
+    if toc_do:
+        dat_toc_do(pipeline, toc_do.get("lo"), toc_do.get("buoc"))
     return pipeline
 
 

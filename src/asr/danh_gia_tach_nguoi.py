@@ -88,6 +88,38 @@ def khoang_co_tieng(song_am):
     return moc[0]["start"] / SR, moc[-1]["end"] / SR
 
 
+NGUNG_TRONG_CAU_MS = 300   # lời gốc chi tiết: chỗ ngừng >= 0,3 giây trong một câu không tính là đang nói
+
+
+def khoang_noi_trong_cau(song_am, bat_dau, ket_thuc):
+    """Các khoảng thật sự có tiếng nói trong một câu [bat_dau, ket_thuc] (giây) của hội thoại ghép.
+    Lời gốc cũ lấy nguyên từ đầu tới cuối câu, nên chỗ người đọc ngừng giữa câu cũng bị tính là "đang
+    nói" -> máy không báo nói ở đó bị tính là bỏ sót, dù máy đúng. Bản này tách theo chỗ ngừng."""
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
+    tu = max(int(bat_dau * SR), 0)
+    den = min(int(ket_thuc * SR), len(song_am))
+    if den <= tu:
+        return []
+    moc = get_speech_timestamps(song_am[tu:den], VadOptions(min_silence_duration_ms=NGUNG_TRONG_CAU_MS,
+                                                             speech_pad_ms=30))
+    ra = [(max(bat_dau, (tu + m["start"]) / SR), min(ket_thuc, (tu + m["end"]) / SR)) for m in moc]
+    # VAD dò hụt (chỉ thấy một mẩu nhỏ của câu đọc) thì không tin, giữ nguyên câu như lời gốc cũ
+    if sum(k - b for b, k in ra) < 0.5 * (ket_thuc - bat_dau):
+        return [(bat_dau, ket_thuc)]
+    return ra
+
+
+def loi_goc_chi_tiet(m, song_am, goc):
+    """Lời gốc chi tiết (theo chỗ ngừng) của một hội thoại, tính một lần rồi lưu cạnh file gốc."""
+    tep = THU_MUC_HOI_THOAI / f"{m['id']}_chi_tiet.json"
+    if tep.exists() and tep.stat().st_mtime >= (THU_MUC_HOI_THOAI / f"{m['id']}.json").stat().st_mtime:
+        return [tuple(k) for k in json.loads(tep.read_text(encoding="utf-8"))]
+    ra = [(round(b, 3), round(k, 3), g["nguoi"])
+          for g in goc for b, k in khoang_noi_trong_cau(song_am, g["start"], g["end"]) if k > b]
+    tep.write_text(json.dumps(ra, ensure_ascii=False), encoding="utf-8")
+    return ra
+
+
 def khoa_vung(dong):
     for cot in ("province_name", "province", "province_code", "region"):
         if dong.get(cot):
@@ -182,7 +214,10 @@ def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
     print(f"\n{len(ds)} hội thoại giả, tổng {sum(m['do_dai'] for m in ds) / 60:.1f} phút, "
           f"số người: {dict(sorted(Counter(m['so_nguoi'] for m in ds).items()))}")
     print("Chỉ số: DER (càng thấp càng tốt) = nhầm người + bỏ sót tiếng nói + báo nhầm tiếng nói, "
-          f"bỏ {VIEN_DER / 2:g} giây mỗi bên ranh giới.\n")
+          f"bỏ {VIEN_DER / 2:g} giây mỗi bên ranh giới.")
+    print("Lời gốc chi tiết: tách mỗi câu theo chỗ ngừng >= "
+          f"{NGUNG_TRONG_CAU_MS} ms (bản cũ tính cả chỗ ngừng là đang nói); in kèm DER theo lời gốc cũ để so.")
+    print(f"Thông số tốc độ của máy này: {tnn.doc_toc_do_may() or 'mặc định pyannote'}\n")
     tong_ket = []
     for ten, mo_hinh, biet_so_nguoi in CAU_HINH:
         print(f"=== {ten} ({mo_hinh}) ===")
@@ -192,6 +227,7 @@ def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
             print(f"  bỏ qua: {loi}\n")
             continue
         do = DiarizationErrorRate(collar=VIEN_DER)
+        do_cu = DiarizationErrorRate(collar=VIEN_DER)
         tong = Counter()
         dung_so_nguoi = 0
         thoi_gian = do_dai = 0.0
@@ -202,8 +238,8 @@ def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
             ra = tnn.tach(song, pipeline, so_nguoi=m["so_nguoi"] if biet_so_nguoi else None)
             thoi_gian += time.time() - bd
             do_dai += len(song) / SR
-            chi_tiet = do(thanh_annotation([(g["start"], g["end"], g["nguoi"]) for g in goc]),
-                          thanh_annotation(ra), detailed=True)
+            chi_tiet = do(thanh_annotation(loi_goc_chi_tiet(m, song, goc)), thanh_annotation(ra), detailed=True)
+            do_cu(thanh_annotation([(g["start"], g["end"], g["nguoi"]) for g in goc]), thanh_annotation(ra))
             for khoa in ("confusion", "missed detection", "false alarm", "total"):
                 tong[khoa] += chi_tiet[khoa]
             so_doan_ra = len({n for _, _, n in ra})
@@ -214,7 +250,7 @@ def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
         dong = (f"{ten:<34} DER {der:6.1%} | nhầm người {tong['confusion'] / tong['total']:6.1%} | "
                 f"bỏ sót {tong['missed detection'] / tong['total']:5.1%} | báo nhầm "
                 f"{tong['false alarm'] / tong['total']:5.1%} | đúng số người {dung_so_nguoi}/{len(ds)} | "
-                f"tốc độ {thoi_gian / do_dai:.2f}x độ dài")
+                f"tốc độ {thoi_gian / do_dai:.2f}x độ dài | (lời gốc cũ: DER {abs(do_cu):.1%})")
         tong_ket.append(dong)
         print(f"  -> {dong}\n")
     print("=== TỔNG KẾT TÁCH NGƯỜI NÓI (hội thoại giả ViMD) ===")
@@ -382,7 +418,7 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
     print(f"Luật chọn (định trước): nhanh nhất mà biết số người vẫn >= {NGUONG_DUNG_NGUOI:.0%} chữ đúng người, "
           f"không biết số người không tụt quá {NGUONG_TUT_KHONG_BIET * 100:.0f} điểm so với mặc định.")
     import torch
-    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong, toc_do_may=False)
     goc_tt = tnn.thong_so_toc_do(pipeline)
     print(f"Thông số gốc của mô hình: {goc_tt}")
     luong_goc = torch.get_num_threads()
@@ -392,7 +428,7 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
         if lo is None and "segmentation_batch_size" in goc_tt:
             pipeline.segmentation_batch_size = goc_tt["segmentation_batch_size"]
         torch.set_num_threads(luong or luong_goc)
-        dong = {"ten": ten}
+        dong = {"ten": ten, "lo": lo, "buoc": buoc, "luong": luong}
         for khoa, k in (("khong_biet", None), ("biet", so_nguoi_that)):
             bd = time.time()
             luot = tnn.tach(song, pipeline, so_nguoi=k)
@@ -412,7 +448,15 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
         chon = min(dat, key=lambda d: d["biet"]["giay"] + d["khong_biet"]["giay"])
         print(f"\n-> CHỌN: {chon['ten']} (nhanh gấp {(moc['biet']['giay'] + moc['khong_biet']['giay']) / (chon['biet']['giay'] + chon['khong_biet']['giay']):.1f} lần mặc định)")
     else:
+        chon = None
         print("\n-> Không cấu hình nào đạt luật chọn, giữ mặc định.")
+    if chon is not None and chon is not moc:
+        tep = tnn.ghi_toc_do_may(chon["lo"], chon["buoc"], chon["luong"],
+                                 f"{chon['ten']}: chọn bởi danh_gia_tach_nguoi.py toc_do trên {ten_bo}")
+        print(f"   Đã ghi {tep.relative_to(asr.THU_MUC_GOC)}: từ giờ mọi lần chạy trên máy này dùng thông số này.")
+    elif tnn.TEP_TOC_DO_MAY.exists():
+        tnn.TEP_TOC_DO_MAY.unlink()
+        print("   Đã xóa thông số tốc độ cũ của máy, dùng mặc định pyannote.")
 
 
 def main():
