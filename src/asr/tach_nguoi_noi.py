@@ -37,6 +37,34 @@ class LoiTachNguoi(Exception):
     pass
 
 
+def thong_so_toc_do(pipeline):
+    """Các thông số ảnh hưởng tốc độ của pipeline pyannote (để in ra và so sánh)."""
+    tt = {}
+    for khoa in ("embedding_batch_size", "segmentation_batch_size"):
+        if hasattr(pipeline, khoa):
+            tt[khoa] = getattr(pipeline, khoa)
+    phan_doan = getattr(pipeline, "_segmentation", None)
+    if phan_doan is not None and getattr(phan_doan, "duration", None):
+        tt["buoc_cua_so"] = round(phan_doan.step / phan_doan.duration, 3)   # tỉ lệ so với cửa sổ 10 giây
+    return tt
+
+
+def dat_toc_do(pipeline, lo=None, buoc=None):
+    """lo: số mẩu xử lý cùng lúc (batch) cho cả phân đoạn lẫn trích đặc trưng giọng; pyannote mặc định 1,
+    rất phí trên CPU. Không đổi kết quả, chỉ đổi tốc độ.
+    buoc: bước trượt cửa sổ phân đoạn, tính theo tỉ lệ cửa sổ (mặc định 0,1 = trượt 1 giây trên cửa sổ
+    10 giây). Lớn hơn thì nhanh hơn nhưng có thể kém chính xác hơn -> phải đo trước khi dùng."""
+    if lo:
+        if hasattr(pipeline, "embedding_batch_size"):
+            pipeline.embedding_batch_size = int(lo)
+        if hasattr(pipeline, "segmentation_batch_size"):
+            pipeline.segmentation_batch_size = int(lo)
+    phan_doan = getattr(pipeline, "_segmentation", None)
+    if buoc and phan_doan is not None and getattr(phan_doan, "duration", None):
+        phan_doan.step = float(buoc) * phan_doan.duration
+    return thong_so_toc_do(pipeline)
+
+
 # ======================================================================
 # TẢI MÔ HÌNH VÀ CHẠY
 # ======================================================================
@@ -72,8 +100,9 @@ def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None):
     return pipeline
 
 
-def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None):
-    """Chạy tách người nói trên sóng âm 16 kHz (numpy). Trả [(bắt đầu, kết thúc, nhãn gốc)] theo thời gian."""
+def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi=None):
+    """Chạy tách người nói trên sóng âm 16 kHz (numpy). Trả [(bắt đầu, kết thúc, nhãn gốc)] theo thời gian.
+    theo_doi: hàm (tên bước, đã xong, tổng) để báo tiến độ (giao diện), có thể None."""
     import numpy as np
     import torch
 
@@ -86,6 +115,10 @@ def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None):
         if toi_da:
             tham_so["max_speakers"] = int(toi_da)
     song = torch.from_numpy(np.ascontiguousarray(song_am, dtype=np.float32)).unsqueeze(0)
+    if theo_doi is not None:
+        def hook(ten_buoc, _san_pham, file=None, completed=None, total=None):
+            theo_doi(ten_buoc, completed, total)
+        tham_so["hook"] = hook
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         ket_qua = pipeline({"waveform": song, "sample_rate": TAN_SO_MAU}, **tham_so)

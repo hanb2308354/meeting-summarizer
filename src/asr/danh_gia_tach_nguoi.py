@@ -21,9 +21,12 @@ Cách dùng:
     python src/asr/danh_gia_tach_nguoi.py hoi_thoai_gia                 (lần đầu tải ViMD ~450 MB)
     python src/asr/chuyen_giong_noi.py data/bo_danh_gia/hop_that/audio/hop_that_01.wav --so-nguoi 3 --ghi-de
     python src/asr/danh_gia_tach_nguoi.py hop_that
+    python src/asr/danh_gia_tach_nguoi.py toc_do      (so tốc độ các cấu hình tách người nói + lỗi nghe theo người)
 """
 import argparse
+import contextlib
 import io
+import os
 import json
 import random
 import sys
@@ -289,9 +292,132 @@ def cham_hop_that(ten_bo="hop_that", tep_transcript=None):
         print(f"\nCó {so_chong} lượt đánh dấu nói chồng.")
 
 
+# ======================================================================
+# 3. HỌP THẬT: SO TỐC ĐỘ CÁC CẤU HÌNH TÁCH NGƯỜI NÓI + PHÂN TÍCH LỖI NGHE THEO NGƯỜI
+# ======================================================================
+# Định sẵn trước khi chạy (không thêm bớt theo kết quả). lo: số mẩu xử lý cùng lúc; buoc: bước trượt
+# cửa sổ phân đoạn (tỉ lệ cửa sổ 10 giây); luong: số luồng CPU cho torch (None = số nhân thật)
+CAU_HINH_TOC_DO = [
+    ("mặc định pyannote", None, None, None),
+    ("lô 32", 32, None, None),
+    ("lô 32, bước 0,2", 32, 0.2, None),
+    ("lô 32, bước 0,3", 32, 0.3, None),
+    ("lô 32, 4 luồng", 32, None, 4),
+]
+NGUONG_DUNG_NGUOI = 0.97   # luật chọn: nhanh nhất mà vẫn >= 97% chữ đúng người khi biết số người...
+NGUONG_TUT_KHONG_BIET = 0.03   # ...và khi không biết số người không tụt quá 3 điểm so với mặc định
+TU_DEM = {"à", "ừ", "ờ", "ừm", "ờm", "ạ", "a", "ơ", "ư", "hừm", "ồ", "ủa"}
+
+
+def tu_asr_hop_that(nhan, ten_bo, so_luong):
+    """Chép lời khúc họp thật đúng như chuyen_giong_noi (chế độ chính xác) MỘT lần, lưu các chữ kèm mốc
+    thời gian để các cấu hình tách người nói dùng chung (khỏi chép lời lại mỗi lần, ~20 phút/lần)."""
+    from faster_whisper import WhisperModel
+    from faster_whisper.transcribe import Word
+    tep_luu = THU_MUC_BO / ten_bo / "tu_asr.json"
+    tep_am = THU_MUC_BO / ten_bo / nhan["tep"]
+    if tep_luu.exists() and tep_luu.stat().st_mtime > tep_am.stat().st_mtime:
+        return [Word(**t) for t in json.loads(tep_luu.read_text(encoding="utf-8"))]
+    model_ten, dem_im_lang, goi_y, canh_bao = asr.chon_che_do("chinh_xac")
+    if canh_bao:
+        print(f"  ⚠ {canh_bao}")
+    model = WhisperModel(str(model_ten), device="cpu", compute_type=asr.KIEU_TINH, cpu_threads=so_luong)
+    song = asr.doc_am_thanh(tep_am)
+    song, _ = asr.tien_xu_ly_am_thanh(song)
+    print("Chép lời khúc họp thật (một lần, các cấu hình tách người nói dùng chung)...")
+    bd = time.time()
+    with open(os.devnull, "w", encoding="utf-8") as bo, contextlib.redirect_stdout(bo):
+        cac_tu, _ = asr.nhan_dang(model, song, goi_y=goi_y, tung_luot=asr.TUNG_LUOT_MAC_DINH,
+                                  dem_im_lang=dem_im_lang, gop=asr.GOP_LUOT_MAC_DINH if dem_im_lang else 0)
+    print(f"  xong sau {time.time() - bd:.0f} giây, {len(cac_tu)} chữ")
+    tep_luu.write_text(json.dumps([{"start": t.start, "end": t.end, "word": t.word, "probability": t.probability}
+                                   for t in cac_tu], ensure_ascii=False), encoding="utf-8")
+    return cac_tu
+
+
+def wer_theo_nguoi(cac_luot_goc, cac_cau_may):
+    """Lỗi nghe tính riêng cho từng người nói thật (thừa chữ tính cho người nói ngay trước chỗ thừa),
+    và lỗi nghe khi bỏ từ đệm (à, ừ, ờ, ạ...) ở CẢ HAI bên."""
+    goc = tu_kem_nguoi(cac_luot_goc, "nguoi", "text")
+    may = tu_kem_nguoi(cac_cau_may, "speaker", "text")
+    do = jiwer.process_words(" ".join(c for c, _ in goc), " ".join(c for c, _ in may))
+    tong = defaultdict(Counter)
+    for c, n in goc:
+        tong[n]["chu"] += 1
+    for khuc in do.alignments[0]:
+        if khuc.type == "substitute":
+            for i in range(khuc.ref_start_idx, khuc.ref_end_idx):
+                tong[goc[i][1]]["sai"] += 1
+        elif khuc.type == "delete":
+            for i in range(khuc.ref_start_idx, khuc.ref_end_idx):
+                tong[goc[i][1]]["thieu"] += 1
+        elif khuc.type == "insert":
+            nguoi = goc[max(khuc.ref_start_idx - 1, 0)][1]
+            tong[nguoi]["thua"] += khuc.hyp_end_idx - khuc.hyp_start_idx
+    bo_dem = jiwer.process_words(" ".join(c for c, _ in goc if c not in TU_DEM),
+                                 " ".join(c for c, _ in may if c not in TU_DEM))
+    return tong, do.wer, bo_dem.wer
+
+
+def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
+    nhan = json.loads((THU_MUC_BO / ten_bo / "nhan.json").read_text(encoding="utf-8"))[0]
+    if not nhan.get("luot"):
+        sys.exit("Lời gốc chưa ghi người nói (xem tao_bo_hop_that.py).")
+    so_nguoi_that = len({l["nguoi"] for l in nhan["luot"]})
+    cac_tu = tu_asr_hop_that(nhan, ten_bo, so_luong or asr.SO_LUONG_CPU)
+    song = asr.doc_am_thanh(THU_MUC_BO / ten_bo / nhan["tep"])
+    do_dai = len(song) / SR
+
+    # Lỗi nghe theo từng người: chỉ phụ thuộc phần chép lời, nên tính một lần
+    tong, wer, wer_bo_dem = wer_theo_nguoi(nhan["luot"], asr.tach_cau(cac_tu))
+    print(f"\n=== Lỗi nghe trên {ten_bo} ({do_dai / 60:.1f} phút, {so_nguoi_that} người) ===")
+    print(f"WER cả bài {wer:.1%}; bỏ từ đệm ({', '.join(sorted(TU_DEM))}) ở cả hai bên: {wer_bo_dem:.1%}")
+    for nguoi in sorted(tong):
+        t = tong[nguoi]
+        loi = t["sai"] + t["thieu"] + t["thua"]
+        print(f"  {nguoi[:10]:<10} {t['chu']:>4} chữ | sai {t['sai']:>3} | thiếu {t['thieu']:>3} | thừa {t['thua']:>3} | "
+              f"WER {loi / max(t['chu'], 1):6.1%}")
+
+    print(f"\n=== So cấu hình tách người nói trên {ten_bo} (cùng một bản chép lời) ===")
+    print(f"Luật chọn (định trước): nhanh nhất mà biết số người vẫn >= {NGUONG_DUNG_NGUOI:.0%} chữ đúng người, "
+          f"không biết số người không tụt quá {NGUONG_TUT_KHONG_BIET * 100:.0f} điểm so với mặc định.")
+    import torch
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    goc_tt = tnn.thong_so_toc_do(pipeline)
+    print(f"Thông số gốc của mô hình: {goc_tt}")
+    luong_goc = torch.get_num_threads()
+    ket_qua = []
+    for ten, lo, buoc, luong in CAU_HINH_TOC_DO:
+        tnn.dat_toc_do(pipeline, lo or goc_tt.get("embedding_batch_size"), buoc or goc_tt.get("buoc_cua_so"))
+        if lo is None and "segmentation_batch_size" in goc_tt:
+            pipeline.segmentation_batch_size = goc_tt["segmentation_batch_size"]
+        torch.set_num_threads(luong or luong_goc)
+        dong = {"ten": ten}
+        for khoa, k in (("khong_biet", None), ("biet", so_nguoi_that)):
+            bd = time.time()
+            luot = tnn.tach(song, pipeline, so_nguoi=k)
+            giay = time.time() - bd
+            cau = asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, luot))
+            kq = cham_nguoi_theo_chu(nhan["luot"], cau)
+            dong[khoa] = {"giay": giay, "ty_le": kq["ty_le"], "so_nguoi": len(kq["may"])}
+        ket_qua.append(dong)
+        print(f"  {ten:<20} | không biết số người: {dong['khong_biet']['ty_le']:6.1%} đúng, "
+              f"{dong['khong_biet']['so_nguoi']} người, {dong['khong_biet']['giay']:5.0f} giây "
+              f"({dong['khong_biet']['giay'] / do_dai:.2f}x) | biết số người: {dong['biet']['ty_le']:6.1%} đúng, "
+              f"{dong['biet']['giay']:5.0f} giây ({dong['biet']['giay'] / do_dai:.2f}x)")
+    moc = ket_qua[0]
+    dat = [d for d in ket_qua if d["biet"]["ty_le"] >= NGUONG_DUNG_NGUOI
+           and d["khong_biet"]["ty_le"] >= moc["khong_biet"]["ty_le"] - NGUONG_TUT_KHONG_BIET]
+    if dat:
+        chon = min(dat, key=lambda d: d["biet"]["giay"] + d["khong_biet"]["giay"])
+        print(f"\n-> CHỌN: {chon['ten']} (nhanh gấp {(moc['biet']['giay'] + moc['khong_biet']['giay']) / (chon['biet']['giay'] + chon['khong_biet']['giay']):.1f} lần mặc định)")
+    else:
+        print("\n-> Không cấu hình nào đạt luật chọn, giữ mặc định.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
-    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that"])
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do"])
     parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
     parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
     parser.add_argument("--transcript", default=None, help="File JSON máy chép (mặc định data/transcripts/<tên>.json)")
@@ -299,6 +425,8 @@ def main():
     args = parser.parse_args()
     if args.viec == "hoi_thoai_gia":
         cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    elif args.viec == "toc_do":
+        so_toc_do_hop_that(args.ten_bo, args.so_luong)
     else:
         cham_hop_that(args.ten_bo, args.transcript)
 

@@ -1,7 +1,8 @@
-# Phần tách người nói (src/asr/tach_nguoi_noi.py), cài thêm sau requirements.txt:
+# Speaker diarization (src/asr/tach_nguoi_noi.py), install after requirements.txt:
 #     pip install -r requirements_tach_nguoi.txt
-# Tách riêng vì nặng (torch...) và kiểm thử trên GitHub không cần. Thiếu gói này thì
-# chuyen_giong_noi.py vẫn chép lời bình thường, mọi câu gán người "A".
-# Mô hình pyannote/speaker-diarization-community-1 cần bấm đồng ý điều khoản trên Hugging Face
-# và máy có token (hf auth login, hoặc biến môi trường HF_TOKEN).
+# Kept separate because it is heavy (torch) and the GitHub tests do not need it.
+# Without it, chuyen_giong_noi.py still transcribes; every sentence gets speaker "A".
+# The model pyannote/speaker-diarization-community-1 requires accepting its terms on
+# Hugging Face and a token on this machine (hf auth login, or env var HF_TOKEN).
+# (ASCII-only on purpose: old pip on Windows cannot read Vietnamese text in this file.)
 pyannote.audio==4.0.7
