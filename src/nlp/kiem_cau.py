@@ -57,7 +57,7 @@ DANH_SACH_CA = (
             ("Hùng", "đăng nhập", "thứ 6"),
             ("Lan", "thanh toán", "thứ 6"),
         ],
-        "dang_loi_da_biet": True,
+        "dang_loi_da_biet": False,
     },
     {
         "ten": "Hạn 'ngày mai'",
@@ -116,6 +116,66 @@ DANH_SACH_CA = (
         "cau": ["Phần chú giải giao cho anh Bảo nộp trước chủ nhật."],
         "mong_doi": [("Bảo", "nộp", "chủ nhật")],
         "dang_loi_da_biet": True,
+    },
+    {
+        "ten": "Đổi hạn tên ở mệnh đề riêng",
+        "cau": [
+            "Anh Phúc tổng hợp báo cáo kiểm kê, gửi trước thứ Hai.",
+            "Phúc, anh đổi hạn báo cáo kiểm kê từ thứ Hai sang thứ Ba.",
+        ],
+        "mong_doi": [("Phúc", "tổng hợp báo cáo kiểm kê", "thứ Ba")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Hai việc khác chủ, hạn nói một lần ở cuối",
+        "cau": ["Bạn Quang làm phần mở đầu, bạn Trang làm phần kết luận, hạn là chủ nhật."],
+        "mong_doi": [
+            ("Quang", "mở đầu", "chủ nhật"),
+            ("Trang", "kết luận", "chủ nhật"),
+        ],
+        "dang_loi_da_biet": True,
+    },
+    {
+        "ten": "Hai đoạn riêng, hạn câu sau không lan sang câu trước",
+        "cau": ["Anh Khoa viết dàn ý.", "Chị Dung gửi sơ đồ, hạn là thứ 5."],
+        "mong_doi": [("Khoa", "dàn ý", None), ("Dung", "sơ đồ", "thứ 5")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Một câu liệt kê cùng chủ, hạn nói một lần ở cuối",
+        "cau": ["Chị Dung viết sơ đồ, tổng hợp tài liệu, hạn là thứ 5."],
+        "mong_doi": [("Dung", "sơ đồ", "thứ 5"), ("Dung", "tài liệu", "thứ 5")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Cùng đoạn, hạn câu sau không lan sang câu trước",
+        "cau": ["Anh Khoa viết dàn ý. Chị Dung gửi sơ đồ, hạn là thứ 5."],
+        "mong_doi": [("Khoa", "dàn ý", None), ("Dung", "sơ đồ", "thứ 5")],
+        "dang_loi_da_biet": True,
+    },
+    {
+        "ten": "Hạn đứng trước một đoạn, việc sau nhắc lại nội dung",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Hạn báo cáo kiểm kê là thứ Hai nhé, anh nhắc sớm để mọi người nhớ mốc. Quyên, em đối chiếu tồn kho ở khu hàng bán nhanh, ghi lại món nào lệch giữa sổ và kệ, rồi lập báo cáo kiểm kê cho anh."],
+        "mong_doi": [("Quyên", "báo cáo kiểm kê", "thứ Hai")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Hạn đứng trước hai đoạn, việc sau nhắc lại nội dung",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Hạn báo cáo kiểm kê là thứ Hai nhé, anh nhắc sớm để mọi người nhớ mốc.", "Quyên, em đối chiếu tồn kho ở khu hàng bán nhanh, ghi lại món nào lệch giữa sổ và kệ, rồi lập báo cáo kiểm kê cho anh."],
+        "mong_doi": [("Quyên", "báo cáo kiểm kê", "thứ Hai")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Hạn đứng trước nhưng nội dung không trùng việc",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Hạn hợp đồng là thứ Hai nhé, anh nhắc sớm để mọi người nhớ mốc.", "Quyên, em đối chiếu tồn kho ở khu hàng bán nhanh, ghi lại món nào lệch giữa sổ và kệ, rồi làm slide cho anh."],
+        "mong_doi": [("Quyên", "slide", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "Hạn đứng trước, việc chỉ trùng một phần nội dung",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Hạn báo cáo kiểm kê là thứ Hai nhé, anh nhắc sớm để mọi người nhớ mốc.", "Quyên, em đối chiếu tồn kho ở khu hàng bán nhanh, ghi lại món nào lệch giữa sổ và kệ, rồi lập báo cáo doanh thu cho anh."],
+        "mong_doi": [("Quyên", "báo cáo doanh thu", None)],
+        "dang_loi_da_biet": False,
     },
 )
 

@@ -495,7 +495,7 @@ def gan_han_theo_noi_dung(tasks, clause, chi_so, vi_tri_viec, stt_cau):
 def ghi_nhan_viec(tasks, owner, task_text, start, clause, chi_so_cau, vi_tri_viec, last_task, stt_cau):
     """Tạo việc mới, hoặc gộp/cập nhật hạn vào việc cũ của cùng chủ; trả về việc đã ghi."""
     han = tim_han_chot(clause)
-    han_moi = han[0] if han else None
+    han_moi = max(han, key=lambda h: clause.lower().rfind(h.lower())) if han else None
     cap_nhat_han = re.search(MAU_CAP_NHAT_HAN, clause, flags=re.IGNORECASE) is not None
 
     viec_cu, kieu = None, "moi"
@@ -565,7 +565,11 @@ def lay_viec(cac_cau, ten_biet):
     last_task = None
     viec_cho_chu = None
     vi_tri_viec = {}  # id(việc) -> chỉ số câu nhắc gần nhất (để giới hạn khoảng cách cập nhật hạn)
+    han_cho = None
+    chi_so_han_cho = -99
     for chi_so, cau in enumerate(cac_cau):
+        if han_cho is not None and chi_so - chi_so_han_cho > 2:
+            han_cho = None
         text = cau["sach"].strip()
         stt_cau = cau.get("stt", None)
 
@@ -673,18 +677,34 @@ def lay_viec(cac_cau, ten_biet):
                 if han and last_task and last_task["deadline"] is None:
                     ghi_vet("GAN_HAN_NGUOC", stt_cau, clause, f"gắn {han[0]}")
                     last_task["deadline"] = han[0]
-                    # Hạn nói một lần cho cả cụm việc cùng chủ liền trước (chưa có hạn, trong 3 câu)
+                    # Hạn nói một lần cho cả cụm việc cùng chủ liền trước (chưa có hạn, trong 3 câu);
+                    # khác chủ chỉ lan khi cùng đoạn và không có dấu kết câu ở giữa
                     for viec_truoc in reversed(tasks):
                         if viec_truoc is last_task:
                             continue
-                        if viec_truoc["owner"] != last_task["owner"] or viec_truoc["deadline"] is not None:
+                        if viec_truoc["deadline"] is not None:
                             break
                         if chi_so - vi_tri_viec.get(id(viec_truoc), -99) > 3:
                             break
+                        if viec_truoc["owner"] != last_task["owner"]:
+                            if vi_tri_viec.get(id(viec_truoc), -99) != chi_so:
+                                break
+                            tam = re.sub(r"[.!?\s]+$", "", text.strip())
+                            if re.search(r"[.!?]", tam):
+                                break
                         ghi_vet("GAN_HAN_NGUOC", stt_cau, clause, f"gắn {han[0]} cho cả việc trước của {viec_truoc['owner']}")
                         viec_truoc["deadline"] = han[0]
                 else:
-                    ghi_vet("GAN_HAN_NGUOC", stt_cau, clause, "loại")
+                    phan_han_cho = re.sub(r"^(?:deadline|hạn chót|hạn)\s+", "", clause, flags=re.IGNORECASE)
+                    if han:
+                        phan_han_cho = re.sub(re.escape(han[0]) + r"\W*$", "", phan_han_cho, flags=re.IGNORECASE)
+                    phan_han_cho = phan_han_cho.strip(" .,;:!?")
+                    if han and tu_noi_dung(phan_han_cho):
+                        han_cho = (han[0], phan_han_cho, chi_so)
+                        chi_so_han_cho = chi_so
+                        ghi_vet("GAN_HAN_NGUOC", stt_cau, clause, f"chờ {han[0]}")
+                    else:
+                        ghi_vet("GAN_HAN_NGUOC", stt_cau, clause, "loại")
                 continue
 
             if re.search(MAU_Y_DINH_CU, clause, flags=re.IGNORECASE):
@@ -799,6 +819,32 @@ def lay_viec(cac_cau, ten_biet):
                 else:
                     ghi_vet("LOAI_MO_TA_RONG", stt_cau, clause, "loại")
                 continue
+            ten_mo_dau = next(
+                (ten for ten in ten_biet if re.match(rf"{re.escape(ten)}\s*,", text, flags=re.IGNORECASE)),
+                None,
+            )
+            if ten_mo_dau and re.search(MAU_CAP_NHAT_HAN, clause, flags=re.IGNORECASE):
+                khop_doi = re.search(r"\bhạn\s+(?P<mo_ta>.+?)\s+(?:từ|sang)\b", clause, flags=re.IGNORECASE)
+                mo_ta_doi = khop_doi.group("mo_ta").strip(" .,;:!?") if khop_doi else ""
+                viec_cu = tim_viec_trung(tasks, ten_mo_dau, mo_ta_doi, True) if mo_ta_doi and tu_noi_dung(mo_ta_doi) else None
+                if viec_cu is not None:
+                    last_task = ghi_nhan_viec(
+                        tasks, ten_mo_dau, viec_cu["task"], cau["start"], clause,
+                        chi_so, vi_tri_viec, last_task, stt_cau,
+                    )
+                    continue
             if not gan_han_theo_noi_dung(tasks, clause, chi_so, vi_tri_viec, stt_cau):
                 ghi_vet("LOAI_KHONG_CHU_VIEC", stt_cau, clause, "loại")
+        if han_cho is not None:
+            tu_han_cho = tu_noi_dung(han_cho[1])
+            for viec in tasks:
+                if vi_tri_viec.get(id(viec), -99) < chi_so_han_cho:
+                    continue
+                if viec["deadline"] is not None:
+                    continue
+                if tu_han_cho and tu_han_cho <= tu_noi_dung(viec["task"]):
+                    ghi_vet("GAN_HAN_NGUOC", stt_cau, viec["task"], f"gắn {han_cho[0]}")
+                    viec["deadline"] = han_cho[0]
+                    han_cho = None
+                    break
     return tasks
