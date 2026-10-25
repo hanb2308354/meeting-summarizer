@@ -3,7 +3,7 @@
 Đo model chạy bằng thư viện Hugging Face transformers trên bộ đánh giá, ghi kết quả CÙNG ĐỊNH DẠNG với
 danh_gia_bo.py để so bằng:  python src/asr/danh_gia_bo.py <bộ> --so-sanh <cấu hình> ...
 
-Vì sao cần (góp ý phản biện 18/10): mới thử họ Whisper qua faster-whisper, chưa đủ để nói "đã chạm giới
+Vì sao cần: mới thử họ Whisper qua faster-whisper, chưa đủ để nói "đã chạm giới
 hạn model". File này thử thêm:
     - model CTC tiếng Việt (wav2vec2): không sinh chữ tự do nên không bịa câu, chạy CPU nhanh.
       Ra chữ thường, không dấu câu (WER đã bỏ hoa/thường và dấu câu nên vẫn so công bằng).

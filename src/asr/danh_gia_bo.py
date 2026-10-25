@@ -536,8 +536,8 @@ def khoang_tin_cay(cac_cap, so_lan=SO_LAN_LAY_MAU, hat_giong=0, cum=None):
 
     cac_cap: [(số từ, lỗi cấu hình A, lỗi cấu hình B)] trên CÙNG các đoạn.
     cum: nhãn cụm của từng phần tử (cùng file dài = cùng cụm). Bốc theo CỤM: các đoạn con của một file dài
-    chung ranh giới VAD, chung giọng, không độc lập; bốc lẻ từng đoạn con làm khoảng tin cậy hẹp sai
-    (góp ý phản biện 18/10). Không có cum: mỗi phần tử là một cụm (giống cách cũ).
+    chung ranh giới VAD, chung giọng, không độc lập; bốc lẻ từng đoạn con làm khoảng tin cậy hẹp sai.
+    Không có cum: mỗi phần tử là một cụm (giống cách cũ).
     Trả về (chênh WER, cận dưới 95%, cận trên 95%) tính bằng tỉ lệ (0.01 = 1 điểm).
     """
     tu, a, b = (np.array(c, dtype=float) for c in zip(*cac_cap))

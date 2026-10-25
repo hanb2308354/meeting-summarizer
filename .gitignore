@@ -21,12 +21,13 @@ models/
 # Báo cáo đánh giá chứa lời gốc của bộ dữ liệu (giấy phép không cho phát tán lại)
 outputs/danh_gia_asr/
 
-# Nhật ký chạy đánh giá và file chuyển code trên máy cá nhân
+# File kết quả chạy đánh giá và gói chuyển code giữa các máy
 ket_qua_*.txt
 *.bundle
 
-# Nhật ký kỹ thuật cá nhân của phần ASR: chỉ giữ trên máy
-docs/nhat_ky_asr.md
 
 # Thông số đo riêng cho từng máy (tốc độ tách người nói...): mỗi máy tự đo
 data/cau_hinh_may/
+
+# Ghi chép nháp khi đo đạc, không đưa lên git
+docs/nhat_ky_asr.md

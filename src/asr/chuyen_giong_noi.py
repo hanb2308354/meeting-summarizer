@@ -519,7 +519,7 @@ def ly_do_loai(doan, goi_y="day_du"):
 
     goi_y: cách gợi ý đã dùng khi nhận dạng. Luật "đọc lại từ khóa / câu mở đầu" chỉ bật khi đã
     gợi ý đúng thứ đó: không gợi ý thì model không thể đọc lại, mà luật có thể xóa nhầm câu liệt kê thật
-    ("Frontend, backend, database, API, deploy") — góp ý phản biện 18/10."""
+    ("Frontend, backend, database, API, deploy")."""
     van_ban = doan.text.strip()
     if not van_ban:
         return "rỗng"
@@ -626,7 +626,7 @@ def gop_luot(cac_luot, toi_da_giay):
     giữ nguyên khoảng lặng thật ở giữa). 0 = không gộp.
 
     Vì sao: mỗi lần nghe tốn trọn một cửa sổ 30 giây (~21 giây trên máy 2 nhân) dù lượt chỉ dài 1 giây
-    ("dạ", "ừ"); họp thật có rất nhiều lượt ngắn như vậy. Gộp lại thì ít cửa sổ hơn (góp ý phản biện 18/10).
+    ("dạ", "ừ"); họp thật có rất nhiều lượt ngắn như vậy. Gộp lại thì ít cửa sổ hơn.
     Đo 19/10 trên bộ GIỮ RIÊNG (PhoWhisper, đệm im lặng): gộp 20 giây chính xác hơn thật mà nhanh hơn, nên là
     mặc định của hai chế độ PhoWhisper (GOP_LUOT_MAC_DINH).
     Lượt có gắn người (bộ 3 phần tử, từ tach_luot_theo_nguoi) thì chỉ gộp các lượt CÙNG người."""
@@ -724,8 +724,8 @@ def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, t
             het = (den - tu) / TAN_SO_MAU + le_cuoi
             if not cat_ngoai:
                 return [doi_moc_thoi_gian(d, tu / TAN_SO_MAU) for d in doan]
-            # Chỗ hết lời = cuối lượt trừ lề VAD. Phản biện lần hai (18/10) lo rằng khi lề bị cụt (lượt cắt cứng,
-            # khoảng ngừng ngắn, lượt cuối file) mốc này rơi vào giữa lời và làm mất chữ. Đã đo cả hai cách:
+            # Chỗ hết lời = cuối lượt trừ lề VAD. Rủi ro: khi lề bị cụt (lượt cắt cứng, khoảng ngừng ngắn,
+            # lượt cuối file) mốc này có thể rơi vào giữa lời và làm mất chữ. Đã đo cả hai cách:
             # chỉ dùng khi chắc có lề -> số từ bị thiếu Y HỆT (63/9 đoạn ngắn, 466 file dài) nhưng chậm lại
             # 4,1x -> 6,2x (đoạn ngắn hầu hết là lượt cuối file). Nên dùng cho mọi lượt; nhật ký vẫn ghi mỗi lần dừng.
             het_loi = (den - tu) / TAN_SO_MAU - THONG_SO_VAD["speech_pad_ms"] / 1000 if dem_im_lang else None
