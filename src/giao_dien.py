@@ -27,6 +27,11 @@ THU_MUC_AM_THANH = THU_MUC_GOC / "data" / "audio"
 THU_MUC_CHEP_LOI = THU_MUC_GOC / "data" / "transcripts"
 DUOI_AM_THANH = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".mp4", ".webm"}
 MAU_NGUOI = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#65a30d"]
+# Ước tính thời gian chạy (lần độ dài file), đo trên laptop 2 nhân của nhóm (họp thật 5,4 phút, 25/10):
+# nghe 3,6 lần; tách người nói 2,3 lần, còn 1,2 lần khi nhập số người và máy đã qua phép kiểm bước riêng.
+HE_SO_NGHE = 3.6
+HE_SO_TACH = 2.3
+HE_SO_TACH_BIET_SO_NGUOI = 1.2
 TEN_BUOC = {
     "nghe": "Nghe và chép lời",
     "segmentation": "Tách người nói: tìm chỗ có người nói",
@@ -239,11 +244,17 @@ def main():
             so_nguoi = st.number_input("Số người nói", min_value=0, max_value=20, value=0, step=1,
                                        help="Biết trước số người thì tách người nói chính xác hơn nhiều. "
                                             "0 = để máy tự đoán.")
+            if not so_nguoi:
+                st.caption("⚠ Không nhập số người: máy tự đoán, dễ gộp hai giọng giống nhau làm một "
+                           "(họp thật: 82% chữ đúng người, nhập số người: 99%).")
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
-                    st.caption(f"Độ dài {gio(giay)}. Bước nghe và tách người nói chạy lâu hơn độ dài file "
-                               "nhiều lần trên máy này: đoạn dài nên chạy trước.")
+                    import tach_nguoi_noi as tnn
+                    he_so_tach = HE_SO_TACH_BIET_SO_NGUOI if (so_nguoi and tnn.doc_toc_do_may().get(
+                        "buoc_biet_so_nguoi")) else HE_SO_TACH
+                    st.caption(f"Độ dài {gio(giay)}, ước tính chạy khoảng "
+                               f"{gio(giay * (HE_SO_NGHE + he_so_tach))}.")
         bam = st.button("Chạy", type="primary", disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:

@@ -2175,6 +2175,54 @@ def loi_goc_hoi_thoai_gia_khong_tinh_cho_im_lang_trong_cau():
         dtn.khoang_noi_trong_cau = goc
 
 
+@ca
+def buoc_rieng_khi_biet_so_nguoi_va_giu_khi_ghi_lai():
+    """Có bước riêng khi biết số người: tach() dùng bước đó khi có số người, trả về bước thường khi không;
+    đo lại tốc độ (ghi_toc_do_may) không làm mất bước riêng đã kiểm."""
+    import sys as _sys
+    import types
+    buoc_da_chay = []
+
+    class PhanDoan:
+        duration, step = 10.0, 1.0
+
+    class PipelineGia:
+        _segmentation = PhanDoan()
+        _buoc_thuong, _buoc_biet_so_nguoi = 0.1, 0.2
+
+        def __call__(self, dau_vao, **k):
+            buoc_da_chay.append((k.get("num_speakers"), round(self._segmentation.step / 10, 3)))
+            return types.SimpleNamespace(itertracks=lambda yield_label=True: [])
+
+    goc_mod = _sys.modules.get("torch")
+    if goc_mod is None:   # máy kiểm thử không có torch: giả một torch tối thiểu cho tach()
+        torch_gia = types.ModuleType("torch")
+        torch_gia.from_numpy = lambda a: types.SimpleNamespace(unsqueeze=lambda i: a)
+        _sys.modules["torch"] = torch_gia
+    try:
+        pl = PipelineGia()
+        song = np.zeros(SR, dtype=np.float32)
+        tnn.tach(song, pl, so_nguoi=3)
+        tnn.tach(song, pl)
+        tnn.tach(song, pl, so_nguoi=2)
+    finally:
+        if goc_mod is None:
+            del _sys.modules["torch"]
+    if buoc_da_chay != [(3, 0.2), (None, 0.1), (2, 0.2)]:
+        return f"đổi bước sai: {buoc_da_chay}"
+    with tempfile.TemporaryDirectory() as tm:
+        tep = Path(tm) / "toc_do.json"
+        tnn.ghi_toc_do_may(32, None, 4, tep=tep)
+        tnn.doi_buoc_biet_so_nguoi(0.2, "đạt", tep=tep)
+        tnn.ghi_toc_do_may(32, None, 2, tep=tep)
+        tt = tnn.doc_toc_do_may(tep)
+        if tt != {"lo": 32, "luong": 2, "buoc_biet_so_nguoi": 0.2}:
+            return f"ghi lại làm mất bước riêng: {tt}"
+        tnn.doi_buoc_biet_so_nguoi(None, "không đạt", tep=tep)
+        if "buoc_biet_so_nguoi" in tnn.doc_toc_do_may(tep):
+            return "không đạt luật phải xóa bước riêng"
+
+
 if __name__ == "__main__":
     so_dat = 0
     goc = (asr.THU_MUC_KET_QUA, asr.WhisperModel, list(sys.argv))

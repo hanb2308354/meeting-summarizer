@@ -56,20 +56,44 @@ def thong_so_toc_do(pipeline):
 
 
 def doc_toc_do_may(tep=None):
-    """{"lo", "buoc", "luong"} đã chọn cho máy này, hoặc {} nếu chưa đo / file hỏng."""
+    """{"lo", "buoc", "luong", "buoc_biet_so_nguoi"} đã chọn cho máy này, hoặc {} nếu chưa đo / file hỏng.
+    buoc_biet_so_nguoi: bước trượt cửa sổ dùng RIÊNG khi người dùng nhập số người nói (đo: bước lớn hơn
+    nhanh gấp đôi mà không kém khi biết số người, nhưng kém hẳn khi máy phải tự đoán số người)."""
     tep = Path(tep or TEP_TOC_DO_MAY)
     try:
         du_lieu = json.loads(tep.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
-    return {k: du_lieu.get(k) for k in ("lo", "buoc", "luong") if du_lieu.get(k)}
+    return {k: du_lieu.get(k) for k in ("lo", "buoc", "luong", "buoc_biet_so_nguoi") if du_lieu.get(k)}
 
 
-def ghi_toc_do_may(lo=None, buoc=None, luong=None, ghi_chu="", tep=None):
+def ghi_toc_do_may(lo=None, buoc=None, luong=None, ghi_chu="", tep=None, **them):
+    """Ghi thông số tốc độ của máy. Các khóa khác (them, vd buoc_biet_so_nguoi) được giữ nếu không truyền."""
     tep = Path(tep or TEP_TOC_DO_MAY)
     tep.parent.mkdir(parents=True, exist_ok=True)
-    tep.write_text(json.dumps({"lo": lo, "buoc": buoc, "luong": luong, "ghi_chu": ghi_chu},
-                              ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        cu = json.loads(tep.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cu = {}
+    moi = {"lo": lo, "buoc": buoc, "luong": luong, "ghi_chu": ghi_chu}
+    for khoa in ("buoc_biet_so_nguoi", "ghi_chu_buoc_biet_so_nguoi"):
+        if khoa in them or khoa in cu:
+            moi[khoa] = them.get(khoa, cu.get(khoa))
+    tep.write_text(json.dumps(moi, ensure_ascii=False, indent=2), encoding="utf-8")
+    return tep
+
+
+def doi_buoc_biet_so_nguoi(buoc=None, ghi_chu="", tep=None):
+    """Ghi (hoặc xóa khi buoc=None) bước trượt dùng riêng khi biết số người, giữ nguyên các thông số khác."""
+    tep = Path(tep or TEP_TOC_DO_MAY)
+    try:
+        cu = json.loads(tep.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cu = {}
+    cu["buoc_biet_so_nguoi"] = buoc
+    cu["ghi_chu_buoc_biet_so_nguoi"] = ghi_chu
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_text(json.dumps(cu, ensure_ascii=False, indent=2), encoding="utf-8")
     return tep
 
 
@@ -160,6 +184,12 @@ def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None, toc_do_may=True, bao=None):
                            "hoặc máy chưa có token)")
     if toc_do:
         dat_toc_do(pipeline, toc_do.get("lo"), toc_do.get("buoc"))
+    # tach() dùng bước riêng khi biết số người; ghi lại bước thường để đổi qua lại giữa các lần chạy
+    try:
+        pipeline._buoc_thuong = thong_so_toc_do(pipeline).get("buoc_cua_so")
+        pipeline._buoc_biet_so_nguoi = toc_do.get("buoc_biet_so_nguoi")
+    except AttributeError:   # đối tượng không gắn thêm thuộc tính được: chạy như bình thường, không đổi bước
+        pass
     return pipeline
 
 
@@ -177,6 +207,10 @@ def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi
             tham_so["min_speakers"] = int(toi_thieu)
         if toi_da:
             tham_so["max_speakers"] = int(toi_da)
+    buoc_thuong = getattr(pipeline, "_buoc_thuong", None)
+    buoc_rieng = getattr(pipeline, "_buoc_biet_so_nguoi", None)
+    if buoc_thuong and buoc_rieng:   # chỉ đổi khi máy có bước riêng cho trường hợp biết số người
+        dat_toc_do(pipeline, buoc=buoc_rieng if so_nguoi else buoc_thuong)
     song = torch.from_numpy(np.ascontiguousarray(song_am, dtype=np.float32)).unsqueeze(0)
     if theo_doi is not None:
         def hook(ten_buoc, _san_pham, file=None, completed=None, total=None):

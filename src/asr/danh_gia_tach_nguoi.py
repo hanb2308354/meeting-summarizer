@@ -31,6 +31,7 @@ import json
 import random
 import sys
 import time
+import warnings
 import wave
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -59,8 +60,9 @@ CAU_HINH = [
     # (tên in ra, mô hình, có cho biết số người không)
     ("community-1, không biết số người", tnn.MO_HINH_MAC_DINH, False),
     ("community-1, biết số người", tnn.MO_HINH_MAC_DINH, True),
-    ("bản cũ 3.1, không biết số người", "pyannote/speaker-diarization-3.1", False),
 ]
+# (Bản cũ pyannote/speaker-diarization-3.1 đã bỏ khỏi phép so: cần bấm đồng ý điều khoản riêng, và
+# community-1 là bản kế nhiệm do chính pyannote khuyên dùng.)
 
 
 # ======================================================================
@@ -208,6 +210,64 @@ def thanh_annotation(cac_khoang):
     return bang
 
 
+def cham_mot_cau_hinh(ds, pipeline, biet_so_nguoi, in_tung_cai=True):
+    """DER của một pipeline trên các hội thoại giả. Trả (DER tổng, {id: DER}, tỉ lệ thời gian / độ dài)."""
+    from pyannote.metrics.diarization import DiarizationErrorRate
+    do = DiarizationErrorRate(collar=VIEN_DER)
+    tung_cai, thoi_gian, do_dai = {}, 0.0, 0.0
+    for m in ds:
+        song = doc_wav(THU_MUC_HOI_THOAI / m["tep"])
+        goc = json.loads((THU_MUC_HOI_THOAI / f"{m['id']}.json").read_text(encoding="utf-8"))
+        bd = time.time()
+        ra = tnn.tach(song, pipeline, so_nguoi=m["so_nguoi"] if biet_so_nguoi else None)
+        thoi_gian += time.time() - bd
+        do_dai += len(song) / SR
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")   # "uem was approximated": đúng ý, chấm trên toàn đoạn
+            tung_cai[m["id"]] = do(thanh_annotation(loi_goc_chi_tiet(m, song, goc)), thanh_annotation(ra))
+        if in_tung_cai:
+            print(f"  {m['id']:<22} DER {tung_cai[m['id']]:6.1%}")
+    return abs(do), tung_cai, thoi_gian / do_dai
+
+
+BUOC_THU_BIET_SO_NGUOI = 0.2   # đo trên họp thật: biết số người thì 98,7% chữ đúng người (bước 0,1: 98,6%)
+NGUONG_DER_TANG = 0.01         # luật chọn (định trước): DER tổng không tăng quá 1 điểm...
+NGUONG_DER_TANG_MOT_CAI = 0.05 # ...không hội thoại nào tăng quá 5 điểm...
+NGUONG_NHANH_HON = 1.5         # ...và nhanh hơn ít nhất 1,5 lần
+
+
+def kiem_buoc_biet_so_nguoi(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
+    """Kiểm trên hội thoại giả (bộ KHÁC với họp thật đã dùng để thấy hiện tượng) xem khi biết số người
+    có dùng bước trượt lớn hơn được không. Đạt luật thì ghi vào thông số của máy, không đạt thì xóa."""
+    ds = tao_hoi_thoai(so_hoi_thoai)
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    pipeline._buoc_biet_so_nguoi = None      # đo tay từng bước, không để tach() tự đổi
+    buoc_thuong = pipeline._buoc_thuong
+    print(f"\n{len(ds)} hội thoại giả, biết số người. So bước trượt {buoc_thuong} (đang dùng) với "
+          f"{BUOC_THU_BIET_SO_NGUOI}. Luật (định trước): DER tổng không tăng quá {NGUONG_DER_TANG * 100:.0f} điểm, "
+          f"không hội thoại nào tăng quá {NGUONG_DER_TANG_MOT_CAI * 100:.0f} điểm, nhanh hơn ít nhất "
+          f"{NGUONG_NHANH_HON:g} lần.")
+    ket_qua = {}
+    for buoc in (buoc_thuong, BUOC_THU_BIET_SO_NGUOI):
+        tnn.dat_toc_do(pipeline, buoc=buoc)
+        print(f"=== bước {buoc} ===")
+        ket_qua[buoc] = cham_mot_cau_hinh(ds, pipeline, True)
+        print(f"  -> DER {ket_qua[buoc][0]:.1%}, tốc độ {ket_qua[buoc][2]:.2f}x độ dài")
+    (der_cu, cu, tg_cu), (der_moi, moi, tg_moi) = ket_qua[buoc_thuong], ket_qua[BUOC_THU_BIET_SO_NGUOI]
+    tang_nhieu_nhat = max(moi[k] - cu[k] for k in cu)
+    nhanh = tg_cu / tg_moi
+    dat = der_moi - der_cu <= NGUONG_DER_TANG and tang_nhieu_nhat <= NGUONG_DER_TANG_MOT_CAI and nhanh >= NGUONG_NHANH_HON
+    print(f"\nDER {der_cu:.1%} -> {der_moi:.1%} | hội thoại tăng nhiều nhất {tang_nhieu_nhat * 100:+.1f} điểm | "
+          f"nhanh gấp {nhanh:.2f} lần")
+    if dat:
+        tep = tnn.doi_buoc_biet_so_nguoi(BUOC_THU_BIET_SO_NGUOI,
+                                         f"DER {der_cu:.1%} -> {der_moi:.1%}, nhanh {nhanh:.2f}x trên {len(ds)} hội thoại giả")
+        print(f"-> ĐẠT: khi nhập số người sẽ dùng bước {BUOC_THU_BIET_SO_NGUOI}. Đã ghi {tep.relative_to(asr.THU_MUC_GOC)}")
+    else:
+        tnn.doi_buoc_biet_so_nguoi(None, "không đạt luật, giữ bước thường")
+        print("-> KHÔNG ĐẠT: giữ bước thường cho mọi trường hợp.")
+
+
 def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
     from pyannote.metrics.diarization import DiarizationErrorRate
     ds = tao_hoi_thoai(so_hoi_thoai)
@@ -238,8 +298,10 @@ def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
             ra = tnn.tach(song, pipeline, so_nguoi=m["so_nguoi"] if biet_so_nguoi else None)
             thoi_gian += time.time() - bd
             do_dai += len(song) / SR
-            chi_tiet = do(thanh_annotation(loi_goc_chi_tiet(m, song, goc)), thanh_annotation(ra), detailed=True)
-            do_cu(thanh_annotation([(g["start"], g["end"], g["nguoi"]) for g in goc]), thanh_annotation(ra))
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")   # "uem was approximated": đúng ý, chấm trên toàn đoạn
+                chi_tiet = do(thanh_annotation(loi_goc_chi_tiet(m, song, goc)), thanh_annotation(ra), detailed=True)
+                do_cu(thanh_annotation([(g["start"], g["end"], g["nguoi"]) for g in goc]), thanh_annotation(ra))
             for khoa in ("confusion", "missed detection", "false alarm", "total"):
                 tong[khoa] += chi_tiet[khoa]
             so_doan_ra = len({n for _, _, n in ra})
@@ -461,7 +523,7 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
-    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do"])
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi"])
     parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
     parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
     parser.add_argument("--transcript", default=None, help="File JSON máy chép (mặc định data/transcripts/<tên>.json)")
@@ -469,6 +531,8 @@ def main():
     args = parser.parse_args()
     if args.viec == "hoi_thoai_gia":
         cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    elif args.viec == "buoc_biet_so_nguoi":
+        kiem_buoc_biet_so_nguoi(args.so_hoi_thoai, args.so_luong)
     elif args.viec == "toc_do":
         so_toc_do_hop_that(args.ten_bo, args.so_luong)
     else:
