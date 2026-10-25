@@ -578,15 +578,47 @@ def loi_thu_muc_model(ten_model):
     return None
 
 
-def cat_luot_noi(song_am, ngung_ms=None):
+def cat_luot_noi(song_am, ngung_ms=None, nguong=None):
     """VAD cắt file thành các lượt nói (ngừng >= 1 giây là sang lượt mới), mỗi lượt <= 25 giây.
 
     ngung_ms: đổi độ dài khoảng ngừng tối thiểu (chỉ để đo, danh_gia_bo.py --vad-ngung).
+    nguong: đổi ngưỡng VAD (mặc định 0,5; thấp hơn = nhạy hơn, bắt cả giọng nhỏ; chỉ để đo, --vad-nguong).
     Trả về [(mẫu bắt đầu, mẫu kết thúc)].
     """
-    thong_so = dict(THONG_SO_VAD, **({"min_silence_duration_ms": ngung_ms} if ngung_ms else {}))
+    thong_so = dict(THONG_SO_VAD, **({"min_silence_duration_ms": ngung_ms} if ngung_ms else {}),
+                    **({"threshold": nguong} if nguong else {}))
     vad = VadOptions(**thong_so, max_speech_duration_s=DO_DAI_LUOT_TOI_DA)
     return [(d["start"], d["end"]) for d in get_speech_timestamps(song_am, vad, sampling_rate=TAN_SO_MAU)]
+
+
+CACH_BIEN_DOI_NGUOI = 0.3   # không cắt lượt ở chỗ đổi người cách mép lượt dưới 0,3 giây (mốc lệch, không phải đổi thật)
+
+
+def tach_luot_theo_nguoi(cac_luot, khoang_nguoi):
+    """Cắt các lượt VAD tại chỗ đổi người nói (theo kết quả tách người nói) và gắn người cho từng lượt.
+    khoang_nguoi: [(giây bắt đầu, giây kết thúc, nhãn)] (tach_nguoi_noi.tach). Trả [(mẫu đầu, mẫu cuối, nhãn)].
+
+    Vì sao: gộp lượt (gop_luot) cho nhiều lượt liền nhau vào một cửa sổ 30 giây; nếu cửa sổ chứa hai người
+    với âm lượng, giọng khác nhau thì model dễ nghe người nhỏ thành sai / bỏ sót. Cắt theo người thì mỗi
+    cửa sổ chỉ một giọng, và chuẩn hóa âm lượng từng lượt (chuan_hoa_luot) mới có nghĩa."""
+    bien = TAN_SO_MAU * CACH_BIEN_DOI_NGUOI
+    ket_qua = []
+    for bat_dau, ket_thuc in cac_luot:
+        moc = sorted({int(round(k * TAN_SO_MAU)) for b, k, _ in khoang_nguoi
+                      if bat_dau + bien < k * TAN_SO_MAU < ket_thuc - bien})
+        diem = [bat_dau] + moc + [ket_thuc]
+        for tu, den in zip(diem, diem[1:]):
+            trung = Counter()
+            for b, k, nhan in khoang_nguoi:
+                do_trung = min(den, k * TAN_SO_MAU) - max(tu, b * TAN_SO_MAU)
+                if do_trung > 0:
+                    trung[nhan] += do_trung
+            nhan = trung.most_common(1)[0][0] if trung else (ket_qua[-1][2] if ket_qua else None)
+            if ket_qua and ket_qua[-1][2] == nhan and ket_qua[-1][1] == tu:
+                ket_qua[-1] = (ket_qua[-1][0], den, nhan)   # hai mẩu liền nhau cùng người: nối lại
+            else:
+                ket_qua.append((tu, den, nhan))
+    return ket_qua
 
 
 def gop_luot(cac_luot, toi_da_giay):
@@ -596,16 +628,19 @@ def gop_luot(cac_luot, toi_da_giay):
     Vì sao: mỗi lần nghe tốn trọn một cửa sổ 30 giây (~21 giây trên máy 2 nhân) dù lượt chỉ dài 1 giây
     ("dạ", "ừ"); họp thật có rất nhiều lượt ngắn như vậy. Gộp lại thì ít cửa sổ hơn (góp ý phản biện 18/10).
     Đo 19/10 trên bộ GIỮ RIÊNG (PhoWhisper, đệm im lặng): gộp 20 giây chính xác hơn thật mà nhanh hơn, nên là
-    mặc định của hai chế độ PhoWhisper (GOP_LUOT_MAC_DINH)."""
+    mặc định của hai chế độ PhoWhisper (GOP_LUOT_MAC_DINH).
+    Lượt có gắn người (bộ 3 phần tử, từ tach_luot_theo_nguoi) thì chỉ gộp các lượt CÙNG người."""
     if toi_da_giay <= 0:
-        return list(cac_luot)
+        return [tuple(l[:2]) for l in cac_luot]
     nhom = []
-    for bat_dau, ket_thuc in cac_luot:
-        if nhom and (ket_thuc - nhom[-1][0]) / TAN_SO_MAU <= toi_da_giay:
-            nhom[-1] = (nhom[-1][0], ket_thuc)
+    for luot in cac_luot:
+        bat_dau, ket_thuc = luot[0], luot[1]
+        nguoi = luot[2] if len(luot) > 2 else None
+        if nhom and nhom[-1][2] == nguoi and (ket_thuc - nhom[-1][0]) / TAN_SO_MAU <= toi_da_giay:
+            nhom[-1] = (nhom[-1][0], ket_thuc, nguoi)
         else:
-            nhom.append((bat_dau, ket_thuc))
-    return nhom
+            nhom.append((bat_dau, ket_thuc, nguoi))
+    return [(b, k) for b, k, _ in nhom]
 
 
 def doi_moc_thoi_gian(doan, lech):
@@ -618,7 +653,8 @@ def doi_moc_thoi_gian(doan, lech):
 def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, theo_khuc=False,
               tung_luot=False, nhat_ky=None, khong_moc_thoi_gian=False, dem_im_lang=None, beam=None,
               token_moi_giay=None, token_cong_them=None, nghe_lai=True, cat_ngoai=True, gop=0,
-              le_cuoi=None, ngung_ms=None, theo_doi=None):
+              le_cuoi=None, ngung_ms=None, theo_doi=None, vad_nguong=None, khoang_nguoi=None,
+              chuan_hoa_luot=False):
     """Nhận dạng giọng nói, trả về danh sách từ (có mốc thời gian) và số đoạn bị loại.
     theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ theo lượt nói (giao diện), có thể None.
 
@@ -641,6 +677,10 @@ def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, t
                PhoWhisper không biết dừng nên luôn sinh tới giới hạn: giới hạn càng sát càng nhanh
     le_cuoi : lề sau cuối lượt (giây) khi cắt chữ ngoài âm thanh thật; None = LE_CUOI_LUOT
     ngung_ms: khoảng ngừng tối thiểu để VAD tách lượt (ms); None = THONG_SO_VAD (1000)
+    vad_nguong: ngưỡng VAD; None = THONG_SO_VAD (0,5)
+    khoang_nguoi: kết quả tách người nói [(giây đầu, giây cuối, nhãn)]: cắt lượt ở chỗ đổi người và chỉ gộp
+               lượt cùng người (tach_luot_theo_nguoi); None = như cũ
+    chuan_hoa_luot: chuẩn hóa âm lượng riêng từng cửa sổ (người nói nhỏ / ngồi xa được nâng lên như người to)
     gop     : gộp các lượt liền nhau thành nhóm dài tối đa chừng này giây (gop_luot); 0 = không gộp
     nghe_lai, cat_ngoai: chỉ để đo bật/tắt từng thành phần (False = tắt nhận dạng lại lượt hỏng /
                tắt cắt chữ sau cuối âm thanh thật của lượt)
@@ -663,7 +703,10 @@ def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, t
                          hotwords=TU_KHOA_GOI_Y if dung_tu_khoa else None,
                          word_timestamps=True, without_timestamps=khong_moc_thoi_gian)
     if tung_luot:
-        cac_luot = gop_luot(cat_luot_noi(song_am, ngung_ms) if ngung_ms else cat_luot_noi(song_am), gop)
+        cac_luot = cat_luot_noi(song_am, ngung_ms, vad_nguong) if (ngung_ms or vad_nguong) else cat_luot_noi(song_am)
+        if khoang_nguoi:
+            cac_luot = tach_luot_theo_nguoi(cac_luot, khoang_nguoi)
+        cac_luot = gop_luot(cac_luot, gop)
 
         def nghe_doan(tu, den, **doi):
             # Không chạy VAD lần nữa trong lượt: đã đo bật VAD ở đây thì TỆ HƠN cả hai bộ
@@ -673,6 +716,8 @@ def nhan_dang(model, song_am, goi_y=GOI_Y_MAC_DINH, nhiet_do=NHIET_DO_THU_LAI, t
                            max_new_tokens=min(so_token, TOKEN_TOI_DA))
             tham_so.update(doi)
             am_thanh = song_am[tu:den]
+            if chuan_hoa_luot:
+                am_thanh, _ = chuan_hoa_am_luong(am_thanh)
             if dem_im_lang and len(am_thanh) < SO_MAU_CUA_SO:
                 am_thanh = np.pad(am_thanh, (0, SO_MAU_CUA_SO - len(am_thanh)))
             doan, _ = model.transcribe(am_thanh, **tham_so)

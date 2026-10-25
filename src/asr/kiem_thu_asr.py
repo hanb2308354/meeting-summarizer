@@ -12,6 +12,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import types
 import unicodedata
 import wave
 from collections import Counter
@@ -2221,6 +2222,57 @@ def buoc_rieng_khi_biet_so_nguoi_va_giu_khi_ghi_lai():
         tnn.doi_buoc_biet_so_nguoi(None, "không đạt", tep=tep)
         if "buoc_biet_so_nguoi" in tnn.doc_toc_do_may(tep):
             return "không đạt luật phải xóa bước riêng"
+
+
+@ca
+def cat_luot_o_cho_doi_nguoi_va_chi_gop_cung_nguoi():
+    """Lượt VAD 0-10 giây có đổi người ở giây 4: cắt làm hai; mốc đổi người sát mép lượt (< 0,3 giây) thì
+    không cắt; gộp lượt chỉ gộp các lượt cùng người."""
+    khoang = [(0.0, 4.0, "S1"), (4.0, 10.0, "S2"), (12.0, 15.0, "S2"), (15.1, 18.0, "S1")]
+    luot = asr.tach_luot_theo_nguoi([(0, 10 * SR), (12 * SR, int(15.2 * SR)), (int(15.5 * SR), 18 * SR)], khoang)
+    if [(b / SR, k / SR, n) for b, k, n in luot] != [(0.0, 4.0, "S1"), (4.0, 10.0, "S2"), (12.0, 15.2, "S2"),
+                                                       (15.5, 18.0, "S1")]:
+        return f"cắt lượt sai: {[(b / SR, k / SR, n) for b, k, n in luot]}"
+    gop = asr.gop_luot(luot, 20)
+    if [(b / SR, k / SR) for b, k in gop] != [(0.0, 4.0), (4.0, 15.2), (15.5, 18.0)]:
+        return f"gộp phải giữ ranh giới người: {[(b / SR, k / SR) for b, k in gop]}"
+    if asr.gop_luot([(0, SR), (2 * SR, 3 * SR)], 20) != [(0, 3 * SR)]:
+        return "lượt không gắn người phải gộp như cũ"
+
+
+@ca
+def chuan_hoa_tung_luot_nang_giong_nho_va_ten_cau_hinh():
+    """Chuẩn hóa từng cửa sổ: lượt nói nhỏ được nâng lên trước khi đưa model; các tùy chọn đo mới vào tên cấu hình."""
+    muc = []
+
+    class ModelGhiAm(ModelGia):
+        def transcribe(self, am_thanh, **tham_so):
+            muc.append(float(np.percentile(np.abs(am_thanh[:SR]), 99)))
+            self.cac_doan = [doan(chuoi_tu(0.2, "Dạ vâng ạ."))]
+            return super().transcribe(am_thanh, **tham_so)
+
+    song = np.concatenate([tieng_noi_gia(2, False), np.zeros(SR, np.float32), 0.2 * tieng_noi_gia(2, False)])
+    goc = asr.cat_luot_noi
+    try:
+        asr.cat_luot_noi = lambda song_am: [(0, 2 * SR), (3 * SR, 5 * SR)]
+        asr.nhan_dang(ModelGhiAm([]), song, tung_luot=True, chuan_hoa_luot=True)
+        co_chuan_hoa = list(muc)
+        muc.clear()
+        asr.nhan_dang(ModelGhiAm([]), song, tung_luot=True)
+    finally:
+        asr.cat_luot_noi = goc
+    if not (co_chuan_hoa[1] > 3 * muc[1] and abs(co_chuan_hoa[1] - co_chuan_hoa[0]) < 0.3 * co_chuan_hoa[0]):
+        return f"lượt nhỏ phải được nâng ngang lượt to: có {co_chuan_hoa}, không {muc}"
+    import danh_gia_bo as dg
+    args = types.SimpleNamespace(model="m", goi_y="khong", kieu_tinh=asr.KIEU_TINH, thu_lai="gioi_han", theo_khuc=False,
+                                 tung_luot=True, khong_moc_thoi_gian=False, dem_im_lang=True, beam=asr.BEAM,
+                                 token_moi_giay=asr.TOKEN_MOI_GIAY, token_cong_them=asr.TOKEN_CONG_THEM, gop_luot=20,
+                                 le_cuoi_luot=None, vad_ngung=0, vad_nguong=0.35, tach_theo_nguoi=True,
+                                 chuan_hoa_luot=True, khong_nghe_lai=False, khong_cat_ngoai=False,
+                                 so_luong=asr.SO_LUONG_CPU, khong_tien_xu_ly=False, loc_nhieu=False)
+    ten = dg.ten_cau_hinh(args)
+    if not ten.endswith("_gop20_vad0.35_theo_nguoi_chuan_hoa_luot"):
+        return f"tên cấu hình thiếu tùy chọn mới: {ten}"
 
 
 if __name__ == "__main__":

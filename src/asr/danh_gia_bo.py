@@ -182,6 +182,12 @@ def ten_cau_hinh(args):
         ten += f"_le{args.le_cuoi_luot:g}"
     if args.vad_ngung and args.vad_ngung != asr.THONG_SO_VAD["min_silence_duration_ms"]:
         ten += f"_ngung{args.vad_ngung}"
+    if getattr(args, "vad_nguong", 0):
+        ten += f"_vad{args.vad_nguong:g}"
+    if getattr(args, "tach_theo_nguoi", False):
+        ten += "_theo_nguoi"
+    if getattr(args, "chuan_hoa_luot", False):
+        ten += "_chuan_hoa_luot"
     if args.khong_nghe_lai:
         ten += "_khong_nghe_lai"
     if args.khong_cat_ngoai:
@@ -195,10 +201,29 @@ def ten_cau_hinh(args):
     return ten
 
 
-def nhan_dang_mot_doan(model, duong_dan, args):
+_PIPELINE_TACH_NGUOI = []
+
+
+def khoang_nguoi_cua_doan(duong_dan, song_am_goc, so_nguoi=None):
+    """Kết quả tách người nói của một đoạn (chạy trên âm thanh gốc như chuyen_giong_noi), lưu lại cạnh file
+    âm thanh (thư mục _tach_nguoi cạnh file) để các cấu hình sau dùng chung, khỏi chạy lại."""
+    import tach_nguoi_noi as tnn
+    tep = Path(duong_dan).parent / "_tach_nguoi" / (Path(duong_dan).stem + f"_{so_nguoi or 'tu_doan'}.json")
+    if tep.exists():
+        return [tuple(k) for k in json.loads(tep.read_text(encoding="utf-8"))]
+    if not _PIPELINE_TACH_NGUOI:
+        _PIPELINE_TACH_NGUOI.append(tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, asr.SO_LUONG_CPU))
+    khoang = tnn.tach(song_am_goc, _PIPELINE_TACH_NGUOI[0], so_nguoi=so_nguoi)
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_text(json.dumps(khoang, ensure_ascii=False), encoding="utf-8")
+    return khoang
+
+
+def nhan_dang_mot_doan(model, duong_dan, args, so_nguoi=None):
     """Trả về chữ máy nghe được, các dòng [LOẠI], độ dài (giây) và thời gian xử lý."""
     bat_dau = time.time()
     song_am = asr.doc_am_thanh(duong_dan)
+    khoang_nguoi = khoang_nguoi_cua_doan(duong_dan, song_am, so_nguoi) if getattr(args, "tach_theo_nguoi", False) else None
     if not args.khong_tien_xu_ly:
         song_am, _ = asr.tien_xu_ly_am_thanh(song_am, args.loc_nhieu)
     dau_ra = io.StringIO()
@@ -212,7 +237,8 @@ def nhan_dang_mot_doan(model, duong_dan, args):
                                   token_cong_them=args.token_cong_them,
                                   nghe_lai=not args.khong_nghe_lai, cat_ngoai=not args.khong_cat_ngoai,
                                   gop=args.gop_luot, le_cuoi=args.le_cuoi_luot,
-                                  ngung_ms=args.vad_ngung or None)
+                                  ngung_ms=args.vad_ngung or None, vad_nguong=getattr(args, "vad_nguong", 0) or None,
+                                  khoang_nguoi=khoang_nguoi, chuan_hoa_luot=getattr(args, "chuan_hoa_luot", False))
     return {
         "du_doan": " ".join(cau["text"] for cau in asr.tach_cau(cac_tu)),
         "bi_loai": [d.strip() for d in dau_ra.getvalue().splitlines() if "[LOẠI" in d],
@@ -248,7 +274,8 @@ def chay_mot_bo(ten_bo, model_hoac_ham_tai, args):
         if model is None:
             model = model_hoac_ham_tai() if callable(model_hoac_ham_tai) else model_hoac_ham_tai
         try:
-            ket_qua[muc["id"]] = nhan_dang_mot_doan(model, thu_muc / muc["tep"], args)
+            so_nguoi = len({l["nguoi"] for l in muc["luot"]}) if muc.get("luot") else None
+            ket_qua[muc["id"]] = nhan_dang_mot_doan(model, thu_muc / muc["tep"], args, so_nguoi)
         except asr.LoiDauVao as loi:
             ket_qua[muc["id"]] = {"loi": str(loi)}
         ghi_json(ket_qua, tep_ket_qua)  # lưu sau mỗi đoạn để chạy lại làm tiếp
@@ -959,6 +986,13 @@ def main():
                              f"{asr.THONG_SO_VAD['min_silence_duration_ms']}); chỉ để đo")
     parser.add_argument("--gop-luot", type=float, default=0,
                         help="Gộp các lượt nói liền nhau thành nhóm dài tối đa chừng này giây (ít cửa sổ hơn, nhanh hơn)")
+    parser.add_argument("--vad-nguong", type=float, default=0,
+                        help=f"Ngưỡng VAD (mặc định {asr.THONG_SO_VAD['threshold']}); thấp hơn = bắt cả giọng nhỏ; chỉ để đo")
+    parser.add_argument("--tach-theo-nguoi", action="store_true",
+                        help="Cắt lượt ở chỗ đổi người nói và chỉ gộp lượt cùng người (cần pyannote; kết quả tách "
+                             "người lưu trong thư mục _tach_nguoi cạnh file âm thanh để dùng lại)")
+    parser.add_argument("--chuan-hoa-luot", action="store_true",
+                        help="Chuẩn hóa âm lượng riêng từng cửa sổ nghe (người nói nhỏ / ngồi xa)")
     parser.add_argument("--khong-nghe-lai", action="store_true",
                         help="Đo bật/tắt: không nhận dạng lại lượt nói bị nghe hỏng")
     parser.add_argument("--khong-cat-ngoai", action="store_true",
