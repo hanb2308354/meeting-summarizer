@@ -156,7 +156,9 @@ def tao_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, hat_giong=HAT_GIONG):
     tep_ds = THU_MUC_HOI_THOAI / "danh_sach.json"
     if tep_ds.exists():
         ds = json.loads(tep_ds.read_text(encoding="utf-8"))
-        if len(ds) >= so_hoi_thoai and all((THU_MUC_HOI_THOAI / m["tep"]).exists() for m in ds):
+        # Lần tạo trước có thể ra ít hơn số yêu cầu (bỏ cỡ nhóm không đủ người): vẫn dùng lại nếu cùng số yêu cầu
+        cung_yeu_cau = ds and ds[0].get("so_yeu_cau", SO_HOI_THOAI) >= so_hoi_thoai
+        if (len(ds) >= so_hoi_thoai or cung_yeu_cau) and all((THU_MUC_HOI_THOAI / m["tep"]).exists() for m in ds):
             return ds[:so_hoi_thoai]
     print("Tạo hội thoại giả từ ViMD (chỉ làm lần đầu)...")
     theo_vung = lay_cau_vimd()
@@ -198,6 +200,8 @@ def tao_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, hat_giong=HAT_GIONG):
         (THU_MUC_HOI_THOAI / f"{ma}.json").write_text(json.dumps(nhan, ensure_ascii=False), encoding="utf-8")
         ds.append({"id": ma, "tep": f"{ma}.wav", "so_nguoi": k, "vung": vung, "do_dai": round(t, 1)})
         print(f"  {ma}: {k} người, vùng {vung}, {t:.0f} giây, {len(nhan)} câu")
+    for m in ds:
+        m["so_yeu_cau"] = so_hoi_thoai
     tep_ds.write_text(json.dumps(ds, ensure_ascii=False, indent=2), encoding="utf-8")
     return ds
 

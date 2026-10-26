@@ -27,11 +27,12 @@ THU_MUC_AM_THANH = THU_MUC_GOC / "data" / "audio"
 THU_MUC_CHEP_LOI = THU_MUC_GOC / "data" / "transcripts"
 DUOI_AM_THANH = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".mp4", ".webm"}
 MAU_NGUOI = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777", "#0891b2", "#65a30d"]
-# Ước tính thời gian chạy (lần độ dài file), đo trên laptop 2 nhân của nhóm (họp thật 5,4 phút, 25/10):
-# nghe 3,6 lần; tách người nói 2,3 lần, còn 1,2 lần khi nhập số người và máy đã qua phép kiểm bước riêng.
+# Ước tính thời gian chạy (lần độ dài file), đo trên laptop 2 nhân của nhóm khi máy không chạy việc khác:
+# nghe 3,6 lần (họp thật 5,4 phút); tách người nói 1,8 lần, còn 0,9 lần khi nhập số người và máy đã qua
+# phép kiểm bước riêng (9 hội thoại, 27/10).
 HE_SO_NGHE = 3.6
-HE_SO_TACH = 2.3
-HE_SO_TACH_BIET_SO_NGUOI = 1.2
+HE_SO_TACH = 1.8
+HE_SO_TACH_BIET_SO_NGUOI = 0.9
 TEN_BUOC = {
     "nghe": "Nghe và chép lời",
     "segmentation": "Tách người nói: tìm chỗ có người nói",
