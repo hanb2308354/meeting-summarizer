@@ -418,6 +418,16 @@ def kiem_data_processed_khop_code():
     """
     loi = []
     cac_file = sorted((THU_MUC_GOC / "data" / "transcripts").glob("*.json"))
+    # Chỉ xét file mẫu có trên git: bản chép lời vừa chạy trên máy (họp tự ghi âm, file đánh giá) chưa làm sạch
+    # là bình thường, không phải dữ liệu mẫu bị cũ.
+    try:
+        import subprocess
+        tren_git = set(subprocess.run(["git", "ls-files", "data/transcripts"], cwd=THU_MUC_GOC, capture_output=True,
+                                      text=True, check=True).stdout.split())
+        if tren_git:
+            cac_file = [t for t in cac_file if f"data/transcripts/{t.name}" in tren_git]
+    except (OSError, subprocess.CalledProcessError):
+        pass   # không có git: xét mọi file
     for tep in cac_file:
         tep_ra = THU_MUC_GOC / "data" / "processed" / tep.name
         if not tep_ra.exists():

@@ -319,6 +319,26 @@ Kết quả lần đầu (4 file x 5 phút, cấu hình mặc định): **file d
 
 (Đã thử gộp các lượt nói dưới 2 giây: kết quả không đổi 30,4% / 27,8%, nên bỏ.)
 
+### Kết quả cuối phần nghe và tách người nói
+
+Cấu hình chốt: PhoWhisper-medium, nghe từng lượt nói (gộp tối đa 20 giây), đệm im lặng, không gợi ý, beam 5;
+tách người nói bằng pyannote community-1 (bước trượt 0,2 khi người dùng nhập số người).
+
+| Phép đo | Kết quả |
+|---|---|
+| Lỗi nghe, bộ kiểm tra giữ riêng: họp / hội nghị / gọi điện (100 đoạn) | **17,8%** |
+| Lỗi nghe, bộ kiểm tra giữ riêng: giọng các miền (100 đoạn) | **6,7%** |
+| Lỗi nghe, họp thật 5,4 phút, 6 người, ghi âm khó nghe | **27,6%** (người nói rõ nhất 18,7%) |
+| Tách người nói, họp thật, nhập số người | **98,7%** chữ gán đúng người (907/919) |
+| Tách người nói, 9 hội thoại ghép từ ViMD | DER **7,4%**, đoán đúng số người 8/9 khi không nhập |
+| Thời gian cả hệ thống (laptop 2 nhân, họp thật 5,4 phút) | 1.108 giây = **3,4 lần độ dài** (nghe 2,5 lần, tách người 0,9 lần) |
+| Chạy không cần mạng | Đạt (mô hình tải từ bản đã lưu trên máy) |
+
+Các cách đã thử trên họp thật mà **không** giữ (đều tệ hơn 27,6%): chuẩn hóa âm lượng từng lượt (30,7%), VAD nhạy hơn
+(28,7%), cắt lượt theo người nói (33,2%), tách lượt ở khoảng ngừng 0,5 giây (34,3%), tắt tiền xử lý âm thanh (34,2%),
+giảm tạp âm (30,8%), beam 3 / 2 / 1 để chạy nhanh hơn (29,2% / 30,8% / 32,5%; chỉ nhanh hơn khoảng 1,2 lần).
+Kết luận: phần lỗi còn lại trên họp thật nằm ở chất lượng ghi âm (người ngồi xa micro), không ở cách xử lý.
+
 ## Văn bản sạch: src/tien_xu_ly (Hân)
 
 Làm sạch transcript do ASR xuất ra: sửa chữ máy nghe nhầm (vd "bích link" → deadline), bỏ từ đệm (ừm, à, nhé...), dọn dấu câu, tách từ bằng PyVi, đánh dấu câu chào hỏi/cảm ơn. Giữ nguyên từ tiếng Anh, không dịch.
