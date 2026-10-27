@@ -83,7 +83,7 @@ def do_dai_am_thanh(duong_dan):
 # ======================================================================
 # CHẠY
 # ======================================================================
-def chay_co_tien_do(duong_dan, so_nguoi):
+def chay_co_tien_do(duong_dan, so_nguoi, du_hop=0):
     khung = st.status("Đang xử lý...", expanded=True)
     thanh = khung.progress(0.0, text="Chuẩn bị")
     bd = time.time()
@@ -105,7 +105,8 @@ def chay_co_tien_do(duong_dan, so_nguoi):
         thanh.progress(ty_le, text=chu)
 
     try:
-        kq = he_thong.chay(duong_dan, so_nguoi=so_nguoi or None, bao=bao, an_chi_tiet=True, theo_doi=theo_doi)
+        kq = he_thong.chay(duong_dan, so_nguoi=so_nguoi or None, bao=bao, an_chi_tiet=True, theo_doi=theo_doi,
+                           toi_da_nguoi=du_hop or None)
     except Exception as loi:
         khung.update(label=f"Lỗi: {loi}", state="error")
         st.exception(loi)
@@ -240,14 +241,16 @@ def main():
             else:
                 st.info("Chưa có bản chép lời nào trong data/transcripts/.")
 
-        so_nguoi = 0
+        so_nguoi, du_hop = 0, 0
         if nguon != "Kết quả đã chạy trước":
-            so_nguoi = st.number_input("Số người nói", min_value=0, max_value=20, value=0, step=1,
-                                       help="Biết trước số người thì tách người nói chính xác hơn nhiều. "
-                                            "0 = để máy tự đoán.")
-            if not so_nguoi:
-                st.caption("⚠ Không nhập số người: máy tự đoán, dễ gộp hai giọng giống nhau làm một "
-                           "(họp thật: 82% chữ đúng người, nhập số người: 99%).")
+            du_hop = st.number_input("Số người dự họp", min_value=0, max_value=30, value=0, step=1,
+                                     help="Máy tự đoán số người nói nhưng không vượt quá con số này. "
+                                          "Người dự mà không nói cũng không sao. 0 = không giới hạn.")
+            if st.checkbox("Biết chính xác số người có nói", help="Chính xác nhất và chạy nhanh hơn."):
+                so_nguoi = st.number_input("Số người có nói", min_value=1, max_value=30,
+                                           value=max(1, min(int(du_hop) or 2, 30)), step=1)
+            if not so_nguoi and not du_hop:
+                st.caption("⚠ Không nhập gì: máy tự đoán số người, dễ gộp hai giọng giống nhau làm một.")
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
@@ -259,7 +262,7 @@ def main():
         bam = st.button("Chạy", type="primary", disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:
-        kq = chay_co_tien_do(duong_dan, int(so_nguoi))
+        kq = chay_co_tien_do(duong_dan, int(so_nguoi), int(du_hop))
         if kq is not None:
             kq["am_thanh"] = duong_dan if Path(duong_dan).suffix.lower() in DUOI_AM_THANH \
                 else tim_am_thanh(Path(duong_dan).stem)

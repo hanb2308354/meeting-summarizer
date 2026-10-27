@@ -76,10 +76,12 @@ def nap_model_tach_nguoi(bao=print):
     return _bo_nho["tach"]
 
 
-def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None):
+def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None, toi_da_nguoi=None):
     """Chạy cả hệ thống. duong_dan: file ghi âm, hoặc file transcript .json đã có (bỏ qua bước nghe).
     bao: hàm nhận một dòng chữ để báo tiến độ. an_chi_tiet: không in chi tiết từng câu của các bước.
     theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ chi tiết trong bước nghe (giao diện).
+    so_nguoi: số người NÓI nếu biết chắc. toi_da_nguoi: số người DỰ HỌP, dùng làm giới hạn trên khi không biết
+    chắc số người nói (người dự mà không nói không sao: máy tự đoán, chỉ không vượt con số này).
     Trả dict: đường dẫn các file, kết quả tóm tắt (dict của phần NLP) và thời gian từng bước."""
     import chuyen_giong_noi as asr
     duong_dan = Path(duong_dan).resolve()
@@ -97,7 +99,8 @@ def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None):
         bd = time.time()
         with lang:
             tep_transcript = asr.xu_ly_mot_file(model, duong_dan, False, True, dem_im_lang, goi_y, tach_nguoi,
-                                                so_nguoi, theo_doi=theo_doi)
+                                                so_nguoi, toi_da_nguoi=None if so_nguoi else toi_da_nguoi,
+                                                theo_doi=theo_doi)
         thoi_gian["nghe"] = time.time() - bd
 
     bao("Bước 2/3: làm sạch văn bản...")
@@ -126,10 +129,12 @@ def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None):
 def main():
     parser = argparse.ArgumentParser(description="Chạy cả hệ thống: file ghi âm -> bản tóm tắt cuộc họp.")
     parser.add_argument("duong_dan", help="File ghi âm, hoặc file transcript .json đã có")
-    parser.add_argument("--so-nguoi", type=int, default=None, help="Số người nói nếu biết (tách người chuẩn hơn)")
+    parser.add_argument("--so-nguoi", type=int, default=None, help="Số người nói nếu biết chắc (chính xác nhất)")
+    parser.add_argument("--so-nguoi-du-hop", type=int, default=None,
+                        help="Số người dự họp: giới hạn trên khi không biết chắc số người nói")
     args = parser.parse_args()
     bd = time.time()
-    kq = chay(args.duong_dan, args.so_nguoi)
+    kq = chay(args.duong_dan, args.so_nguoi, toi_da_nguoi=args.so_nguoi_du_hop)
     print(f"\nBản chép lời : {kq['transcript']}")
     print(f"Văn bản sạch : {kq['van_ban_sach']}")
     print(f"Kết quả      : {kq['ket_qua_md']}")
