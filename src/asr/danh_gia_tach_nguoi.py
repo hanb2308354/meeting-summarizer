@@ -346,6 +346,47 @@ def so_goi_y_so_nguoi(ten_bo="hop_that", so_hoi_thoai=SO_HOI_THOAI, so_luong=Non
         print("-> KHÔNG ĐẠT: số người dự họp không giúp đủ; giao diện nên hỏi số người nói.")
 
 
+# Đo 28/10 (goi_y_so_nguoi): giới hạn trên và hạ ngưỡng gom KHÔNG đổi kết quả (82,4% / DER 6,4%): ngưỡng chỉ dùng
+# cho bước gom khởi đầu, số người cuối cùng do bước VBx quyết định. Tham số chính của VBx là Fb (mức ràng buộc giữa
+# các giọng). Đo khi KHÔNG nhập số người, nhân Fb mặc định với các hệ số dưới. Luật (định trước): hơn mặc định
+# >= 5 điểm chữ đúng người trên họp thật và DER hội thoại giả không tệ hơn quá 1 điểm; đạt thì CHƯA đổi ngay mà phải
+# xác nhận trên họp thật mới (YouTube) không tệ hơn mặc định.
+HE_SO_FB = [1.0, 0.25, 0.5, 2.0, 4.0]
+
+
+def so_tham_so_vbx(ten_bo="hop_that", so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    gom = getattr(pipeline, "clustering", None)
+    fb_goc = getattr(gom, "Fb", None)
+    if fb_goc is None:
+        sys.exit("Mô hình không có tham số Fb (không phải VBx): bỏ qua phép đo này.")
+    print(f"Fb mặc định của mô hình: {fb_goc}, Fa: {getattr(gom, 'Fa', None)}")
+    nhan = json.loads((THU_MUC_BO / ten_bo / "nhan.json").read_text(encoding="utf-8"))[0]
+    k = len({l["nguoi"] for l in nhan["luot"]})
+    cac_tu = tu_asr_hop_that(nhan, ten_bo, so_luong or asr.SO_LUONG_CPU)
+    song = asr.doc_am_thanh(THU_MUC_BO / ten_bo / nhan["tep"])
+    ds = tao_hoi_thoai(so_hoi_thoai)
+    ket_qua = {}
+    print(f"\n=== Fb khi KHÔNG nhập số người: họp thật {ten_bo} ({k} người) và {len(ds)} hội thoại giả ===")
+    for he_so in HE_SO_FB:
+        gom.Fb = float(fb_goc) * he_so
+        kq = cham_nguoi_theo_chu(nhan["luot"], asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, tnn.tach(song, pipeline))))
+        der, _, _ = cham_mot_cau_hinh(ds, pipeline, False, in_tung_cai=False)
+        ket_qua[he_so] = (kq["ty_le"], der)
+        print(f"  Fb x{he_so:<5g} họp thật {kq['ty_le']:6.1%} đúng người, máy tách {len(kq['may'])} người | "
+              f"hội thoại giả DER {der:6.1%}")
+    gom.Fb = fb_goc
+    moc = ket_qua[1.0]
+    dat = [h for h in HE_SO_FB if h != 1.0 and ket_qua[h][0] - moc[0] >= NGUONG_GOI_Y_HOP_THAT
+           and ket_qua[h][1] - moc[1] <= NGUONG_GOI_Y_DER]
+    if dat:
+        chon = max(dat, key=lambda h: ket_qua[h][0])
+        print(f"-> ỨNG VIÊN: Fb x{chon:g} (họp thật {(ket_qua[chon][0] - moc[0]) * 100:+.1f} điểm, DER "
+              f"{(ket_qua[chon][1] - moc[1]) * 100:+.1f} điểm). Chưa đổi: chờ xác nhận trên họp thật mới.")
+    else:
+        print("-> KHÔNG có hệ số Fb nào đạt luật: giữ mặc định; khi không biết số người thì dùng 'Tách lại người nói'.")
+
+
 def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
     from pyannote.metrics.diarization import DiarizationErrorRate
     ds = tao_hoi_thoai(so_hoi_thoai)
@@ -601,7 +642,7 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
-    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi"])
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi", "tham_so_vbx"])
     parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
     parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
     parser.add_argument("--transcript", default=None, help="File JSON máy chép (mặc định data/transcripts/<tên>.json)")
@@ -609,6 +650,8 @@ def main():
     args = parser.parse_args()
     if args.viec == "hoi_thoai_gia":
         cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    elif args.viec == "tham_so_vbx":
+        so_tham_so_vbx(args.ten_bo, args.so_hoi_thoai, args.so_luong)
     elif args.viec == "goi_y_so_nguoi":
         so_goi_y_so_nguoi(args.ten_bo, args.so_hoi_thoai, args.so_luong)
     elif args.viec == "buoc_biet_so_nguoi":

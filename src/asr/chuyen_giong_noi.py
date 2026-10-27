@@ -117,6 +117,9 @@ LE_CUOI_LUOT = 0.5
 # nên chạy từ thư mục nào JSON cũng được lưu đúng chỗ phần NLP đọc.
 THU_MUC_GOC = Path(__file__).resolve().parents[2]
 THU_MUC_KET_QUA = THU_MUC_GOC / "data" / "transcripts"
+# Chữ đã nghe (kèm mốc thời gian) của lần chạy gần nhất được lưu ở data/tam/chu_da_nghe/ (cạnh THU_MUC_KET_QUA), để
+# TÁCH LẠI người nói với số người khác mà không phải nghe lại (nghe là bước lâu nhất). Thư mục riêng, không lẫn vào
+# data/transcripts (nơi chỉ chứa bản chép lời).
 MODEL_CHINH_XAC = THU_MUC_GOC / "models" / "phowhisper-medium-ct2"
 MODEL_NHANH = THU_MUC_GOC / "models" / "phowhisper-small-ct2"
 MODEL_DU_PHONG_NHANH = "small"   # Whisper small: chế độ nhanh khi chưa chuyển đổi PhoWhisper-small
@@ -1067,6 +1070,7 @@ def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=Fals
     cac_tu, so_bi_loai = nhan_dang(model, song_am, goi_y=goi_y or GOI_Y_MAC_DINH,
                                    tung_luot=TUNG_LUOT_MAC_DINH, dem_im_lang=dem_im_lang,
                                    gop=GOP_LUOT_MAC_DINH if dem_im_lang else 0, theo_doi=theo_doi)
+    luu_chu_da_nghe(cac_tu, duong_dan)
     if tach_nguoi is not None and cac_tu:
         print("Đang tách người nói...")
         bd_tach = time.time()
@@ -1093,6 +1097,41 @@ def xu_ly_mot_file(model, duong_dan, loc_nhieu, tien_xu_ly_bat, dem_im_lang=Fals
         print(f"Đã loại {so_bi_loai} đoạn nghi bị nhận dạng sai (xem các dòng [LOẠI] ở trên)")
     print(f"Thời gian xử lý: {thoi_gian:.1f} giây (gấp {thoi_gian / do_dai:.1f} lần độ dài file)")
     return tep_json
+
+
+def thu_muc_chu_da_nghe():
+    return THU_MUC_KET_QUA.parent / "tam" / "chu_da_nghe"
+
+
+def tep_chu_da_nghe(duong_dan):
+    return thu_muc_chu_da_nghe() / (Path(duong_dan).stem + ".json")
+
+
+def luu_chu_da_nghe(cac_tu, duong_dan):
+    """Lưu chữ đã nghe (chưa gắn người) để tach_lai_nguoi dùng lại. Lỗi ghi file không làm hỏng lần chạy."""
+    try:
+        thu_muc_chu_da_nghe().mkdir(parents=True, exist_ok=True)
+        tep_chu_da_nghe(duong_dan).write_text(json.dumps(
+            [{"start": t.start, "end": t.end, "word": t.word, "probability": t.probability} for t in cac_tu],
+            ensure_ascii=False), encoding="utf-8")
+    except OSError as loi:
+        print(f"  ⚠ Không lưu được chữ đã nghe ({loi}): sẽ không tách lại người nói nhanh được")
+
+
+def tach_lai_nguoi(duong_dan, tach_nguoi, so_nguoi=None, theo_doi=None):
+    """Tách lại người nói cho một file đã chạy, với số người mới, KHÔNG nghe lại: đọc chữ đã nghe đã lưu, chạy lại
+    tách người nói trên âm thanh gốc, ghi đè bản chép lời. Trả đường dẫn file JSON."""
+    from faster_whisper.transcribe import Word
+    duong_dan = Path(duong_dan)
+    tep = tep_chu_da_nghe(duong_dan)
+    if not tep.exists():
+        raise LoiDauVao(f"Chưa có chữ đã nghe của {duong_dan.name}: phải chạy đầy đủ một lần trước")
+    cac_tu = [Word(**t) for t in json.loads(tep.read_text(encoding="utf-8"))]
+    cac_luot = tnn.tach(doc_am_thanh(duong_dan), tach_nguoi, so_nguoi, theo_doi=theo_doi)
+    ket_qua = tach_cau(gan_nguoi_vao_tu(cac_tu, cac_luot))
+    if not ket_qua:
+        raise LoiDauVao("Không có câu nào để ghi")
+    return luu_json(ket_qua, duong_dan)
 
 
 def da_co_json(duong_dan):

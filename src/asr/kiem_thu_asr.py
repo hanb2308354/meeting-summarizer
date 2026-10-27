@@ -2275,6 +2275,41 @@ def chuan_hoa_tung_luot_nang_giong_nho_va_ten_cau_hinh():
         return f"tên cấu hình thiếu tùy chọn mới: {ten}"
 
 
+@ca
+def tach_lai_nguoi_dung_chu_da_nghe_khong_nghe_lai():
+    """Chạy xong thì chữ đã nghe được lưu; tách lại người nói với số người mới chỉ chạy tách người (không gọi model
+    nghe), ghi đè bản chép lời với người mới. Chưa chạy lần nào thì báo lỗi rõ."""
+    goc = (tnn.tach, asr.THU_MUC_KET_QUA)
+    goi = []
+
+    def tach_gia(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi=None):
+        goi.append(so_nguoi)
+        return [(0.0, 2.0, "S0"), (2.0, 9.0, "S1" if so_nguoi == 2 else "S0")]
+    try:
+        tnn.tach = tach_gia
+        with tempfile.TemporaryDirectory() as tm:
+            tm = Path(tm)
+            asr.THU_MUC_KET_QUA = tm / "transcripts"
+            ghi_wav(tm / "hop.wav", tieng_noi_gia(5))
+            cac_tu = chuoi_tu(0, "Xong chưa em?") + chuoi_tu(2.5, "Dạ xong rồi anh.")
+            asr.luu_chu_da_nghe(cac_tu, tm / "hop.wav")
+            asr.tach_lai_nguoi(tm / "hop.wav", "mo_hinh", so_nguoi=1)
+            cau1 = json.loads((tm / "transcripts" / "hop.json").read_text(encoding="utf-8"))
+            asr.tach_lai_nguoi(tm / "hop.wav", "mo_hinh", so_nguoi=2)
+            cau2 = json.loads((tm / "transcripts" / "hop.json").read_text(encoding="utf-8"))
+            if {c["speaker"] for c in cau1} != {"A"} or [c["speaker"] for c in cau2] != ["A", "B"] or goi != [1, 2]:
+                return f"tách lại sai: {cau1}, {cau2}, {goi}"
+            if not str(asr.tep_chu_da_nghe(tm / "hop.wav")).startswith(str(tm)):
+                return "chữ đã nghe phải nằm cạnh thư mục kết quả (không ghi ra ngoài)"
+            try:
+                asr.tach_lai_nguoi(tm / "khac.wav", "mo_hinh", 2)
+                return "chưa chạy lần nào mà vẫn tách lại được"
+            except asr.LoiDauVao:
+                pass
+    finally:
+        tnn.tach, asr.THU_MUC_KET_QUA = goc
+
+
 if __name__ == "__main__":
     so_dat = 0
     goc = (asr.THU_MUC_KET_QUA, asr.WhisperModel, list(sys.argv))

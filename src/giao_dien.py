@@ -83,7 +83,7 @@ def do_dai_am_thanh(duong_dan):
 # ======================================================================
 # CHẠY
 # ======================================================================
-def chay_co_tien_do(duong_dan, so_nguoi, du_hop=0):
+def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False):
     khung = st.status("Đang xử lý...", expanded=True)
     thanh = khung.progress(0.0, text="Chuẩn bị")
     bd = time.time()
@@ -106,7 +106,7 @@ def chay_co_tien_do(duong_dan, so_nguoi, du_hop=0):
 
     try:
         kq = he_thong.chay(duong_dan, so_nguoi=so_nguoi or None, bao=bao, an_chi_tiet=True, theo_doi=theo_doi,
-                           toi_da_nguoi=du_hop or None)
+                           chi_tach_lai_nguoi=chi_tach_lai)
     except Exception as loi:
         khung.update(label=f"Lỗi: {loi}", state="error")
         st.exception(loi)
@@ -192,6 +192,18 @@ def hien_ket_qua(kq):
     am_thanh = kq.get("am_thanh")
     if am_thanh and Path(am_thanh).exists():
         st.audio(str(am_thanh))
+        import chuyen_giong_noi as asr
+        if asr.tep_chu_da_nghe(am_thanh).exists():
+            with st.expander(f"Máy tách ra {so_nguoi} người. Chưa đúng? Tách lại người nói"):
+                so_moi = st.number_input("Số người có nói", min_value=1, max_value=30,
+                                         value=max(1, int(so_nguoi)), step=1, key="so_nguoi_tach_lai")
+                st.caption("Chỉ chạy lại phần tách người nói (khoảng 1 lần độ dài file), không phải nghe lại.")
+                if st.button("Tách lại", key="nut_tach_lai"):
+                    moi = chay_co_tien_do(am_thanh, int(so_moi), chi_tach_lai=True)
+                    if moi is not None:
+                        moi["am_thanh"] = am_thanh
+                        st.session_state["ket_qua"] = moi
+                        st.rerun()
 
     tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Bản chép lời", "Tải về"])
     with tab1:
@@ -241,16 +253,15 @@ def main():
             else:
                 st.info("Chưa có bản chép lời nào trong data/transcripts/.")
 
-        so_nguoi, du_hop = 0, 0
+        so_nguoi = 0
         if nguon != "Kết quả đã chạy trước":
-            du_hop = st.number_input("Số người dự họp", min_value=0, max_value=30, value=0, step=1,
-                                     help="Máy tự đoán số người nói nhưng không vượt quá con số này. "
-                                          "Người dự mà không nói cũng không sao. 0 = không giới hạn.")
-            if st.checkbox("Biết chính xác số người có nói", help="Chính xác nhất và chạy nhanh hơn."):
-                so_nguoi = st.number_input("Số người có nói", min_value=1, max_value=30,
-                                           value=max(1, min(int(du_hop) or 2, 30)), step=1)
-            if not so_nguoi and not du_hop:
-                st.caption("⚠ Không nhập gì: máy tự đoán số người, dễ gộp hai giọng giống nhau làm một.")
+            so_nguoi = st.number_input("Số người có nói (nếu nhớ)", min_value=0, max_value=30, value=0, step=1,
+                                       help="Đếm người có lên tiếng trong file, không tính người chỉ ngồi nghe. "
+                                            "0 = máy tự đoán. Đoán sai thì sau khi chạy có thể tách lại "
+                                            "người nói với số đúng mà không phải chờ nghe lại.")
+            if not so_nguoi:
+                st.caption("Máy tự đoán số người: dễ gộp hai giọng giống nhau làm một "
+                           "(họp thật: 82% chữ đúng người; nhập đúng số người: 99%).")
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
@@ -262,7 +273,7 @@ def main():
         bam = st.button("Chạy", type="primary", disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:
-        kq = chay_co_tien_do(duong_dan, int(so_nguoi), int(du_hop))
+        kq = chay_co_tien_do(duong_dan, int(so_nguoi))
         if kq is not None:
             kq["am_thanh"] = duong_dan if Path(duong_dan).suffix.lower() in DUOI_AM_THANH \
                 else tim_am_thanh(Path(duong_dan).stem)

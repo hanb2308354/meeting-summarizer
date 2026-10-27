@@ -119,12 +119,15 @@ streamlit run src/giao_dien.py
 
 Trình duyệt tự mở `http://localhost:8501`. Mục "Kết quả đã chạy trước" dùng bản chép lời có sẵn trong
 `data/transcripts/`, chỉ chạy lại phần tóm tắt (vài giây), hợp cho cuộc họp dài đã chạy từ trước.
+Không nhớ số người nói thì để 0 (máy tự đoán); nếu máy đoán sai, bấm **Tách lại người nói** dưới kết quả và nhập
+số đúng: chỉ chạy lại phần tách người nói (khoảng 1 lần độ dài file), không phải nghe lại.
 
 **Cả hệ thống bằng một lệnh** (file ghi âm → bản chép lời → văn bản sạch → tóm tắt), giống hệt giao diện:
 
 ```powershell
 python src/chay_he_thong.py data/audio/ten_file.mp3 --so-nguoi 3
 python src/chay_he_thong.py data/transcripts/ten_file.json      # đã có bản chép lời: bỏ bước nghe
+python src/chay_he_thong.py data/audio/ten_file.mp3 --tach-lai-nguoi --so-nguoi 5   # chỉ tách lại người nói, không nghe lại
 ```
 
 **Tốc độ tách người nói trên máy mình** (đo một lần, cần bộ `hop_that`, xem `tao_bo_hop_that.py`):

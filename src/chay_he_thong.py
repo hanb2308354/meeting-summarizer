@@ -14,6 +14,7 @@ Cách dùng:
     python src/chay_he_thong.py data/audio/hop_01.mp3
     python src/chay_he_thong.py data/audio/hop_01.mp3 --so-nguoi 4
     python src/chay_he_thong.py data/transcripts/hop_01.json     (đã có bản chép lời: bỏ qua bước nghe)
+    python src/chay_he_thong.py data/audio/hop_01.mp3 --tach-lai-nguoi --so-nguoi 5   (chỉ tách lại người nói)
 """
 import argparse
 import contextlib
@@ -76,12 +77,14 @@ def nap_model_tach_nguoi(bao=print):
     return _bo_nho["tach"]
 
 
-def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None, toi_da_nguoi=None):
+def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None, toi_da_nguoi=None,
+         chi_tach_lai_nguoi=False):
     """Chạy cả hệ thống. duong_dan: file ghi âm, hoặc file transcript .json đã có (bỏ qua bước nghe).
     bao: hàm nhận một dòng chữ để báo tiến độ. an_chi_tiet: không in chi tiết từng câu của các bước.
     theo_doi: hàm (tên bước, đã xong, tổng) báo tiến độ chi tiết trong bước nghe (giao diện).
-    so_nguoi: số người NÓI nếu biết chắc. toi_da_nguoi: số người DỰ HỌP, dùng làm giới hạn trên khi không biết
-    chắc số người nói (người dự mà không nói không sao: máy tự đoán, chỉ không vượt con số này).
+    so_nguoi: số người NÓI nếu biết chắc. toi_da_nguoi: giới hạn trên số người (đo 28/10: không giúp được khi máy
+    đếm thiếu, giữ để dùng khi cần). chi_tach_lai_nguoi: file đã chạy đầy đủ một lần, chỉ tách lại người nói với
+    so_nguoi mới (không nghe lại, nhanh hơn nhiều) rồi làm sạch + tóm tắt lại.
     Trả dict: đường dẫn các file, kết quả tóm tắt (dict của phần NLP) và thời gian từng bước."""
     import chuyen_giong_noi as asr
     duong_dan = Path(duong_dan).resolve()
@@ -92,6 +95,15 @@ def chay(duong_dan, so_nguoi=None, bao=print, an_chi_tiet=False, theo_doi=None, 
     if duong_dan.suffix.lower() == ".json":
         tep_transcript = duong_dan
         bao(f"Dùng bản chép lời có sẵn: {tep_transcript.name}")
+    elif chi_tach_lai_nguoi:
+        tach_nguoi = nap_model_tach_nguoi(bao)
+        if tach_nguoi is None:
+            raise RuntimeError("chưa tải được mô hình tách người nói")
+        bao(f"Bước 1/3: tách lại người nói ({so_nguoi or 'máy tự đoán'} người), không nghe lại...")
+        bd = time.time()
+        with lang:
+            tep_transcript = asr.tach_lai_nguoi(duong_dan, tach_nguoi, so_nguoi, theo_doi=theo_doi)
+        thoi_gian["tach_lai_nguoi"] = time.time() - bd
     else:
         model, dem_im_lang, goi_y = nap_model_nghe(bao)
         tach_nguoi = nap_model_tach_nguoi(bao)
@@ -130,11 +142,11 @@ def main():
     parser = argparse.ArgumentParser(description="Chạy cả hệ thống: file ghi âm -> bản tóm tắt cuộc họp.")
     parser.add_argument("duong_dan", help="File ghi âm, hoặc file transcript .json đã có")
     parser.add_argument("--so-nguoi", type=int, default=None, help="Số người nói nếu biết chắc (chính xác nhất)")
-    parser.add_argument("--so-nguoi-du-hop", type=int, default=None,
-                        help="Số người dự họp: giới hạn trên khi không biết chắc số người nói")
+    parser.add_argument("--tach-lai-nguoi", action="store_true",
+                        help="File đã chạy đầy đủ một lần: chỉ tách lại người nói với --so-nguoi mới (không nghe lại)")
     args = parser.parse_args()
     bd = time.time()
-    kq = chay(args.duong_dan, args.so_nguoi, toi_da_nguoi=args.so_nguoi_du_hop)
+    kq = chay(args.duong_dan, args.so_nguoi, chi_tach_lai_nguoi=args.tach_lai_nguoi)
     print(f"\nBản chép lời : {kq['transcript']}")
     print(f"Văn bản sạch : {kq['van_ban_sach']}")
     print(f"Kết quả      : {kq['ket_qua_md']}")

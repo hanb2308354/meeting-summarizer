@@ -32,3 +32,6 @@ data/cau_hinh_may/
 
 # Ghi chép nháp khi đo đạc, không đưa lên git
 docs/nhat_ky_asr.md
+
+# File tạm của chương trình (chữ đã nghe để tách lại người nói...)
+data/tam/
