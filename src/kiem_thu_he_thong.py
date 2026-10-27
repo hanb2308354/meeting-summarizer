@@ -91,6 +91,50 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
         return f"số người nói hiện sai: {so}"
 
 
+@ca
+def chay_lien_tiep_mot_file_loi_khong_dung_ca_luot():
+    """Thử độ ổn định: file lỗi được ghi lại, các file sau vẫn chạy; file kết quả tạo ra được dọn sạch."""
+    import contextlib
+    import io
+    import tempfile
+    import wave
+
+    import numpy as np
+    import thu_chay_lien_tiep as tlt
+    goc_chay, goc_argv = he_thong.chay, list(sys.argv)
+    with tempfile.TemporaryDirectory() as tm:
+        tm = Path(tm)
+        t = np.arange(32000) / 16000
+        for ten in ("a1", "a2", "a3"):
+            with wave.open(str(tm / f"{ten}.wav"), "wb") as f:
+                f.setnchannels(1)
+                f.setsampwidth(2)
+                f.setframerate(16000)
+                f.writeframes((np.sin(2 * np.pi * 200 * t) * 8000).astype(np.int16).tobytes())
+        da_chay = []
+
+        def chay_gia(tep, **k):
+            da_chay.append(Path(tep).name)
+            if "a2" in str(tep):
+                raise RuntimeError("hỏng")
+            ra = tm / f"kq_{Path(tep).stem}.json"
+            ra.write_text("{}", encoding="utf-8")
+            return {"transcript": ra, "van_ban_sach": ra, "ket_qua_json": ra, "ket_qua_md": ra}
+        try:
+            he_thong.chay = chay_gia
+            sys.argv = ["x", str(tm / "a*.wav")]
+            with contextlib.redirect_stdout(io.StringIO()) as ra, contextlib.redirect_stderr(io.StringIO()):
+                tlt.main()
+        finally:
+            he_thong.chay, sys.argv = goc_chay, goc_argv
+        if da_chay != ["a1.wav", "a2.wav", "a3.wav"]:
+            return f"file lỗi không được làm dừng các file sau: {da_chay}"
+        if "Lỗi: 1/3 file" not in ra.getvalue():
+            return f"phải báo đúng số file lỗi: {ra.getvalue()[-300:]}"
+        if list(tm.glob("kq_*.json")):
+            return "phải dọn file kết quả tạo ra"
+
+
 if __name__ == "__main__":
     so_dat = 0
     try:

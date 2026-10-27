@@ -174,6 +174,12 @@ python src/nlp/do_chat_luong.py
 python src/nlp/kiem_cau.py
 ```
 
+**Thử độ ổn định** (chạy liền nhiều file trong một tiến trình như giao diện, theo dõi thời gian và bộ nhớ):
+
+```powershell
+python src/thu_chay_lien_tiep.py data/bo_danh_gia/hop_va_dien_thoai_dai/audio/*.wav
+```
+
 **Kiểm thử nối cả hệ thống và giao diện** (không cần mô hình nghe, vài giây):
 
 ```powershell
@@ -196,6 +202,7 @@ python src/kiem_thu_he_thong.py
 | `thu_do_ben.py`         | Thử RAM và thời gian với file rất dài (mặc định 2 giờ) |
 | `tach_nguoi_noi.py`     | Tách người nói (pyannote community-1) và gán người A, B... cho từng chữ |
 | `danh_gia_tach_nguoi.py`| Chấm tách người nói: hội thoại giả từ ViMD (DER) và họp thật có ghi tên người nói (tỉ lệ chữ gán đúng người) |
+| `loc_on_hoc_sau.py`     | Thử lọc ồn bằng mô hình học sâu (DeepFilterNet3) trước khi nghe; chạy trong venv riêng (`requirements_loc_on.txt`), tạo bộ `<bộ>_dfn` để chấm |
 
 Định dạng file JSON đầu ra (hợp đồng với phần tóm tắt): xem `docs/dinh_dang_dau_ra.md`.
 
