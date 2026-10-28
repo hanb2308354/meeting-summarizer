@@ -2310,6 +2310,41 @@ def tach_lai_nguoi_dung_chu_da_nghe_khong_nghe_lai():
         tnn.tach, asr.THU_MUC_KET_QUA = goc
 
 
+@ca
+def fb_chi_doi_khi_khong_biet_so_nguoi_va_tra_lai_goc():
+    """Hệ số Fb chỉ áp khi KHÔNG biết số người; biết số người thì luôn dùng Fb gốc; đổi qua lại không trôi giá trị."""
+    import sys as _sys
+    fb_luc_chay = []
+
+    class Gom:
+        Fb = 0.8
+
+    class PipelineGia:
+        clustering = Gom()
+
+        def __call__(self, dau_vao, **k):
+            fb_luc_chay.append((k.get("num_speakers"), round(self.clustering.Fb, 3)))
+            return types.SimpleNamespace(itertracks=lambda yield_label=True: [])
+
+    goc_mod = _sys.modules.get("torch")
+    if goc_mod is None:
+        _sys.modules["torch"] = types.SimpleNamespace(from_numpy=lambda a: types.SimpleNamespace(unsqueeze=lambda i: a))
+    goc_he_so = tnn.HE_SO_FB_KHI_TU_DOAN
+    try:
+        pl, song = PipelineGia(), np.zeros(SR, dtype=np.float32)
+        tnn.HE_SO_FB_KHI_TU_DOAN = 0.5
+        tnn.tach(song, pl)
+        tnn.tach(song, pl, so_nguoi=3)
+        tnn.tach(song, pl, he_so_fb=0.25)
+        tnn.tach(song, pl)
+    finally:
+        tnn.HE_SO_FB_KHI_TU_DOAN = goc_he_so
+        if goc_mod is None:
+            del _sys.modules["torch"]
+    if fb_luc_chay != [(None, 0.4), (3, 0.8), (None, 0.2), (None, 0.4)]:
+        return f"Fb sai: {fb_luc_chay}"
+
+
 if __name__ == "__main__":
     so_dat = 0
     goc = (asr.THU_MUC_KET_QUA, asr.WhisperModel, list(sys.argv))

@@ -369,13 +369,14 @@ def so_tham_so_vbx(ten_bo="hop_that", so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
     ket_qua = {}
     print(f"\n=== Fb khi KHÔNG nhập số người: họp thật {ten_bo} ({k} người) và {len(ds)} hội thoại giả ===")
     for he_so in HE_SO_FB:
-        gom.Fb = float(fb_goc) * he_so
-        kq = cham_nguoi_theo_chu(nhan["luot"], asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, tnn.tach(song, pipeline))))
-        der, _, _ = cham_mot_cau_hinh(ds, pipeline, False, in_tung_cai=False)
+        luot = tnn.tach(song, pipeline, he_so_fb=he_so)
+        kq = cham_nguoi_theo_chu(nhan["luot"], asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, luot)))
+        der, _, _ = cham_mot_cau_hinh(ds, pipeline, False, in_tung_cai=False,
+                                      tham_so=lambda m, h=he_so: {"he_so_fb": h})
         ket_qua[he_so] = (kq["ty_le"], der)
         print(f"  Fb x{he_so:<5g} họp thật {kq['ty_le']:6.1%} đúng người, máy tách {len(kq['may'])} người | "
               f"hội thoại giả DER {der:6.1%}")
-    gom.Fb = fb_goc
+    tnn.dat_fb(pipeline, 1.0)
     moc = ket_qua[1.0]
     dat = [h for h in HE_SO_FB if h != 1.0 and ket_qua[h][0] - moc[0] >= NGUONG_GOI_Y_HOP_THAT
            and ket_qua[h][1] - moc[1] <= NGUONG_GOI_Y_DER]
@@ -385,6 +386,46 @@ def so_tham_so_vbx(ten_bo="hop_that", so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
               f"{(ket_qua[chon][1] - moc[1]) * 100:+.1f} điểm). Chưa đổi: chờ xác nhận trên họp thật mới.")
     else:
         print("-> KHÔNG có hệ số Fb nào đạt luật: giữ mặc định; khi không biết số người thì dùng 'Tách lại người nói'.")
+
+
+# Xác nhận Fb x0,5 trên họp thật MỚI (chưa dùng để chỉnh). Luật (định trước, 28/10): trên MỖI bộ mới, Fb x0,5 không
+# kém Fb gốc quá 1 điểm chữ đúng người, và trung bình các bộ mới không kém Fb gốc. Đạt thì đổi
+# tach_nguoi_noi.HE_SO_FB_KHI_TU_DOAN = 0,5.
+HE_SO_FB_UNG_VIEN = 0.5
+NGUONG_FB_MOI_BO = 0.01
+
+
+def xac_nhan_fb(cac_bo, so_luong=None):
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    dong = []
+    print(f"\n=== Xác nhận Fb x{HE_SO_FB_UNG_VIEN:g} khi không nhập số người, trên họp thật mới ===")
+    for ten_bo in cac_bo:
+        nhan = json.loads((THU_MUC_BO / ten_bo / "nhan.json").read_text(encoding="utf-8"))[0]
+        if not nhan.get("luot"):
+            print(f"  {ten_bo}: lời gốc chưa ghi người nói, bỏ qua")
+            continue
+        k = len({l["nguoi"] for l in nhan["luot"]})
+        cac_tu = tu_asr_hop_that(nhan, ten_bo, so_luong or asr.SO_LUONG_CPU)
+        song = asr.doc_am_thanh(THU_MUC_BO / ten_bo / nhan["tep"])
+        kq = {}
+        for ten, tham_so in (("gốc", {"he_so_fb": 1.0}), ("ứng viên", {"he_so_fb": HE_SO_FB_UNG_VIEN}),
+                             ("nhập đúng", {"so_nguoi": k})):
+            r = cham_nguoi_theo_chu(nhan["luot"], asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, tnn.tach(song, pipeline,
+                                                                                                    **tham_so))))
+            kq[ten] = r
+        dong.append((ten_bo, kq))
+        print(f"  {ten_bo} ({k} người, {len(song) / asr.TAN_SO_MAU / 60:.1f} phút, lỗi nghe {kq['gốc']['wer']:.1%}): "
+              f"Fb gốc {kq['gốc']['ty_le']:.1%} ({len(kq['gốc']['may'])} người) | Fb x{HE_SO_FB_UNG_VIEN:g} "
+              f"{kq['ứng viên']['ty_le']:.1%} ({len(kq['ứng viên']['may'])} người) | nhập đúng "
+              f"{kq['nhập đúng']['ty_le']:.1%}")
+    if not dong:
+        sys.exit("Không có bộ nào để xác nhận.")
+    moi_bo = all(kq["ứng viên"]["ty_le"] >= kq["gốc"]["ty_le"] - NGUONG_FB_MOI_BO for _, kq in dong)
+    tb_goc = sum(kq["gốc"]["ty_le"] for _, kq in dong) / len(dong)
+    tb_moi = sum(kq["ứng viên"]["ty_le"] for _, kq in dong) / len(dong)
+    print(f"Trung bình: Fb gốc {tb_goc:.1%}, Fb x{HE_SO_FB_UNG_VIEN:g} {tb_moi:.1%}")
+    print("-> " + ("ĐẠT: đổi HE_SO_FB_KHI_TU_DOAN = 0,5" if moi_bo and tb_moi >= tb_goc
+                   else "KHÔNG ĐẠT: giữ Fb gốc; khi không biết số người dùng 'Tách lại người nói'"))
 
 
 def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
@@ -642,14 +683,17 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
-    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi", "tham_so_vbx"])
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi", "tham_so_vbx", "xac_nhan_fb"])
     parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
     parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
+    parser.add_argument("--cac-bo", nargs="+", default=None, help="xac_nhan_fb: các bộ họp thật mới")
     parser.add_argument("--transcript", default=None, help="File JSON máy chép (mặc định data/transcripts/<tên>.json)")
     parser.add_argument("--so-luong", type=int, default=asr.SO_LUONG_CPU)
     args = parser.parse_args()
     if args.viec == "hoi_thoai_gia":
         cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    elif args.viec == "xac_nhan_fb":
+        xac_nhan_fb(args.cac_bo or ["hop_that_02", "hop_that_03"], args.so_luong)
     elif args.viec == "tham_so_vbx":
         so_tham_so_vbx(args.ten_bo, args.so_hoi_thoai, args.so_luong)
     elif args.viec == "goi_y_so_nguoi":

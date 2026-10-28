@@ -34,6 +34,12 @@ KHOANG_GAN_NHAT_TOI_DA = 1.0   # chữ không trùng khoảng nào: nhận ngư�
 DAO_TOI_DA_SO_TU = 2           # làm mượt: cụm lạc người tối đa 2 chữ...
 DAO_TOI_DA_GIAY = 0.6          # ...và ngắn hơn 0,6 giây
 
+# Khi KHÔNG biết số người, nhân tham số Fb của bước gom giọng VBx với hệ số này. Fb mặc định (0,8) làm máy đếm
+# thiếu trên họp thật (6 người -> 4, 82,4% chữ đúng người); Fb x0,5: 6 người, 98,9%, hội thoại giả DER không đổi
+# (6,4%) - đo 28/10 trên họp thật đã dùng để chỉnh, nên CHƯA đổi mặc định: chờ xác nhận trên họp thật mới
+# (danh_gia_tach_nguoi.py xac_nhan_fb). 1.0 = như mô hình gốc.
+HE_SO_FB_KHI_TU_DOAN = 1.0
+
 # Thông số tốc độ đã chọn cho RIÊNG máy này (do `danh_gia_tach_nguoi.py toc_do` đo rồi ghi ra).
 # Tốc độ phụ thuộc máy nên không ghi cứng trong code; không có file thì dùng mặc định của pyannote.
 TEP_TOC_DO_MAY = Path(__file__).resolve().parents[2] / "data" / "cau_hinh_may" / "toc_do_tach_nguoi.json"
@@ -193,9 +199,23 @@ def nap_mo_hinh(ten=MO_HINH_MAC_DINH, so_luong=None, toc_do_may=True, bao=None):
     return pipeline
 
 
-def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi=None):
+def dat_fb(pipeline, he_so):
+    """Đặt Fb của bước gom giọng = Fb gốc x he_so (nhớ Fb gốc ở lần gọi đầu). Mô hình không có Fb thì bỏ qua."""
+    gom = getattr(pipeline, "clustering", None)
+    if gom is None or not hasattr(gom, "Fb"):
+        return
+    try:
+        if not hasattr(pipeline, "_fb_goc"):
+            pipeline._fb_goc = float(gom.Fb)
+        gom.Fb = pipeline._fb_goc * float(he_so)
+    except (AttributeError, TypeError, ValueError):
+        pass
+
+
+def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi=None, he_so_fb=None):
     """Chạy tách người nói trên sóng âm 16 kHz (numpy). Trả [(bắt đầu, kết thúc, nhãn gốc)] theo thời gian.
-    theo_doi: hàm (tên bước, đã xong, tổng) để báo tiến độ (giao diện), có thể None."""
+    theo_doi: hàm (tên bước, đã xong, tổng) để báo tiến độ (giao diện), có thể None.
+    he_so_fb: hệ số Fb khi không biết số người (None = HE_SO_FB_KHI_TU_DOAN); biết số người thì luôn dùng Fb gốc."""
     import numpy as np
     import torch
 
@@ -211,6 +231,7 @@ def tach(song_am, pipeline, so_nguoi=None, toi_thieu=None, toi_da=None, theo_doi
     buoc_rieng = getattr(pipeline, "_buoc_biet_so_nguoi", None)
     if buoc_thuong and buoc_rieng:   # chỉ đổi khi máy có bước riêng cho trường hợp biết số người
         dat_toc_do(pipeline, buoc=buoc_rieng if so_nguoi else buoc_thuong)
+    dat_fb(pipeline, 1.0 if so_nguoi else (HE_SO_FB_KHI_TU_DOAN if he_so_fb is None else he_so_fb))
     song = torch.from_numpy(np.ascontiguousarray(song_am, dtype=np.float32)).unsqueeze(0)
     if theo_doi is not None:
         def hook(ten_buoc, _san_pham, file=None, completed=None, total=None):
