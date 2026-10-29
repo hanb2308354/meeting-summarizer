@@ -3,3 +3,11 @@ __pycache__/
 *.wav
 *.mp3
 .env
+__pycache__/
+.pytest_cache/
+danh_gia/tom_tat_ra/
+danh_gia/so_sanh_tat_ca.*
+danh_gia/cau_bi_loai_them.txt
+danh_gia/truy_vet.csv
+src/nlp/tom_tat_moi.py
+src/nlp/tom_tat_cu.py
