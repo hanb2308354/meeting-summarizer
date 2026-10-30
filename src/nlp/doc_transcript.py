@@ -6,6 +6,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 CAC_TRUONG_BAT_BUOC = ("speaker", "start", "end", "text")
+CAC_TRUONG_8_TRUONG = ("stt", "speaker", "start", "end", "goc", "sach", "tach_tu", "xa_giao")
 
 
 def doc_transcript(duong_dan):
@@ -20,9 +21,18 @@ def doc_transcript(duong_dan):
     for i, cau in enumerate(danh_sach_cau):
         if not isinstance(cau, dict):
             raise ValueError(f"Câu số {i} không phải là đối tượng JSON.")
-        thieu = [truong for truong in CAC_TRUONG_BAT_BUOC if truong not in cau]
+        truong_bat_buoc = CAC_TRUONG_8_TRUONG if "sach" in cau else CAC_TRUONG_BAT_BUOC
+        thieu = [truong for truong in truong_bat_buoc if truong not in cau]
         if thieu:
             raise ValueError(f"Câu số {i} thiếu trường: {', '.join(thieu)}.")
+        if "sach" in cau:
+            if not isinstance(cau["stt"], int) or isinstance(cau["stt"], bool):
+                raise ValueError(f"Câu số {i} trường stt phải là số nguyên.")
+            for truong in ("start", "end"):
+                if not isinstance(cau[truong], (int, float)) or isinstance(cau[truong], bool):
+                    raise ValueError(f"Câu số {i} trường {truong} phải là số.")
+            if not isinstance(cau["xa_giao"], bool):
+                raise ValueError(f"Câu số {i} trường xa_giao phải là boolean.")
 
     return danh_sach_cau
 

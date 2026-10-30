@@ -51,6 +51,20 @@ def tien_xu_ly(danh_sach_cau):
     """Nhận danh sách câu từ ASR, trả về câu đã xử lý với gốc, sạch và tách từ."""
     ket_qua = []
     for stt, cau in enumerate(danh_sach_cau):
+        if all(truong in cau for truong in ("sach", "xa_giao", "tach_tu")):
+            ket_qua.append(
+                {
+                    "stt": cau["stt"],
+                    "speaker": cau["speaker"],
+                    "start": cau["start"],
+                    "end": cau["end"],
+                    "goc": cau["goc"],
+                    "sach": cau["sach"],
+                    "tach_tu": cau["tach_tu"],
+                    "xa_giao": cau["xa_giao"],
+                }
+            )
+            continue
         van_ban = cau["text"]
         da_sua = sua_loi_nhan_dang(van_ban)
         da_bỏ_từ_đệm = bo_tu_dem(da_sua)

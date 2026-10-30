@@ -52,26 +52,39 @@ Nếu PowerShell báo `running scripts is disabled`, chạy lệnh sau một l�
 Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 ```
 
-## Định dạng file transcript (đã thống nhất, không tự ý đổi)
+## Định dạng file transcript
 
-Mỗi file trong `data/transcripts/` là một danh sách các câu:
+Mỗi file trong `data/transcripts/` là một danh sách các câu đã tiền xử lý:
 
 ```json
 [
   {
+    "stt": 0,
     "speaker": "SPEAKER_00",
     "start": 0.0,
     "end": 2.14,
-    "text": "Ok, mình bắt đầu meeting nha."
+    "goc": "Ok, mình bắt đầu meeting nha.",
+    "sach": "mình bắt đầu meeting.",
+    "tach_tu": "mình bắt_đầu meeting .",
+    "xa_giao": true
   }
 ]
 ```
 
-| Trường         | Ý nghĩa                                                      |
-| -------------- | ------------------------------------------------------------ |
-| `speaker`      | Người nói. Hiện chưa tách người nói nên luôn là `SPEAKER_00` |
-| `start`, `end` | Thời điểm bắt đầu / kết thúc câu (giây)                      |
-| `text`         | Nội dung câu                                                 |
+| Trường                 | Ý nghĩa                                                       |
+| ---------------------- | ------------------------------------------------------------- |
+| `stt`                  | Số thứ tự câu, bắt đầu từ 0                                   |
+| `speaker`              | Người nói. Hiện chưa tách người nói nên luôn là `SPEAKER_00`  |
+| `start`, `end`         | Thời điểm bắt đầu / kết thúc câu (giây)                       |
+| `goc`                  | Nội dung gốc từ ASR                                           |
+| `sach`                 | Nội dung sau sửa lỗi nhận dạng, bỏ từ đệm và chuẩn hóa khoảng trắng |
+| `tach_tu`              | Nội dung `sach` được tách từ bằng PyVi; dấu gạch dưới nối từ   |
+| `xa_giao`              | `true` nếu câu được nhận diện là câu xã giao                  |
+
+NLP vẫn nhận các transcript 4 trường cũ (`speaker`, `start`, `end`, `text`);
+trường `text` được dùng như nội dung gốc và tiền xử lý sẽ tạo các trường còn lại.
+Lưu ý: chạy lại ASR sẽ ghi transcript 4 trường vào `data/transcripts/`, thay
+thế bản 8 trường hiện có.
 
 Lưu ý: Whisper tự đặt dấu chấm nên đôi khi một câu chứa nhiều ý, hoặc thông tin của một việc bị tách sang câu sau. Phần NLP nên tách thêm theo dấu phẩy khi trích xuất.
 
