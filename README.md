@@ -95,6 +95,9 @@ Mỗi file trong `data/transcripts/` là một danh sách các câu:
 | `start`, `end` | Thời điểm bắt đầu / kết thúc câu (giây)                      |
 | `text`         | Nội dung câu                                                 |
 
+Một số file mẫu của phần tóm tắt trong `data/transcripts/` được lưu sẵn ở dạng đã làm sạch (8 trường như
+`data/processed/`); bước làm sạch nhận cả hai dạng: gặp file 8 trường thì giữ nguyên. Phần nghe luôn ghi 4 trường như trên.
+
 Lưu ý: Whisper tự đặt dấu chấm nên đôi khi một câu chứa nhiều ý, hoặc thông tin của một việc bị tách sang câu sau. Phần NLP nên tách thêm theo dấu phẩy khi trích xuất.
 
 ## Định dạng kết quả đầu ra

@@ -18,6 +18,7 @@ MAU_DONG_TU_BO_SUNG = re.compile(
     r"\b(?:" + "|".join(re.escape(d) for d in sorted(DONG_TU_BO_SUNG, key=len, reverse=True)) + r")\b",
     re.IGNORECASE,
 )
+MAU_TU_TRO = re.compile(r"(?:(?:phần|việc|cái|mục)\s+)+(?:này|đó|kia|nọ)(?:\s+(?:giúp|giùm|hộ|cho)\s+(?:anh|chị|em|mình|tôi))?(?:\s+(?:nhé|nha|nhỉ|đi|với))?\W*$", re.IGNORECASE)
 # Động từ vị trí người làm (tu_dien.DONG_TU_VI_TRI_NGUOI_LAM): chỉ tính khi đứng sau tên chủ,
 # sau tự xưng/danh xưng, hoặc sau sẽ/phải/cần/giúp/rồi...; không tính "phiếu nhận hàng", "lo lắng"
 _NHOM_DONG_TU_NGUOI_LAM = "|".join(re.escape(d) for d in DONG_TU_VI_TRI_NGUOI_LAM)
@@ -128,6 +129,11 @@ def chuan_hoa_goi_ten(text, ten_biet):
     )
     moi = re.sub(rf"[.!?]\s+{goi_ten}", lambda m: ", " + m.group("ten") + " sẽ ", text)
     moi = re.sub(rf"^{goi_ten}", lambda m: m.group("ten") + " sẽ ", moi)
+    giao_phan = re.compile(
+        rf"^(?P<ten>{nhom_ten}),\s*phần\s+(?P<x>.+?)\s+(?:anh\s+)?giao\s+(?:cho\s+)?em\s+(?P<rest>.+)$",
+        flags=re.IGNORECASE,
+    )
+    moi = giao_phan.sub(lambda m: f"{m.group('ten')} sẽ {m.group('x')} {m.group('rest')}", moi)
     return moi, moi != text
 
 def co_dong_tu_trong_danh_sach(phan):
@@ -408,6 +414,9 @@ MAU_TACH_CAU = r"(?<=[.!?])\s+"
 
 # Từ nối bước đứng đầu mệnh đề không tên: "rồi gửi...", "sau đó lập...", "xong thì gửi..."
 MAU_NOI_TIEP_VIEC = r"^(?:(?:và|thì)\s+)?(?:rồi|sau\s+đó|xong(?:\s+rồi)?(?:\s+thì)?)\s+"
+
+# Tiền tố chờ-đợi: "[chủ ngữ] đợi/chờ ... xong" trước rồi/thì/mới (vd "mình đợi Ngân đối chiếu xong rồi xem")
+MAU_TIEN_TO_CHO_DOI = r"(?:(?:mình|tôi|em|anh|chị|bạn)\s+)?\b(?:đợi|chờ)\b(?:\s+\S+){1,6}?\s+\bxong\b(?=\s+(?:rồi|thì|mới)\b)"
 
 
 def loc_cau_khong_giao_viec(clause):
@@ -712,6 +721,11 @@ def lay_viec(cac_cau, ten_biet):
                 continue
 
             clause_goc = clause
+            khop_cho_doi = re.search(MAU_TIEN_TO_CHO_DOI, clause_goc, flags=re.IGNORECASE)
+            if khop_cho_doi:
+                clause_goc = (clause_goc[: khop_cho_doi.start()] + clause_goc[khop_cho_doi.end() :]).strip()
+                ghi_vet("BO_TIEN_TO_CHO_DOI", stt_cau, clause, f"giữ: {clause_goc}")
+                clause = clause_goc
             clause, ly_do = loc_cau_khong_giao_viec(clause_goc)
             if ly_do:
                 ghi_vet("LOAI_KHONG_GIAO_VIEC", stt_cau, clause_goc, f"loại: {ly_do}")
@@ -752,6 +766,10 @@ def lay_viec(cac_cau, ten_biet):
                 task_text = cat_viec(clause, owner)
                 if not task_text or task_text.lower() in {"họp", "đầu tiên là", "tiếp theo là", "điều này", "theo điều này"}:
                     ghi_vet("LOAI_MO_TA_RONG", stt_cau, clause, "loại")
+                    continue
+
+                if task_text and MAU_TU_TRO.fullmatch(task_text):
+                    ghi_vet("LOAI_TU_TRO", stt_cau, clause, "loại")
                     continue
 
                                 # Chủ tự xưng/tập thể mà mô tả chỉ có động từ ("nhóm mình phải update lại"): không có đối tượng nên không là việc,

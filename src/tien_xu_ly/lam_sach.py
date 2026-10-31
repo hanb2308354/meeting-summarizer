@@ -165,6 +165,12 @@ def tien_xu_ly(danh_sach_cau):
     """Nhận danh sách câu từ ASR, trả về câu đã xử lý với gốc, sạch và tách từ."""
     ket_qua = []
     for i, cau in enumerate(danh_sach_cau):
+        if all(truong in cau for truong in ("goc", "sach", "tach_tu", "xa_giao")):
+            # Câu đã làm sạch sẵn (file mẫu 8 trường của phần tóm tắt): giữ nguyên, chỉ đánh lại stt liên tục
+            ket_qua.append({"stt": len(ket_qua), "speaker": cau["speaker"], "start": cau["start"], "end": cau["end"],
+                            "goc": cau["goc"], "sach": cau["sach"], "tach_tu": cau["tach_tu"],
+                            "xa_giao": cau["xa_giao"]})
+            continue
         van_ban = cau["text"]
         if not isinstance(van_ban, str):
             raise ValueError(f"câu số {i}: trường text phải là chuỗi, đang là {type(van_ban).__name__}")

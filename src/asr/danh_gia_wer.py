@@ -40,7 +40,8 @@ def do_mot_file(ten):
         if not tep.exists():
             raise FileNotFoundError(f"Không tìm thấy file: {tep}")
     cac_cau = json.loads(tep_json.read_text(encoding="utf-8-sig"))
-    du_doan = chuan_hoa(" ".join(cau["text"] for cau in cac_cau))
+    # File 4 trường (đầu ra phần nghe) có "text"; file mẫu 8 trường (đã làm sạch sẵn) giữ lời máy nghe ở "goc"
+    du_doan = chuan_hoa(" ".join(cau["text"] if "text" in cau else cau["goc"] for cau in cac_cau))
     dap_an = chuan_hoa(tep_dap_an.read_text(encoding="utf-8-sig"))
     if not dap_an:
         raise ValueError(f"Đáp án rỗng: {tep_dap_an}")

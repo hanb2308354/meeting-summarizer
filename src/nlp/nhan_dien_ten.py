@@ -4,6 +4,7 @@ import re
 from tu_dien import (
     DANH_SACH_DONG_TU, DANH_SACH_TU_CHUC_NANG, DONG_TU_BO_SUNG,
     DONG_TU_VI_TRI_NGUOI_LAM, TU_SAU_DONG_TU_KHONG_PHAI_VIEC,
+    TU_CHUNG_KHONG_PHAI_TEN,
 )
 
 def chuan_hoa_ten(ten):
@@ -116,6 +117,11 @@ def _tu_hop_le_viet_hoa(van_ban, vi_tri, chu_dau):
         return None
     if chu_dau.lower() in DANH_SACH_TU_CHUC_NANG:
         return None
+    if chu_dau.lower() in TU_CHUNG_KHONG_PHAI_TEN:
+        return None
+    # Chữ hoa một mình là mảnh câu; chỉ giữ khi đứng ngay sau "nhóm" để "Nhóm A" không mất (nhãn: "nhóm A")
+    if len(chu_dau) == 1 and re.search(r"\bnhóm\s+$", van_ban[:vi_tri], flags=re.IGNORECASE) is None:
+        return None
     if _la_dau_cau(van_ban, vi_tri):
         return None
     if re.search(r"thầy\s+$", van_ban[:vi_tri], flags=re.IGNORECASE):
@@ -192,6 +198,9 @@ def _ten_hop_le(ten_name):
     ten_name = ten_name.strip()
     if not ten_name:
         return False
+    # Chữ một mình là mảnh câu, không phải tên người (nhóm D)
+    if len(ten_name) == 1:
+        return False
     if ten_name.lower() in {"mình", "tôi", "em", "anh", "chị", "bạn", "mọi người", "người chủ trì", "để", "ok", "nếu", "còn", "về", "đầu", "tiếp", "xong", "phụ trách", "làm", "đã", "trước", "thứ", "hôm", "này"}:
         return False
     if ten_name.lower() in DANH_SACH_TU_CHUC_NANG:
@@ -241,7 +250,7 @@ def tim_ten_biet(cac_cau):
                 if _ten_hop_le(ten_name):
                     ten.add(ten_name)
 
-    return sorted(ten, key=len, reverse=True)
+    return sorted(ten, key=lambda ten_hat: (-len(ten_hat), ten_hat))
 
 
 def lay_ten_nguoi_phan_anh(van_ban, ten_biet):

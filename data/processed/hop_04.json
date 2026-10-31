@@ -1,0 +1,912 @@
+[
+  {
+    "stt": 0,
+    "speaker": "SPEAKER_00",
+    "start": 0.0,
+    "end": 7.5,
+    "goc": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về kế hoạch tuyển dụng quý.",
+    "sach": "Mọi người xem giúp mình phần ghi chú đã gửi. Chỗ nào chưa rõ thì mình dừng lại trao đổi. Hôm nay mình trao đổi về kế hoạch tuyển dụng quý.",
+    "tach_tu": "Mọi người xem giúp mình phần ghi_chú đã gửi . Chỗ nào chưa rõ thì mình dừng lại trao_đổi . Hôm_nay mình trao_đổi về kế_hoạch tuyển_dụng quý .",
+    "xa_giao": false
+  },
+  {
+    "stt": 1,
+    "speaker": "SPEAKER_01",
+    "start": 7.9,
+    "end": 13.47,
+    "goc": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục.",
+    "sach": "Mình đã xem tài liệu trước cuộc họp, có vài điểm muốn làm rõ khi tới từng mục.",
+    "tach_tu": "Mình đã xem tài_liệu trước cuộc họp , có vài điểm muốn làm rõ khi tới từng mục .",
+    "xa_giao": false
+  },
+  {
+    "stt": 2,
+    "speaker": "SPEAKER_02",
+    "start": 13.63,
+    "end": 19.42,
+    "goc": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ.",
+    "sach": "Mình sẽ cập nhật theo tình hình hiện tại; phần nào chưa xác nhận thì mình nói rõ.",
+    "tach_tu": "Mình sẽ cập_nhật theo tình_hình hiện_tại ; phần_nào chưa xác_nhận thì mình nói rõ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 3,
+    "speaker": "SPEAKER_03",
+    "start": 19.55,
+    "end": 25.26,
+    "goc": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở.",
+    "sach": "Được, mình cũng muốn cuối buổi phân biệt các quyết định đã chốt với việc còn mở.",
+    "tach_tu": "Được , mình cũng muốn cuối buổi phân_biệt các quyết_định đã chốt với việc còn mở .",
+    "xa_giao": false
+  },
+  {
+    "stt": 4,
+    "speaker": "SPEAKER_04",
+    "start": 25.57,
+    "end": 31.07,
+    "goc": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau.",
+    "sach": "Mình có ghi chú lại, mọi người cứ trao đổi tự nhiên rồi mình rà biên bản sau.",
+    "tach_tu": "Mình có ghi_chú lại , mọi người cứ trao_đổi tự_nhiên rồi mình rà biên_bản sau .",
+    "xa_giao": false
+  },
+  {
+    "stt": 5,
+    "speaker": "SPEAKER_00",
+    "start": 31.24,
+    "end": 36.53,
+    "goc": "Mục 1 là nhu cầu tuyển dụng. Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "sach": "Mục 1 là nhu cầu tuyển dụng. Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "tach_tu": "Mục 1 là nhu_cầu tuyển_dụng . Cho mình hỏi lại để tránh ghi biên_bản sai ý .",
+    "xa_giao": false
+  },
+  {
+    "stt": 6,
+    "speaker": "SPEAKER_00",
+    "start": 36.79,
+    "end": 40.72,
+    "goc": "Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "sach": "Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "tach_tu": "Nhóm kỹ_thuật cần thêm một backend developer và một QA.",
+    "xa_giao": false
+  },
+  {
+    "stt": 7,
+    "speaker": "SPEAKER_01",
+    "start": 41.0,
+    "end": 47.07,
+    "goc": "Mình hỏi thêm một chút: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này.",
+    "sach": "Mình hỏi thêm một chút: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này.",
+    "tach_tu": "Mình hỏi thêm một_chút : Nhóm chăm_sóc khách_hàng chưa cần tăng người trong tháng này .",
+    "xa_giao": false
+  },
+  {
+    "stt": 8,
+    "speaker": "SPEAKER_02",
+    "start": 47.34,
+    "end": 51.27,
+    "goc": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "sach": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "tach_tu": "Chỗ đó cần kiểm_tra lại dữ_liệu gốc trước khi kết_luận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 9,
+    "speaker": "SPEAKER_00",
+    "start": 51.43,
+    "end": 58.93,
+    "goc": "Đúng, ở thời điểm này mình xác nhận được như sau: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "sach": "Đúng, ở thời điểm này mình xác nhận được như sau: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "tach_tu": "Đúng , ở thời_điểm này mình xác_nhận được như sau : Nhóm kỹ_thuật cần thêm một backend developer và một QA.",
+    "xa_giao": false
+  },
+  {
+    "stt": 10,
+    "speaker": "SPEAKER_03",
+    "start": 59.09,
+    "end": 62.59,
+    "goc": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "sach": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "tach_tu": "Ừ , mình đồng_ý , miễn_là ghi rõ điều_kiện áp_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 11,
+    "speaker": "SPEAKER_00",
+    "start": 63.01,
+    "end": 69.22,
+    "goc": "Với phần nhu cầu tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần nhu cầu tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần nhu_cầu tuyển_dụng , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 12,
+    "speaker": "SPEAKER_01",
+    "start": 69.64,
+    "end": 75.14,
+    "goc": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "sach": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "tach_tu": "Mình không có ý_kiến bổ_sung , miễn_là phần ghi_chú phản_ánh đúng điều đã nói .",
+    "xa_giao": false
+  },
+  {
+    "stt": 13,
+    "speaker": "SPEAKER_02",
+    "start": 75.46,
+    "end": 79.68,
+    "goc": "Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "sach": "Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "tach_tu": "Mình nhắc lại phạm_vi một_chút để không trộn với phần khác .",
+    "xa_giao": false
+  },
+  {
+    "stt": 14,
+    "speaker": "SPEAKER_00",
+    "start": 79.93,
+    "end": 86.5,
+    "goc": "Mục 2 là mô tả công việc. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Mục 2 là mô tả công việc. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Mục 2 là mô_tả công_việc . Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 15,
+    "speaker": "SPEAKER_02",
+    "start": 86.97,
+    "end": 91.61,
+    "goc": "JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "sach": "JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "tach_tu": "JD backend nên nêu kinh_nghiệm REST API và cơ_sở dữ_liệu quan_hệ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 16,
+    "speaker": "SPEAKER_03",
+    "start": 91.95,
+    "end": 97.66,
+    "goc": "Mình hỏi thêm một chút: QA cần biết viết test case và báo cáo lỗi tái hiện được.",
+    "sach": "Mình hỏi thêm một chút: QA cần biết viết test case và báo cáo lỗi tái hiện được.",
+    "tach_tu": "Mình hỏi thêm một_chút : QA cần biết viết test case và báo_cáo_lỗi tái_hiện được .",
+    "xa_giao": false
+  },
+  {
+    "stt": 17,
+    "speaker": "SPEAKER_04",
+    "start": 98.12,
+    "end": 102.76,
+    "goc": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "sach": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "tach_tu": "Để mình xác_nhận với bên liên_quan rồi phản_hồi trong kênh chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 18,
+    "speaker": "SPEAKER_02",
+    "start": 103.1,
+    "end": 109.31,
+    "goc": "Mình nói rõ thêm nhé: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "sach": "Mình nói rõ thêm : JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "tach_tu": "Mình nói rõ thêm : JD backend nên nêu kinh_nghiệm REST API và cơ_sở dữ_liệu quan_hệ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 19,
+    "speaker": "SPEAKER_00",
+    "start": 109.54,
+    "end": 114.83,
+    "goc": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận.",
+    "sach": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận.",
+    "tach_tu": "Trong biên_bản nên phân_biệt điều đã thống_nhất với điều còn chờ xác_nhận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 20,
+    "speaker": "SPEAKER_00",
+    "start": 115.12,
+    "end": 121.12,
+    "goc": "Với phần mô tả công việc, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần mô tả công việc, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần mô_tả công_việc , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 21,
+    "speaker": "SPEAKER_03",
+    "start": 121.51,
+    "end": 127.01,
+    "goc": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "sach": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "tach_tu": "Mình không có ý_kiến bổ_sung , miễn_là phần ghi_chú phản_ánh đúng điều đã nói .",
+    "xa_giao": false
+  },
+  {
+    "stt": 22,
+    "speaker": "SPEAKER_04",
+    "start": 127.44,
+    "end": 130.66,
+    "goc": "Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "sach": "Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "tach_tu": "Cho mình hỏi lại để tránh ghi biên_bản sai ý .",
+    "xa_giao": false
+  },
+  {
+    "stt": 23,
+    "speaker": "SPEAKER_00",
+    "start": 130.89,
+    "end": 136.97,
+    "goc": "Mục 3 là kênh tuyển dụng. Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "sach": "Mục 3 là kênh tuyển dụng. Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "tach_tu": "Mục 3 là kênh tuyển_dụng . Mình nhắc lại phạm_vi một_chút để không trộn với phần khác .",
+    "xa_giao": false
+  },
+  {
+    "stt": 24,
+    "speaker": "SPEAKER_01",
+    "start": 137.34,
+    "end": 141.91,
+    "goc": "Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm.",
+    "sach": "Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm.",
+    "tach_tu": "Tin tuyển_dụng đăng trên trang công_ty và hai nền_tảng việc_làm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 25,
+    "speaker": "SPEAKER_02",
+    "start": 142.03,
+    "end": 148.61,
+    "goc": "Mình ghi nhận thông tin đó. Không dùng mô tả quá dài vì ứng viên thường đọc trên điện thoại.",
+    "sach": "Mình ghi nhận thông tin đó. Không dùng mô tả quá dài vì ứng viên thường đọc trên điện thoại.",
+    "tach_tu": "Mình ghi_nhận thông_tin đó . Không dùng mô_tả quá dài vì ứng_viên thường đọc trên điện_thoại .",
+    "xa_giao": false
+  },
+  {
+    "stt": 26,
+    "speaker": "SPEAKER_03",
+    "start": 148.89,
+    "end": 153.47,
+    "goc": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất.",
+    "sach": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất.",
+    "tach_tu": "Nếu dùng số này thì phải ghi rõ phạm_vi và thời_điểm trích xuất .",
+    "xa_giao": false
+  },
+  {
+    "stt": 27,
+    "speaker": "SPEAKER_01",
+    "start": 153.88,
+    "end": 161.38,
+    "goc": "Đúng, ở thời điểm này mình xác nhận được như sau: Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm.",
+    "sach": "Đúng, ở thời điểm này mình xác nhận được như sau: Tin tuyển dụng đăng trên trang công ty và hai nền tảng việc làm.",
+    "tach_tu": "Đúng , ở thời_điểm này mình xác_nhận được như sau : Tin tuyển_dụng đăng trên trang công_ty và hai nền_tảng việc_làm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 28,
+    "speaker": "SPEAKER_04",
+    "start": 161.83,
+    "end": 166.47,
+    "goc": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "sach": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "tach_tu": "Để mình xác_nhận với bên liên_quan rồi phản_hồi trong kênh chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 29,
+    "speaker": "SPEAKER_00",
+    "start": 166.62,
+    "end": 172.62,
+    "goc": "Với phần kênh tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần kênh tuyển dụng, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần kênh tuyển_dụng , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 30,
+    "speaker": "SPEAKER_02",
+    "start": 172.93,
+    "end": 178.43,
+    "goc": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "sach": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "tach_tu": "Mình không có ý_kiến bổ_sung , miễn_là phần ghi_chú phản_ánh đúng điều đã nói .",
+    "xa_giao": false
+  },
+  {
+    "stt": 31,
+    "speaker": "SPEAKER_03",
+    "start": 178.56,
+    "end": 181.77,
+    "goc": "Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "sach": "Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "tach_tu": "Cho mình hỏi lại để tránh ghi biên_bản sai ý .",
+    "xa_giao": false
+  },
+  {
+    "stt": 32,
+    "speaker": "SPEAKER_00",
+    "start": 182.06,
+    "end": 187.06,
+    "goc": "Mục 4 là vòng phỏng vấn. Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "sach": "Mục 4 là vòng phỏng vấn. Cho mình hỏi lại để tránh ghi biên bản sai ý.",
+    "tach_tu": "Mục 4 là vòng phỏng_vấn . Cho mình hỏi lại để tránh ghi biên_bản sai ý .",
+    "xa_giao": false
+  },
+  {
+    "stt": 33,
+    "speaker": "SPEAKER_03",
+    "start": 187.27,
+    "end": 191.7,
+    "goc": "Vòng đầu trao đổi kinh nghiệm, vòng sau có bài thực hành ngắn.",
+    "sach": "Vòng đầu trao đổi kinh nghiệm, vòng sau có bài thực hành ngắn.",
+    "tach_tu": "Vòng đầu trao_đổi kinh_nghiệm , vòng sau có bài thực_hành ngắn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 34,
+    "speaker": "SPEAKER_04",
+    "start": 192.1,
+    "end": 197.17,
+    "goc": "Mình ghi nhận thông tin đó. Bài thực hành phải giống công việc thực tế.",
+    "sach": "Mình ghi nhận thông tin đó. Bài thực hành phải giống công việc thực tế.",
+    "tach_tu": "Mình ghi_nhận thông_tin đó . Bài thực_hành phải giống công_việc thực_tế .",
+    "xa_giao": false
+  },
+  {
+    "stt": 35,
+    "speaker": "SPEAKER_00",
+    "start": 197.49,
+    "end": 203.28,
+    "goc": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy.",
+    "sach": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy.",
+    "tach_tu": "Được , nhưng mình không muốn diễn_giải rộng hơn những gì dữ_liệu hiện có cho thấy .",
+    "xa_giao": false
+  },
+  {
+    "stt": 36,
+    "speaker": "SPEAKER_03",
+    "start": 203.58,
+    "end": 208.87,
+    "goc": "Điểm cần giữ trong ghi chú là: Bài thực hành phải giống công việc thực tế.",
+    "sach": "Điểm cần giữ trong ghi chú là: Bài thực hành phải giống công việc thực tế.",
+    "tach_tu": "Điểm cần giữ trong ghi_chú là : Bài thực_hành phải giống công_việc thực_tế .",
+    "xa_giao": false
+  },
+  {
+    "stt": 37,
+    "speaker": "SPEAKER_01",
+    "start": 209.29,
+    "end": 214.01,
+    "goc": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo.",
+    "sach": "Mình ghi nhận, phần còn lại có thể xử lý ở vòng rà soát tiếp theo.",
+    "tach_tu": "Mình ghi_nhận , phần còn lại có_thể xử_lý ở vòng rà_soát tiếp_theo .",
+    "xa_giao": false
+  },
+  {
+    "stt": 38,
+    "speaker": "SPEAKER_00",
+    "start": 214.16,
+    "end": 220.09,
+    "goc": "Với phần vòng phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần vòng phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần vòng phỏng_vấn , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 39,
+    "speaker": "SPEAKER_04",
+    "start": 220.28,
+    "end": 225.63,
+    "goc": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "sach": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "tach_tu": "Mình đồng_ý với cách ghi như_vậy ; nếu có dữ_liệu mới thì mình cập_nhật sau .",
+    "xa_giao": false
+  },
+  {
+    "stt": 40,
+    "speaker": "SPEAKER_00",
+    "start": 225.75,
+    "end": 231.18,
+    "goc": "Mình chuyển sang mục tiếp theo nhé, phần này liên quan đến nội dung vừa rồi.",
+    "sach": "Mình chuyển sang mục tiếp theo, phần này liên quan đến nội dung vừa rồi.",
+    "tach_tu": "Mình chuyển sang mục tiếp_theo , phần này liên_quan đến nội_dung vừa_rồi .",
+    "xa_giao": false
+  },
+  {
+    "stt": 41,
+    "speaker": "SPEAKER_00",
+    "start": 231.49,
+    "end": 238.13,
+    "goc": "Mục 5 là lịch phỏng vấn. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp.",
+    "sach": "Mục 5 là lịch phỏng vấn. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp.",
+    "tach_tu": "Mục 5 là lịch phỏng_vấn . Nếu không còn ý_kiến khác thì mình ghi_nhận điểm này và chuyển_tiếp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 42,
+    "speaker": "SPEAKER_04",
+    "start": 238.45,
+    "end": 241.38,
+    "goc": "Các khung giờ sẽ cập nhật vào lịch chung.",
+    "sach": "Các khung giờ sẽ cập nhật vào lịch chung.",
+    "tach_tu": "Các khung giờ sẽ cập_nhật vào lịch chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 43,
+    "speaker": "SPEAKER_00",
+    "start": 241.5,
+    "end": 245.36,
+    "goc": "Về ý vừa nêu, người phỏng vấn cần phản hồi trong ngày.",
+    "sach": "Về ý vừa nêu, người phỏng vấn cần phản hồi trong ngày.",
+    "tach_tu": "Về ý vừa nêu , người phỏng_vấn cần phản_hồi trong ngày .",
+    "xa_giao": false
+  },
+  {
+    "stt": 44,
+    "speaker": "SPEAKER_01",
+    "start": 245.65,
+    "end": 249.15,
+    "goc": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "sach": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "tach_tu": "Ừ , mình đồng_ý , miễn_là ghi rõ điều_kiện áp_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 45,
+    "speaker": "SPEAKER_04",
+    "start": 249.41,
+    "end": 255.91,
+    "goc": "Đúng, ở thời điểm này mình xác nhận được như sau: Các khung giờ sẽ cập nhật vào lịch chung.",
+    "sach": "Đúng, ở thời điểm này mình xác nhận được như sau: Các khung giờ sẽ cập nhật vào lịch chung.",
+    "tach_tu": "Đúng , ở thời_điểm này mình xác_nhận được như sau : Các khung giờ sẽ cập_nhật vào lịch chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 46,
+    "speaker": "SPEAKER_02",
+    "start": 256.39,
+    "end": 259.89,
+    "goc": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "sach": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "tach_tu": "Ừ , mình đồng_ý , miễn_là ghi rõ điều_kiện áp_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 47,
+    "speaker": "SPEAKER_00",
+    "start": 260.1,
+    "end": 266.03,
+    "goc": "Với phần lịch phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần lịch phỏng vấn, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần lịch phỏng_vấn , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 48,
+    "speaker": "SPEAKER_00",
+    "start": 266.49,
+    "end": 271.49,
+    "goc": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp.",
+    "sach": "Phần này ổn, chỉ cần giữ nguyên bối cảnh khi đưa vào báo cáo tổng hợp.",
+    "tach_tu": "Phần này ổn , chỉ cần giữ nguyên bối_cảnh khi đưa vào báo_cáo tổng_hợp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 49,
+    "speaker": "SPEAKER_01",
+    "start": 271.69,
+    "end": 276.4,
+    "goc": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 50,
+    "speaker": "SPEAKER_00",
+    "start": 276.73,
+    "end": 283.59,
+    "goc": "Mục 6 là tiêu chí đánh giá. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp.",
+    "sach": "Mục 6 là tiêu chí đánh giá. Nếu không còn ý kiến khác thì mình ghi nhận điểm này và chuyển tiếp.",
+    "tach_tu": "Mục 6 là tiêu_chí đánh_giá . Nếu không còn ý_kiến khác thì mình ghi_nhận điểm này và chuyển_tiếp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 51,
+    "speaker": "SPEAKER_02",
+    "start": 283.83,
+    "end": 288.62,
+    "goc": "Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp.",
+    "sach": "Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp.",
+    "tach_tu": "Bảng đánh_giá gồm chuyên_môn , cách giải_thích và khả_năng phối_hợp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 52,
+    "speaker": "SPEAKER_03",
+    "start": 288.83,
+    "end": 295.19,
+    "goc": "Mình ghi nhận thông tin đó. Không nên loại ứng viên chỉ vì một câu trả lời chưa trọn vẹn.",
+    "sach": "Mình ghi nhận thông tin đó. Không nên loại ứng viên chỉ vì một câu trả lời chưa trọn vẹn.",
+    "tach_tu": "Mình ghi_nhận thông_tin đó . Không nên loại ứng_viên chỉ vì một câu trả_lời chưa trọn_vẹn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 53,
+    "speaker": "SPEAKER_04",
+    "start": 295.45,
+    "end": 300.02,
+    "goc": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất.",
+    "sach": "Nếu dùng số này thì phải ghi rõ phạm vi và thời điểm trích xuất.",
+    "tach_tu": "Nếu dùng số này thì phải ghi rõ phạm_vi và thời_điểm trích xuất .",
+    "xa_giao": false
+  },
+  {
+    "stt": 54,
+    "speaker": "SPEAKER_02",
+    "start": 300.45,
+    "end": 306.81,
+    "goc": "Mình nói rõ thêm nhé: Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp.",
+    "sach": "Mình nói rõ thêm : Bảng đánh giá gồm chuyên môn, cách giải thích và khả năng phối hợp.",
+    "tach_tu": "Mình nói rõ thêm : Bảng đánh_giá gồm chuyên_môn , cách giải_thích và khả_năng phối_hợp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 55,
+    "speaker": "SPEAKER_00",
+    "start": 307.06,
+    "end": 311.7,
+    "goc": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "sach": "Để mình xác nhận với bên liên quan rồi phản hồi trong kênh chung.",
+    "tach_tu": "Để mình xác_nhận với bên liên_quan rồi phản_hồi trong kênh chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 56,
+    "speaker": "SPEAKER_00",
+    "start": 312.01,
+    "end": 318.15,
+    "goc": "Với phần tiêu chí đánh giá, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần tiêu chí đánh giá, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần tiêu_chí đánh_giá , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 57,
+    "speaker": "SPEAKER_03",
+    "start": 318.56,
+    "end": 323.91,
+    "goc": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "sach": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "tach_tu": "Mình đồng_ý với cách ghi như_vậy ; nếu có dữ_liệu mới thì mình cập_nhật sau .",
+    "xa_giao": false
+  },
+  {
+    "stt": 58,
+    "speaker": "SPEAKER_04",
+    "start": 324.33,
+    "end": 329.04,
+    "goc": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 59,
+    "speaker": "SPEAKER_00",
+    "start": 329.3,
+    "end": 335.52,
+    "goc": "Mục 7 là onboarding. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Mục 7 là onboarding. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Mục 7 là onboarding . Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 60,
+    "speaker": "SPEAKER_00",
+    "start": 335.93,
+    "end": 339.22,
+    "goc": "Nhân sự mới có người hướng dẫn trong tuần đầu.",
+    "sach": "Nhân sự mới có người hướng dẫn trong tuần đầu.",
+    "tach_tu": "Nhân_sự mới có người hướng_dẫn trong tuần đầu .",
+    "xa_giao": false
+  },
+  {
+    "stt": 61,
+    "speaker": "SPEAKER_01",
+    "start": 339.41,
+    "end": 345.7,
+    "goc": "Mình hỏi thêm một chút: Tài liệu thiết lập môi trường cần cập nhật trước ngày nhận việc.",
+    "sach": "Mình hỏi thêm một chút: Tài liệu thiết lập môi trường cần cập nhật trước ngày nhận việc.",
+    "tach_tu": "Mình hỏi thêm một_chút : Tài_liệu thiết_lập môi_trường cần cập_nhật trước ngày nhận việc .",
+    "xa_giao": false
+  },
+  {
+    "stt": 62,
+    "speaker": "SPEAKER_02",
+    "start": 346.09,
+    "end": 350.02,
+    "goc": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "sach": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "tach_tu": "Chỗ đó cần kiểm_tra lại dữ_liệu gốc trước khi kết_luận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 63,
+    "speaker": "SPEAKER_00",
+    "start": 350.43,
+    "end": 355.29,
+    "goc": "Mình nói rõ thêm nhé: Nhân sự mới có người hướng dẫn trong tuần đầu.",
+    "sach": "Mình nói rõ thêm : Nhân sự mới có người hướng dẫn trong tuần đầu.",
+    "tach_tu": "Mình nói rõ thêm : Nhân_sự mới có người hướng_dẫn trong tuần đầu .",
+    "xa_giao": false
+  },
+  {
+    "stt": 64,
+    "speaker": "SPEAKER_03",
+    "start": 355.63,
+    "end": 361.41,
+    "goc": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy.",
+    "sach": "Được, nhưng mình không muốn diễn giải rộng hơn những gì dữ liệu hiện có cho thấy.",
+    "tach_tu": "Được , nhưng mình không muốn diễn_giải rộng hơn những gì dữ_liệu hiện có cho thấy .",
+    "xa_giao": false
+  },
+  {
+    "stt": 65,
+    "speaker": "SPEAKER_00",
+    "start": 361.7,
+    "end": 367.34,
+    "goc": "Với phần onboarding, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần onboarding, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần onboarding , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 66,
+    "speaker": "SPEAKER_01",
+    "start": 367.49,
+    "end": 372.99,
+    "goc": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "sach": "Mình không có ý kiến bổ sung, miễn là phần ghi chú phản ánh đúng điều đã nói.",
+    "tach_tu": "Mình không có ý_kiến bổ_sung , miễn_là phần ghi_chú phản_ánh đúng điều đã nói .",
+    "xa_giao": false
+  },
+  {
+    "stt": 67,
+    "speaker": "SPEAKER_02",
+    "start": 373.17,
+    "end": 377.88,
+    "goc": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 68,
+    "speaker": "SPEAKER_00",
+    "start": 378.25,
+    "end": 384.32,
+    "goc": "Mục 8 là kết luận. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "sach": "Mục 8 là kết luận. Chỗ đó cần nói rõ bối cảnh, vì nếu tách riêng ra thì dễ hiểu nhầm.",
+    "tach_tu": "Mục 8 là kết_luận . Chỗ đó cần nói rõ bối_cảnh , vì nếu tách riêng ra thì dễ hiểu nhầm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 69,
+    "speaker": "SPEAKER_01",
+    "start": 384.45,
+    "end": 388.16,
+    "goc": "Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới.",
+    "sach": "Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới.",
+    "tach_tu": "Nhóm thống_nhất bắt_đầu nhận hồ_sơ từ đầu tháng tới .",
+    "xa_giao": false
+  },
+  {
+    "stt": 70,
+    "speaker": "SPEAKER_02",
+    "start": 388.33,
+    "end": 393.55,
+    "goc": "Về ý vừa nêu, buổi rà soát hồ sơ đầu tiên sẽ đặt lịch khi có đủ ứng viên.",
+    "sach": "Về ý vừa nêu, buổi rà soát hồ sơ đầu tiên sẽ đặt lịch khi có đủ ứng viên.",
+    "tach_tu": "Về ý vừa nêu , buổi rà_soát hồ_sơ đầu_tiên sẽ đặt lịch khi có đủ ứng_viên .",
+    "xa_giao": false
+  },
+  {
+    "stt": 71,
+    "speaker": "SPEAKER_03",
+    "start": 393.81,
+    "end": 397.31,
+    "goc": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "sach": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "tach_tu": "Ừ , mình đồng_ý , miễn_là ghi rõ điều_kiện áp_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 72,
+    "speaker": "SPEAKER_01",
+    "start": 397.78,
+    "end": 403.07,
+    "goc": "Mình nói rõ thêm nhé: Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới.",
+    "sach": "Mình nói rõ thêm : Nhóm thống nhất bắt đầu nhận hồ sơ từ đầu tháng tới.",
+    "tach_tu": "Mình nói rõ thêm : Nhóm thống_nhất bắt_đầu nhận hồ_sơ từ đầu tháng tới .",
+    "xa_giao": false
+  },
+  {
+    "stt": 73,
+    "speaker": "SPEAKER_04",
+    "start": 403.32,
+    "end": 407.25,
+    "goc": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "sach": "Chỗ đó cần kiểm tra lại dữ liệu gốc trước khi kết luận.",
+    "tach_tu": "Chỗ đó cần kiểm_tra lại dữ_liệu gốc trước khi kết_luận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 74,
+    "speaker": "SPEAKER_00",
+    "start": 407.5,
+    "end": 413.0,
+    "goc": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "sach": "Với phần kết luận, mình ghi nhận nội dung đã trao đổi và không suy diễn thêm.",
+    "tach_tu": "Với phần kết_luận , mình ghi_nhận nội_dung đã trao_đổi và không suy_diễn thêm .",
+    "xa_giao": false
+  },
+  {
+    "stt": 75,
+    "speaker": "SPEAKER_02",
+    "start": 413.19,
+    "end": 418.55,
+    "goc": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "sach": "Mình đồng ý với cách ghi như vậy; nếu có dữ liệu mới thì mình cập nhật sau.",
+    "tach_tu": "Mình đồng_ý với cách ghi như_vậy ; nếu có dữ_liệu mới thì mình cập_nhật sau .",
+    "xa_giao": false
+  },
+  {
+    "stt": 76,
+    "speaker": "SPEAKER_03",
+    "start": 418.92,
+    "end": 423.13,
+    "goc": "Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "sach": "Mình nhắc lại phạm vi một chút để không trộn với phần khác.",
+    "tach_tu": "Mình nhắc lại phạm_vi một_chút để không trộn với phần khác .",
+    "xa_giao": false
+  },
+  {
+    "stt": 77,
+    "speaker": "SPEAKER_00",
+    "start": 423.36,
+    "end": 429.72,
+    "goc": "Các nội dung chính đã rõ; những bước tiếp theo sẽ thực hiện theo quy trình đã thống nhất.",
+    "sach": "Các nội dung chính đã rõ; những bước tiếp theo sẽ thực hiện theo quy trình đã thống nhất.",
+    "tach_tu": "Các nội_dung chính đã rõ ; những bước tiếp_theo sẽ thực_hiện theo quy_trình đã thống_nhất .",
+    "xa_giao": false
+  },
+  {
+    "stt": 78,
+    "speaker": "SPEAKER_01",
+    "start": 430.16,
+    "end": 435.95,
+    "goc": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác.",
+    "sach": "Mình sẽ đọc lại biên bản khi nhận được để sửa nếu có chỗ diễn đạt chưa chính xác.",
+    "tach_tu": "Mình sẽ đọc lại biên_bản khi nhận được để sửa nếu có chỗ diễn_đạt chưa chính_xác .",
+    "xa_giao": false
+  },
+  {
+    "stt": 79,
+    "speaker": "SPEAKER_02",
+    "start": 436.19,
+    "end": 440.11,
+    "goc": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?",
+    "sach": "Có nội dung nào mình bỏ sót hoặc ghi chưa đúng ý không?",
+    "tach_tu": "Có nội_dung nào mình bỏ sót hoặc ghi chưa đúng ý không ?",
+    "xa_giao": false
+  },
+  {
+    "stt": 80,
+    "speaker": "SPEAKER_00",
+    "start": 440.54,
+    "end": 444.04,
+    "goc": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây.",
+    "sach": "Cảm ơn mọi người, mình kết thúc cuộc họp tại đây.",
+    "tach_tu": "Cảm_ơn mọi người , mình kết_thúc cuộc họp tại đây .",
+    "xa_giao": true
+  },
+  {
+    "stt": 81,
+    "speaker": "SPEAKER_01",
+    "start": 444.32,
+    "end": 451.82,
+    "goc": "Quay lại phần nhu cầu tuyển dụng, mình muốn giữ đúng ngữ cảnh: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "sach": "Quay lại phần nhu cầu tuyển dụng, mình muốn giữ đúng ngữ cảnh: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "tach_tu": "Quay lại phần nhu_cầu tuyển_dụng , mình muốn giữ đúng ngữ_cảnh : Nhóm kỹ_thuật cần thêm một backend developer và một QA.",
+    "xa_giao": false
+  },
+  {
+    "stt": 82,
+    "speaker": "SPEAKER_03",
+    "start": 452.0,
+    "end": 459.0,
+    "goc": "Mình nghĩ cần ghi kèm điều kiện này: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này.",
+    "sach": "Mình nghĩ cần ghi kèm điều kiện này: Nhóm chăm sóc khách hàng chưa cần tăng người trong tháng này.",
+    "tach_tu": "Mình nghĩ cần ghi kèm điều_kiện này : Nhóm chăm_sóc khách_hàng chưa cần tăng người trong tháng này .",
+    "xa_giao": false
+  },
+  {
+    "stt": 83,
+    "speaker": "SPEAKER_04",
+    "start": 459.24,
+    "end": 462.74,
+    "goc": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "sach": "Ừ, mình đồng ý, miễn là ghi rõ điều kiện áp dụng.",
+    "tach_tu": "Ừ , mình đồng_ý , miễn_là ghi rõ điều_kiện áp_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 84,
+    "speaker": "SPEAKER_00",
+    "start": 463.21,
+    "end": 468.49,
+    "goc": "Mình xác nhận lại: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "sach": "Mình xác nhận lại: Nhóm kỹ thuật cần thêm một backend developer và một QA.",
+    "tach_tu": "Mình xác_nhận lại : Nhóm kỹ_thuật cần thêm một backend developer và một QA.",
+    "xa_giao": false
+  },
+  {
+    "stt": 85,
+    "speaker": "SPEAKER_00",
+    "start": 468.94,
+    "end": 473.01,
+    "goc": "Mình đã ghi nhận phần bổ sung cho mục nhu cầu tuyển dụng.",
+    "sach": "Mình đã ghi nhận phần bổ sung cho mục nhu cầu tuyển dụng.",
+    "tach_tu": "Mình đã ghi_nhận phần bổ_sung cho mục nhu_cầu tuyển_dụng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 86,
+    "speaker": "SPEAKER_02",
+    "start": 473.32,
+    "end": 480.82,
+    "goc": "Quay lại phần mô tả công việc, mình muốn giữ đúng ngữ cảnh: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "sach": "Quay lại phần mô tả công việc, mình muốn giữ đúng ngữ cảnh: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "tach_tu": "Quay lại phần mô_tả công_việc , mình muốn giữ đúng ngữ_cảnh : JD backend nên nêu kinh_nghiệm REST API và cơ_sở dữ_liệu quan_hệ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 87,
+    "speaker": "SPEAKER_04",
+    "start": 481.03,
+    "end": 487.67,
+    "goc": "Mình nghĩ cần ghi kèm điều kiện này: QA cần biết viết test case và báo cáo lỗi tái hiện được.",
+    "sach": "Mình nghĩ cần ghi kèm điều kiện này: QA cần biết viết test case và báo cáo lỗi tái hiện được.",
+    "tach_tu": "Mình nghĩ cần ghi kèm điều_kiện này : QA cần biết viết test case và báo_cáo_lỗi tái_hiện được .",
+    "xa_giao": false
+  },
+  {
+    "stt": 88,
+    "speaker": "SPEAKER_00",
+    "start": 488.01,
+    "end": 493.3,
+    "goc": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận.",
+    "sach": "Trong biên bản nên phân biệt điều đã thống nhất với điều còn chờ xác nhận.",
+    "tach_tu": "Trong biên_bản nên phân_biệt điều đã thống_nhất với điều còn chờ xác_nhận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 89,
+    "speaker": "SPEAKER_02",
+    "start": 493.44,
+    "end": 499.44,
+    "goc": "Mình xác nhận lại: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "sach": "Mình xác nhận lại: JD backend nên nêu kinh nghiệm REST API và cơ sở dữ liệu quan hệ.",
+    "tach_tu": "Mình xác_nhận lại : JD backend nên nêu kinh_nghiệm REST API và cơ_sở dữ_liệu quan_hệ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 90,
+    "speaker": "SPEAKER_00",
+    "start": 499.71,
+    "end": 503.56,
+    "goc": "Mình đã ghi nhận phần bổ sung cho mục mô tả công việc.",
+    "sach": "Mình đã ghi nhận phần bổ sung cho mục mô tả công việc.",
+    "tach_tu": "Mình đã ghi_nhận phần bổ_sung cho mục mô_tả công_việc .",
+    "xa_giao": false
+  }
+]

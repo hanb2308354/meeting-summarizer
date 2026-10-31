@@ -15,10 +15,10 @@ from tu_dien import DIEM_BO_SUNG
 sys.stdout.reconfigure(encoding="utf-8")
 
 # Hằng số của riêng tom_tat.py (cố ý không đụng tu_dien.py để dễ hoàn tác)
-TY_LE_TOM_TAT = 0.4        # số câu chọn ~ 40% số câu ứng viên
+TY_LE_TOM_TAT = 0.6        # số câu chọn ~ 60% số câu ứng viên (giới hạn thật: TOI_DA_TU_TOM_TAT từ)
 SO_CAU_TOI_THIEU = 4
 SO_CAU_TOI_THIEU_SAU_LOC = 3   # loại câu trùng Quyết định xong phải còn ít nhất ngần này câu
-SO_CAU_TOI_DA = 7
+SO_CAU_TOI_DA = 12          # trần số câu; giới hạn thật là TOI_DA_TU_TOM_TAT
 HE_SO_TRUNG_LAP = 0.5      # MMR: càng cao càng tránh chọn câu giống câu đã chọn
 DIEM_CAU_MO_DAU = 0.3      # câu ứng viên đầu tiên thường nêu mục đích buổi họp
 PHAT_GIAO_VIEC = 0.2       # câu thuần giao việc: đã có ở mục "Việc cần làm"
@@ -61,7 +61,7 @@ def rut_gon(text):
         t = f"{chu_de.capitalize()}: {t}"
     t = cat_cau_dai(t)
     t = t[0].upper() + t[1:] if t else t
-    return t if t.endswith(".") else t + "."
+    return t if t.endswith((".", "?", "!")) else t + "."
 
 MAU_GIAO_VIEC = re.compile(
     r"\b(?:sẽ|phải)\s+(?:làm|gửi|viết|sửa|test|update|cập nhật|nộp|hoàn thành"
@@ -83,9 +83,217 @@ MAU_LICH_HOP = re.compile(
 MAU_TACH_CAU = re.compile(r"(?<=[.!?])(?:\s+|(?=[A-ZÀ-ỸĐ]))")
 MAU_XA_GIAO_THEM = re.compile(
     r"nghe rõ không|bắt đầu\s+(?:buổi\s+)?(?:họp|cuộc họp)|có ai\s+(?:muốn|có)"
-    r"|chắc là đủ rồi|cảm ơn|không tính thành việc", re.I)
+    r"|chắc là đủ rồi|cảm ơn|không tính thành việc|đồng ý với cách ghi|cập nhật sau|trong biên bản nên|ghi nhận phần bổ sung"
+    r"|ghi nhận nội dung đã trao đổi|không suy diễn thêm"
+    r"|phân biệt các quyết định đã chốt"
+    # Câu điều phối cuộc họp, không mang nội dung
+    r"|không còn ý kiến khác|không có ý kiến bổ sung|chuyển sang mục tiếp theo"
+    r"|ghi nhận điểm này và chuyển tiếp|phần còn lại có thể xử lý|mình có ghi chú lại"
+    r"|hỏi lại để tránh ghi biên bản|nhắc lại phạm vi một chút|giữ nguyên bối cảnh khi đưa vào"
+    r"|xác nhận với bên liên quan rồi phản hồi|chưa có thông tin mới ngoài"
+    r"|miễn là ghi rõ điều kiện|miễn là phần ghi chú|đọc lại biên bản khi nhận"
+    r"|cập nhật theo tình hình hiện tại|các nội dung chính đã rõ|đã xem tài liệu trước cuộc họp|có vài điểm muốn làm rõ"
+    r"|xem giúp mình phần ghi chú|chỗ nào chưa rõ thì mình dừng lại|chỗ đó cần kiểm tra lại dữ liệu gốc"
+    r"|chỗ đó cần nói rõ bối cảnh|không muốn diễn giải rộng|nếu dùng số này thì phải ghi rõ phạm vi"
+    r"|có nội dung nào mình bỏ sót"
+    r"|trước khi vào nội dung chính|có ai cần bổ sung|mình bắt đầu,? mục tiêu là thống nhất tình hình|ghi rõ những điểm còn mở|vào đủ rồi thì mình bắt đầu|phần này hiện mới là phương án đề xuất", re.I)
+MAU_TIEU_DE_MUC = re.compile(r"^mục\s+\d+\s+là\b", re.I)   # "Mục 3 là lấy mẫu.": chỉ là tiêu đề, không phải nội dung
+# Kết luận dạng phủ định/chưa chốt: vẫn là kết luận thật của buổi họp, cộng điểm
+MAU_KET_LUAN_CHUA_CHOT = re.compile(
+    r"\b(?:chưa|không)\s+(?:chốt|quyết định|quy đổi|thống nhất|dùng\s+\w+(?:\s+\w+)?\s+làm)\b", re.I)
+BONUS_CHUA_CHOT = 0.35
 MAU_GIU_LAI = re.compile(r"quyết định|thống nhất|đồng ý", re.I)
+SAN_TU_NEN = 80                # sàn ngân sách từ (trước là 150): file ngắn không bị tóm tắt gần bằng bản gốc
+TY_LE_TU_TOI_DA = 0.2          # ngân sách từ câu nền = max(SAN_TU_NEN, 20% số từ transcript)
+SO_CAU_NEN_TOI_THIEU = 3       # khi vượt ngân sách, giữ lại ít nhất ngần này câu nền
 
+LOI_DAN = re.compile(
+    r"^(?:mình nói rõ thêm(?:\s+nhé)?\s*:"
+    r"|mình bổ sung một ý nhỏ\s*:"
+    r"|quay lại phần[^:]{0,60}?mình muốn giữ đúng ngữ cảnh\s*:"
+    r"|mình xác nhận lại\s*:"
+    r"|đúng, ở thời điểm này mình xác nhận được như sau\s*:"
+    r"|mình hỏi thêm một chút\s*:"
+    r"|điểm cần giữ trong ghi chú là\s*:"
+    r"|mình nghĩ cần ghi kèm điều kiện này\s*:"
+    r"|điểm cần lưu ý là"
+    r"|về ý vừa nêu,)\s*", re.I)
+SO_RE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)*(?!\d|h\d|h\b)")
+THU_TU_TRUOC = re.compile(r"(?:mục|thứ|bước|điều|buổi|ngày|tháng|lần thứ|tầng|phòng|lầu)\s*$", re.I)
+UU_TIEN_SO = re.compile(r"xác nhận|chính thức|thực tế|sau khi|ròng|thực thu|chốt", re.I)
+
+
+def bo_loi_dan(text):
+    t = LOI_DAN.sub("", text).strip()
+    return t[:1].upper() + t[1:]
+
+
+def bo_trung(cac_cau):
+    thay, ra = set(), []
+    for c in cac_cau:
+        k = re.sub(r"\W+", " ", c["sach"].lower()).strip()
+        if k and k not in thay:
+            thay.add(k)
+            ra.append(c)
+    return ra
+
+
+def so_trong_cau(text):
+    """Tập số có nội dung (bỏ số thứ tự, giờ, mã như B.204)."""
+    return {m.group() for m in SO_RE.finditer(text)
+            if not THU_TU_TRUOC.search(text[:m.start()])}
+
+
+DON_VI_SO = {"triệu", "tỷ", "nghìn", "ngàn", "đơn", "hộ", "người", "ticket", "vụ", "phiếu",
+             "sản", "lượt", "phần", "%", "ca", "nhân", "khách"}
+
+
+def so_kem_don_vi(text):
+    """Tập (số, đơn vị liền sau hoặc None): '20 hộ' khác '20 triệu'."""
+    kq = set()
+    for m in SO_RE.finditer(text):
+        if THU_TU_TRUOC.search(text[:m.start()]):
+            continue
+        tiep = re.match(r"\s*(%|[^\W\d_]+)", text[m.end():])
+        tu = tiep.group(1).lower() if tiep else ""
+        kq.add((m.group(), tu if tu in DON_VI_SO else None))
+    return kq
+
+
+def rut_gon_giu_so(text):
+    """rut_gon nhưng nếu làm rơi số thì dùng câu gốc đã làm sạch nhẹ."""
+    kq = rut_gon(text)
+    if not so_trong_cau(text) <= so_trong_cau(kq):
+        kq = text.strip()
+        kq = kq if kq.endswith((".", "?", "!")) else kq + "."
+    return kq
+
+
+def chon_cau_so_lieu(cac_cau):
+    """Tập câu ít nhất mà phủ mọi số nội dung (tham lam: câu nhiều số mới trước)."""
+    ds = []
+    for c in cac_cau:
+        t = c["sach"]
+        if c.get("xa_giao") or MAU_XA_GIAO_THEM.search(t) or MAU_LICH_HOP.search(t):
+            continue
+        khoa = so_kem_don_vi(t)
+        if khoa:
+            ds.append((c, khoa))
+    ds.sort(key=lambda x: (-len(x[1]), not UU_TIEN_SO.search(x[0]["sach"]),
+                           len(x[0]["sach"].split())))
+    da_phu, chon = set(), []
+
+    def moi(k):
+        so, don_vi = k
+        if don_vi is None:      # số trần: chỉ cần số đó đã được phủ ở đâu đó
+            return not any(s == so for s, _ in da_phu)
+        return k not in da_phu
+
+    for c, khoa in ds:
+        if any(moi(k) for k in khoa):
+            chon.append(c)
+            da_phu |= khoa
+    return chon
+
+
+MAU_MUC_DICH_BUOI = re.compile(
+    r"^hôm nay\s+(?:chúng ta|cả nhóm|nhóm mình|mình|tôi)?\s*(?:sẽ\s+)?"
+    r"(?:trao đổi|bàn|thảo luận|họp)\s+(?:về|việc)\b", re.I)
+
+
+def cau_muc_dich(cac_cau):
+    """Câu 'Hôm nay mình trao đổi về X' đầu tiên (nếu có)."""
+    for c in cac_cau:
+        if MAU_MUC_DICH_BUOI.search(c["sach"]):
+            return [c]
+    return []
+
+
+# Câu mở đầu xã giao nhưng có nêu chủ đề: "Mình bắt đầu buổi họp tổng kết chiến dịch quý 4."
+MAU_BAT_DAU_HOP_CHU_DE = re.compile(
+    r"bắt đầu\s+(?:buổi\s+|cuộc\s+)?họp\s+(?P<chu_de>[^,.;?!]{3,60}?)\s*[.!?]*$", re.I)
+
+
+def cau_chu_de_mo_dau(cac_cau):
+    """Chỉ dùng khi buổi họp không có câu 'Hôm nay ... trao đổi về': lấy chủ đề từ câu khai mạc."""
+    if cau_muc_dich(cac_cau):
+        return []
+    for c in cac_cau[:6]:
+        m = MAU_BAT_DAU_HOP_CHU_DE.search(c["sach"])
+        if m:
+            return [{**c, "sach": f"Họp {m.group('chu_de').strip()}."}]
+    return []
+
+
+# Giao việc RÕ RÀNG (chặt hơn MAU_GIAO_VIEC, vốn chỉ dùng để trừ điểm):
+# "giao cho bạn/anh/chị/em", "bạn X sẽ làm/phụ trách", "trước thứ/ngày...", "chậm nhất là ngày...",
+# "để mình/tự anh làm". Không khớp "bàn giao cho tài xế", "đổi người phụ trách", "chưa nói là sẽ làm".
+MAU_VIEC_CHAC = re.compile(
+    r"\bgiao cho\s+(?:bạn|anh|chị|em|mình)\b"
+    r"|(?<!bàn )\bgiao\s+(?:bạn|anh|chị|em)\s+\w+\s+(?:sẽ|phải)\b"
+    r"|\b(?:bạn|anh|chị|em)\s+(?!(?:thấy|nghĩ|nói|biết|muốn)\b)\w+(?:\s+(?!đã\b)\w+)?\s+(?:sẽ\s+)?"
+    r"(?:phụ trách|làm|gửi|viết|sửa|cập nhật|update|thực hiện|hoàn thành|nộp|chạy|test)\b"
+    r"|\b(?:trước|chậm nhất là|chậm nhất|hạn chót là|hạn chót)\s+(?:là\s+)?"
+    r"(?:ngày|thứ|chủ nhật|mai|cuối)\b"
+    r"|\b(?:để|tự)\s+(?:mình|anh|em|tôi)\s+(?:sẽ\s+)?(?:làm|gửi|tổng hợp|viết|sửa|cập nhật)\b",
+    re.I)
+MAU_DAU_NGUOI_NHAN_VIEC = re.compile(r"^(?:còn\s+)?(?:mình|tôi|em|anh|chị|bạn|để|tự)\b", re.I)
+MAU_DAU_NGUOI = re.compile(r"^(?:còn\s+)?(?:anh|chị|bạn|em)\b", re.I)
+
+
+def loai_phan_ngoai_le(text):
+    """Cắt phần lịch họp sau / giao việc rõ ràng; giữ phần nội dung đứng trước dấu phẩy.
+    Trả None nếu không còn nội dung. Câu giao việc có số liệu nội dung được giữ cả câu."""
+    la_lich = bool(MAU_LICH_HOP.search(text))
+    la_viec = bool(MAU_VIEC_CHAC.search(text))
+    if not (la_lich or la_viec):
+        return text
+    if la_viec and not la_lich and so_trong_cau(text):
+        return text
+    giu = []
+    for v in re.split(r"(?<=[,;])\s+", text):
+        if MAU_LICH_HOP.search(v) or MAU_VIEC_CHAC.search(v):
+            # vế bị cắt mở đầu bằng người nhận việc: phần đứng trước chỉ là đề dẫn ("Riêng X, mình sẽ ...")
+            if giu and MAU_DAU_NGUOI_NHAN_VIEC.match(v):
+                return None
+            break
+        giu.append(v)
+    con_lai = " ".join(giu).strip(" ,;")
+    if len(con_lai.split()) < 4 or MAU_DAU_NGUOI.match(con_lai):
+        return None
+    if la_lich and MAU_GIAO_VIEC.search(con_lai):
+        return None
+    return con_lai if con_lai.endswith((".", "?", "!")) else con_lai + "."
+
+
+def loc_giao_viec_lich_hop(cac_cau):
+    ra = []
+    for c in cac_cau:
+        t = loai_phan_ngoai_le(c["sach"])
+        if t:
+            moi = dict(c)
+            moi["sach"] = t
+            ra.append(moi)
+    return ra
+
+
+def ghep_ket_qua(base, so_lieu, ngan_sach):
+    """base: câu nền (tốt nhất đứng đầu). Câu số liệu luôn được giữ."""
+    khoa_sl = {c["sach"].lower() for c in so_lieu}
+    base = [c for c in base if c["sach"].lower() not in khoa_sl]
+
+    def tong(ds):
+        return sum(len(rut_gon_giu_so(c["sach"]).split()) for c in ds)
+
+    while len(base) > SO_CAU_NEN_TOI_THIEU and tong(base + so_lieu) > ngan_sach:
+        base.pop()
+    ket_qua, da_thay = [], set()
+    for c in sorted(base + so_lieu, key=lambda c: c["start"]):
+        t = rut_gon_giu_so(c["sach"])
+        if t.lower() not in da_thay:
+            da_thay.add(t.lower())
+            ket_qua.append(t)
+    return " ".join(ket_qua)
 
 def tach_thanh_cau(cac_cau):
     """Tách mỗi đoạn Whisper thành từng câu; câu quá dài thì tách thêm ở dấu chấm phẩy."""
@@ -99,6 +307,9 @@ def tach_thanh_cau(cac_cau):
             else:
                 manh_moi.append(m)
         for k, m in enumerate(manh_moi):
+            m = bo_loi_dan(m)
+            if not m:
+                continue
             moi = dict(cau)
             moi["sach"] = m
             moi["start"] = cau["start"] + k * 1e-3
@@ -111,6 +322,8 @@ def chon_cau_ung_vien(cac_cau, so_tu_toi_thieu=7):
     for cau in cac_cau:
         text = cau["sach"].strip()
         if cau["xa_giao"] or MAU_XA_GIAO_THEM.search(text):
+            continue
+        if MAU_TIEU_DE_MUC.match(text):
             continue
         if len(text.split()) < so_tu_toi_thieu:
             continue
@@ -153,6 +366,8 @@ def phat_diem_bo_sung(cau):
         diem += 0.15
     if any(tu in text for tu in TU_NOI_DUNG):
         diem += 0.2
+    if MAU_KET_LUAN_CHUA_CHOT.search(text):
+        diem += BONUS_CHUA_CHOT
     return diem
 
 def diem_phat(cau, cau_da_co):
@@ -163,6 +378,8 @@ def diem_phat(cau, cau_da_co):
         phat += PHAT_GIAO_VIEC
     if MAU_LICH_HOP.search(text):
         phat += PHAT_LICH_HOP
+    if re.match(r"^mục\s+\d+\s+là\b", text, re.I):
+        phat += 0.3   # câu tiêu đề mục: chỉ giữ khi không còn câu nội dung
     chuan = text.lower().strip(" .,;")
     for da_co in cau_da_co:
         mau = da_co.lower().strip(" .,;")
@@ -174,7 +391,15 @@ def diem_phat(cau, cau_da_co):
 
 def tom_tat(cac_cau, cau_da_co=()):
     """Tóm tắt văn bản. cau_da_co: các chuỗi đã nằm ở mục Quyết định/Việc (tùy chọn)."""
-    cac_cau = tach_thanh_cau(cac_cau)
+    cac_cau = bo_trung(tach_thanh_cau(cac_cau))
+    # Giao việc và lịch họp sau thuộc phần khác của biên bản: cắt khỏi tóm tắt,
+    # giữ phần nội dung đứng trước (vd. "Quyết định là X, buổi họp kế tiếp ...").
+    cac_cau = loc_giao_viec_lich_hop(cac_cau)
+    tong_tu_goc = sum(len(c["sach"].split()) for c in cac_cau)
+    # Ngân sách chỉ siết CÂU NỀN; câu số liệu luôn được giữ (file nhiều số có thể dài hơn tỉ lệ này)
+    ngan_sach = max(SAN_TU_NEN, int(TY_LE_TU_TOI_DA * tong_tu_goc))
+    so_lieu = chon_cau_so_lieu(cac_cau) + cau_muc_dich(cac_cau) + cau_chu_de_mo_dau(cac_cau)
+
     ung_vien = chon_cau_ung_vien(cac_cau)
     if len(ung_vien) < SO_CAU_TOI_THIEU:
         ung_vien = chon_cau_ung_vien(cac_cau, 4)
@@ -188,7 +413,8 @@ def tom_tat(cac_cau, cau_da_co=()):
         if len(con_lai) >= SO_CAU_TOI_THIEU_SAU_LOC:
             ung_vien = con_lai
     if len(ung_vien) <= SO_CAU_TOI_THIEU:
-        return " ".join(rut_gon(cau["sach"]) for cau in ung_vien)
+        return ghep_ket_qua(list(ung_vien), so_lieu, ngan_sach)
+
     texts = [cau["sach"] for cau in ung_vien]
     tfidf = TfidfVectorizer(lowercase=True, token_pattern=r"(?u)\b\w+\b",
                             ngram_range=(1, 2), sublinear_tf=True)
@@ -217,9 +443,7 @@ def tom_tat(cac_cau, cau_da_co=()):
     so_cau = min(SO_CAU_TOI_DA, max(SO_CAU_TOI_THIEU, int(round(len(ung_vien) * TY_LE_TOM_TAT))))
     so_cau = min(so_cau, len(ung_vien))
 
-    # Chọn lần lượt câu điểm cao nhưng không giống các câu đã chọn (MMR), dừng khi đủ số từ
-    da_chon = []
-    tong_tu = 0
+    da_chon, tong_tu = [], 0
     con_lai = list(range(len(ung_vien)))
     while con_lai and len(da_chon) < so_cau:
         def gia_tri(i):
@@ -233,14 +457,8 @@ def tom_tat(cac_cau, cau_da_co=()):
         da_chon.append(tot_nhat)
         tong_tu += so_tu
 
-    selected = sorted(da_chon, key=lambda idx: ung_vien[idx]["start"])
-
-    ket_qua = []
-    for idx in selected:
-        text = rut_gon(ung_vien[idx]["sach"])
-        if not ket_qua or not re.search(rf"^{re.escape(text[:20])}", ket_qua[-1]):
-            ket_qua.append(text)
-    return " ".join(ket_qua)
+    base = [ung_vien[i] for i in da_chon]   # thứ tự MMR: câu tốt nhất đứng đầu
+    return ghep_ket_qua(base, so_lieu, ngan_sach)
 
 
 if __name__ == "__main__":

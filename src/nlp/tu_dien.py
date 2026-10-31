@@ -83,6 +83,9 @@ DANH_SACH_TU_CHUC_NANG = {
     "thầy",
 }
 
+# Danh từ chung và từ phủ định viết hoa: không bao giờ là tên người (nhóm D)
+TU_CHUNG_KHONG_PHAI_TEN = {"nhóm", "demo", "bản", "mẫu", "không", "chưa", "chẳng"}
+
 # Tín hiệu cho thấy câu đang giao việc (không phải đề mục dù mở đầu bằng
 # "Phần/Mục"). Dùng trong la_de_muc (trich_viec.py).
 TIN_HIEU_GIAO_VIEC = (

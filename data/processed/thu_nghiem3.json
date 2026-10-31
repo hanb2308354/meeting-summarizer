@@ -6,7 +6,7 @@
     "end": 3.2,
     "goc": "Ok mọi người vào đông đủ rồi thì mình bắt đầu cuộc họp spring 4 nha.",
     "sach": "mọi người vào đông đủ rồi thì mình bắt đầu cuộc họp Sprint 4.",
-    "tach_tu": "mọi người vào đông_đủ rồi thì mình bắt_đầu cuộc_họp Sprint 4 .",
+    "tach_tu": "mọi người vào đông_đủ rồi thì mình bắt_đầu cuộc họp Sprint 4 .",
     "xa_giao": true
   },
   {
@@ -76,7 +76,7 @@
     "end": 31.8,
     "goc": "Hạn chót ban đầu tính là thứ 6 tuần này.",
     "sach": "Hạn chót ban đầu tính là thứ 6 tuần này.",
-    "tach_tu": "Hạn_chót ban_đầu tính là thứ 6 tuần này .",
+    "tach_tu": "Hạn chót ban_đầu tính là thứ 6 tuần này .",
     "xa_giao": false
   },
   {
@@ -195,8 +195,8 @@
     "start": 300.0,
     "end": 304.0,
     "goc": "Ờm mọi người có ý kiến gì về phần bảo mật OAuth2 không.",
-    "sach": "mọi người có ý kiến gì về phần bảo mật OAuth2 không.",
-    "tach_tu": "mọi người có ý_kiến gì về phần bảo_mật OAuth2 không .",
+    "sach": "Ờm mọi người có ý kiến gì về phần bảo mật OAuth2 không.",
+    "tach_tu": "Ờm mọi người có ý_kiến gì về phần bảo_mật OAuth2 không .",
     "xa_giao": false
   },
   {
@@ -256,7 +256,7 @@
     "end": 911.0,
     "goc": "Hạn chót mới cho Nam là ngày 5 tháng 11.",
     "sach": "Hạn chót mới cho Nam là ngày 5 tháng 11.",
-    "tach_tu": "Hạn_chót mới cho Nam là ngày 5 tháng 11 .",
+    "tach_tu": "Hạn chót mới cho Nam là ngày 5 tháng 11 .",
     "xa_giao": false
   },
   {

@@ -35,3 +35,12 @@ docs/nhat_ky_asr.md
 
 # File tạm của chương trình (chữ đã nghe để tách lại người nói...)
 data/tam/
+
+# Kết quả phụ của các script đánh giá phần tóm tắt (src/nlp, danh_gia/)
+.pytest_cache/
+danh_gia/tom_tat_ra/
+danh_gia/so_sanh_tat_ca.*
+danh_gia/cau_bi_loai_them.txt
+danh_gia/truy_vet.csv
+src/nlp/tom_tat_moi.py
+src/nlp/tom_tat_cu.py

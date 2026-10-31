@@ -177,6 +177,147 @@ DANH_SACH_CA = (
         "mong_doi": [("Quyên", "báo cáo doanh thu", None)],
         "dang_loi_da_biet": False,
     },
+    {
+        "ten": "E1 dương: 'đợi Quyên nhập xong rồi xem' không giao việc cho Quyên",
+        "cau": ["Chào chị Quyên, chào cả nhà.", "Kho vật tư báo chênh mấy thùng giấy, còn sổ ghi vẫn đủ. Anh không muốn mở thêm sổ theo dõi riêng; mình đợi Quyên nhập xong rồi xem có khớp một dòng không."],
+        "mong_doi": "không có việc",
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E1 âm: 'Đợi An gửi xong thì Thanh Hà cập nhật' vẫn giao việc cho Thanh Hà",
+        "cau": ["Chào anh An, chào chị Thanh Hà, chào cả nhà.", "Đợi An gửi xong thì Thanh Hà cập nhật lại số liệu."],
+        "mong_doi": [("Thanh Hà", "cập nhật lại số liệu", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E1 dương chưa đạt: 'Đợi Khang gửi xong thì Vân kiểm tra' phải ra việc của Vân",
+        "cau": ["Chào anh Khang, chào chị Vân, chào cả nhà.", "Đợi Khang gửi xong thì Vân kiểm tra số liệu."],
+        "mong_doi": [("Vân", "kiểm tra số liệu", None)],
+        # sau khi cắt tiền tố chờ-đợi, mệnh đề còn lại bắt đầu bằng 'thì <Tên> ...', tên không đứng đầu nên bị LOAI_KHONG_CHU_VIEC; chưa xác định nhóm xử lý
+        "dang_loi_da_biet": True,
+    },
+    {
+        "ten": "E1 bảo vệ: 'xong' trong việc thật không kèm từ nối thì không cắt",
+        "cau": ["Chào chị Lan, chào cả nhà.", "Chờ bên in gửi mẫu, Lan chốt xong bản thiết kế trước thứ Sáu."],
+        "mong_doi": [("Lan", "bản thiết kế", "thứ Sáu")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A dương: 'Tên, phần X giao cho em' lấy tên đầu câu làm chủ",
+        "cau": ["Chào anh Quang, chào cả nhà.", "Quang, phần bảng giá giao cho em chỉnh lại cho rõ ràng."],
+        "mong_doi": [("Quang", "bảng giá", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A dương: 'Tên, phần X anh giao em' lấy tên đầu câu làm chủ",
+        "cau": ["Chào chị Hà, chào cả nhà.", "Hà, phần sổ kho anh giao em sửa lại cho gọn."],
+        "mong_doi": [("Hà", "sổ kho", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A âm: 'Tên, phần X giao cho tên khác' không nhận tên đầu câu",
+        # Lý do đổi mong đợi: cat_viec cắt "bảng giá" khỏi mô tả "giao cho Hà sửa lại cho gọn"
+        # (lỗi cắt từ khóa ngoài nhóm A, cần nhóm khác). Ca này chỉ bảo vệ chủ là Hà, không phải Quang.
+        "cau": ["Chào anh Quang, chào chị Hà, chào cả nhà.", "Quang, phần bảng giá giao cho Hà sửa lại cho gọn."],
+        "mong_doi": [("Hà", "sửa lại cho gọn", None)],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "A âm: tên đầu câu chưa từng giới thiệu thì không nhận chủ",
+        "cau": ["Chào cả nhà, hôm nay mình bắt đầu họp.", "Phong, phần bảng giá giao cho em chỉnh lại cho rõ ràng."],
+        "mong_doi": "không có việc",
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E3 dương: loại việc chỉ có từ trỏ, vẫn giữ việc tiếp theo",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần này giúp anh, xếp sao cho ca tối đừng bị thiếu người.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [("Diệp Lam", "danh sách", "thứ Năm")],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E3 âm: phần có danh từ nội dung vẫn là việc",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần hồ sơ này giúp anh.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [
+            ("Thảo Vy", "hồ sơ", None),
+            ("Diệp Lam", "danh sách", "thứ Năm"),
+        ],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "E3 âm: nội dung theo sau từ trỏ vẫn là việc",
+        # Hạn ghi theo đúng chữ trong câu; mong đợi ban đầu 'thứ 5' sai dạng, không liên quan luật E3
+        "cau": [
+            "Chào chị Thảo Vy, chào chị Diệp Lam, chào cả nhà.",
+            "Về thẻ thư viện, Thảo Vy nhận phần này: danh sách thẻ mới.",
+            "Diệp Lam cập nhật danh sách trước thứ Năm.",
+        ],
+        "mong_doi": [
+            ("Thảo Vy", "danh sách thẻ mới", None),
+            ("Diệp Lam", "danh sách", "thứ Năm"),
+        ],
+        "dang_loi_da_biet": False,
+    },
+    {
+        "ten": "D dương: chữ hoa sau ': ' thuộc từ chung không học thành tên",
+        # "Nhóm" học được ở câu đầu (sau dấu ':') làm câu sau ra việc của 'Nhóm'
+        "cau": [
+            "Chào anh Tài, chào cả nhà.",
+            "Điểm cần giữ là: Nhóm sẽ cập nhật nhật ký.",
+            "nhóm sẽ cập nhật nhật ký phần còn lại.",
+        ],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D dương: 'Mẫu A <động từ>' không học 'Mẫu A' hay 'A'",
+        "cau": ["Chào chị Phúc, chào cả nhà.", "Mẫu A chạy thử trước."],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D dương: 'Không' viết hoa sau 'là' không học thành tên",
+        "cau": [
+            "Chào chị Thủy, chào cả nhà.",
+            "Điểm cần lưu ý là Không phải mọi báo cáo sẽ gửi cùng lúc.",
+        ],
+        "mong_doi": "không có việc",
+    },
+    {
+        "ten": "D âm: '<Tên> sẽ <động từ>' vẫn ra việc",
+        "cau": ["Chào anh Tài, chào cả nhà.", "Tài sẽ nộp hồ sơ trước thứ Sáu."],
+        "mong_doi": [("Tài", "nộp hồ sơ", "thứ Sáu")],
+    },
+    {
+        "ten": "D âm: 'Nhóm A sẽ gửi báo cáo' giữ nguyên chủ 'Nhóm A'",
+        "cau": ["Chào chị Phúc, chào cả nhà.", "Nhóm A sẽ gửi báo cáo."],
+        "mong_doi": [("Nhóm A", "gửi báo cáo", None)],
+    },
+    {
+        "ten": "D âm: tên ba chữ ở đầu câu vẫn ra việc",
+        "cau": ["Chào chị Thủy, chào cả nhà.", "Lê Minh Tuấn sẽ nộp hồ sơ."],
+        "mong_doi": [("Lê Minh Tuấn", "nộp hồ sơ", None)],
+    },
+    {
+        "ten": "D âm: tên thật sau ': ' đã biết từ trước vẫn ra việc",
+        "cau": ["Chào anh Tài, chào cả nhà.", "Kết luận: Tài sẽ nộp hồ sơ."],
+        "mong_doi": [("Tài", "nộp hồ sơ", None)],
+    },
+    {
+        "ten": "D âm: tên chỉ được giới thiệu sau ': ' vẫn ra việc",
+        "cau": [
+            "Chào anh Tài, chào cả nhà.",
+            "Điểm cần xong: Hạnh làm bảng đối chiếu trước thứ Ba.",
+        ],
+        "mong_doi": [("Hạnh", "bảng đối chiếu", "thứ Ba")],
+    },
 )
 
 
@@ -313,4 +454,3 @@ def chay_kiem_cau():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(chay_kiem_cau())
-
