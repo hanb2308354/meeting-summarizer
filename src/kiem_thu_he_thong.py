@@ -30,6 +30,7 @@ CAC_TEP_TAM = [THU_MUC_GOC / "data" / "transcripts" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "data" / "processed" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "outputs" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "outputs" / f"{TEN_TAM}.md",
+               THU_MUC_GOC / "data" / "tam" / "hoi_thoai_sua" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "data" / "tam" / "ban_sua" / f"{TEN_TAM}.json"]
 CAC_CA = []
 
@@ -144,6 +145,39 @@ def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
     next(b for b in at.button if b.label == "Khôi phục bản gốc").click().run()
     if "Tóm tắt sửa tay." in "".join(str(m.value) for m in at.markdown):
         return "khôi phục bản máy làm không được"
+
+
+@ca
+def giao_dien_sua_hoi_thoai_roi_cap_nhat_tom_tat():
+    """Sửa chữ một đoạn hội thoại -> lưu bản sửa (bản gốc giữ nguyên) -> cập nhật bản tóm tắt -> khôi phục."""
+    try:
+        import streamlit.testing.v1  # noqa: F401
+    except ImportError:
+        return None
+    tep_sua = CAC_TEP_TAM[-2]
+    tep_sua.unlink(missing_ok=True)
+    CAC_TEP_TAM[-1].unlink(missing_ok=True)
+    at = mo_ket_qua_tam()
+    at.button(key="sua_luot_0").click().run()
+    at.text_area(key="cau_0").set_value("Hôm nay mình họp để chia việc cho tháng sau.")
+    next(b for b in at.button if b.label == "Lưu").click().run()
+    if at.exception:
+        return f"lưu chỉnh sửa lỗi: {at.exception}"
+    if not tep_sua.exists() or "tháng sau" not in tep_sua.read_text(encoding="utf-8"):
+        return "không ghi bản hội thoại đã sửa"
+    if "tuần sau" not in CAC_TEP_TAM[0].read_text(encoding="utf-8"):
+        return "bản hội thoại gốc bị thay đổi"
+    if "tháng sau" not in "".join(str(m.value) for m in at.markdown):
+        return "giao diện không hiện chữ đã sửa"
+    at.button(key="cap_nhat_tom_tat").click().run()
+    if at.exception:
+        return f"cập nhật bản tóm tắt lỗi: {at.exception}"
+    kq = at.session_state["ket_qua"]
+    if Path(kq["transcript"]) != tep_sua or "tháng sau" not in Path(kq["van_ban_sach"]).read_text(encoding="utf-8"):
+        return "bản tóm tắt không được tạo lại từ hội thoại đã sửa"
+    at.button(key="khoi_phuc_hoi_thoai").click().run()
+    if tep_sua.exists() or Path(at.session_state["ket_qua"]["transcript"]) != CAC_TEP_TAM[0].resolve():
+        return "khôi phục hội thoại gốc không được"
 
 
 @ca

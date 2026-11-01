@@ -28,6 +28,8 @@ THU_MUC_AM_THANH = THU_MUC_GOC / "data" / "audio"
 THU_MUC_CHEP_LOI = THU_MUC_GOC / "data" / "transcripts"
 # Tên người nói và biên bản người dùng sửa tay, mỗi cuộc họp một file (giữ lại khi mở lại trang)
 THU_MUC_BAN_SUA = THU_MUC_GOC / "data" / "tam" / "ban_sua"
+# Hội thoại người dùng đã sửa chữ (bản gốc trong data/transcripts/ giữ nguyên, khôi phục được)
+THU_MUC_HOI_THOAI_SUA = THU_MUC_GOC / "data" / "tam" / "hoi_thoai_sua"
 SO_LUOT_CO_NUT_NGHE = 120   # lời thoại dài hơn thì không gắn nút nghe từng đoạn (trang chạy lại chậm)
 DUOI_AM_THANH = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".mp4", ".webm"}
 # Màu từng người nói: 8 màu dễ phân biệt, chữ màu đều đọc rõ trên nền trắng (độ tương phản >= 4,5:1)
@@ -150,6 +152,10 @@ div[data-testid="stElementContainer"]:has([data-testid="stAudio"]) {
 .viec-don .phu { display: flex; flex-wrap: wrap; gap: .3rem .5rem; font-size: .85rem; }
 .quyet-don { padding-left: 1rem; border-left: 3px solid var(--muc); line-height: 1.55; margin: .15rem 0 .6rem; }
 .da-sua { color: var(--phu); font-size: .88rem; }
+.da-sua strong { color: var(--chu); }
+.luc-tinh { color: var(--phu); font-size: .85rem; display: inline-block; padding-top: .45rem; }
+[class*="st-key-sua_luot_"] button { color: var(--phu); padding: 0 .2rem; min-height: 1.6rem; }
+[class*="st-key-sua_luot_"] button:hover { color: var(--muc); }
 
 @media (max-width: 720px) {
   .block-container { padding-top: 3.2rem; }
@@ -298,6 +304,33 @@ def ten_nguoi(kq, n):
     return (st.session_state.get(khoa_ten(kq, n)) or "").strip() or f"Người nói {n}"
 
 
+def tep_hoi_thoai_sua(kq):
+    return THU_MUC_HOI_THOAI_SUA / f"{Path(kq['transcript']).stem}.json"
+
+
+def ban_goc(kq):
+    """Bản ghi hội thoại gốc của hệ thống (data/transcripts/), dù kq đang trỏ tới bản đã sửa."""
+    return THU_MUC_CHEP_LOI / f"{Path(kq['transcript']).stem}.json"
+
+
+def ghi_hoi_thoai_sua(kq, cac_cau, cau_moi):
+    """Ghi bản hội thoại đã sửa chữ. cau_moi: {chỉ số câu: nội dung mới}. Ghi dạng 4 trường (speaker, start, end,
+    text) để bước chuẩn hoá văn bản làm lại từ chữ đã sửa."""
+    ra = []
+    for i, c in enumerate(cac_cau):
+        ra.append({"speaker": c.get("speaker", "A"), "start": c["start"], "end": c["end"],
+                   "text": cau_moi[i].strip() if i in cau_moi else chu(c)})
+    tep = tep_hoi_thoai_sua(kq)
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_text(json.dumps(ra, ensure_ascii=False, indent=1), encoding="utf-8")
+    return tep
+
+
+def bo_hoi_thoai_sua(kq):
+    tep_hoi_thoai_sua(kq).unlink(missing_ok=True)
+    ghi_ban_sua(kq, hoi_thoai_chua_cap_nhat=None)
+
+
 def nghe_tu(giay):
     giay = int(giay or 0)
     # Bấm lại đúng mốc đang phát: lùi 1 giây để trình phát nhận là mốc mới và tua lại
@@ -311,17 +344,24 @@ def nut_nghe(giay, khoa):
               help=f"Nghe lại từ {gio(giay)}", on_click=nghe_tu, args=(giay,), disabled=not st.session_state.get("co_am_thanh"))
 
 
+def mo_sua_luot(i, giay):
+    st.session_state["dang_sua_luot"] = i
+    if st.session_state.get("co_am_thanh"):
+        nghe_tu(giay)
+
+
 def gop_luot(cac_cau, nhan):
     """Gộp các câu liền nhau của cùng một người thành một đoạn (tối đa ~40 giây cho dễ đọc)."""
     luot = []
-    for c in cac_cau:
+    for i, c in enumerate(cac_cau):
         n = nhan[str(c.get("speaker", "A"))]
         if luot and luot[-1]["nguoi"] == n and c["start"] - luot[-1]["end"] < 2 \
                 and c["end"] - luot[-1]["start"] < 40:
             luot[-1]["text"] += " " + chu(c)
             luot[-1]["end"] = c["end"]
+            luot[-1]["cau"].append(i)
         else:
-            luot.append({"nguoi": n, "start": c["start"], "end": c["end"], "text": chu(c)})
+            luot.append({"nguoi": n, "start": c["start"], "end": c["end"], "text": chu(c), "cau": [i]})
     return luot
 
 
@@ -607,8 +647,77 @@ def hien_bien_ban(kq, ket_qua, da_sua):
             unsafe_allow_html=True)
 
 
+def chay_lai_tom_tat(kq, tep):
+    """Chuẩn hoá và tóm tắt lại từ một bản hội thoại (vài giây), giữ tệp âm thanh, trả kq mới hoặc None."""
+    moi = chay_co_tien_do(tep, 0)
+    if moi is not None:
+        moi["am_thanh"] = kq.get("am_thanh")
+    return moi
+
+
+def hien_thanh_sua_hoi_thoai(kq, cac_cau, o_tab_tom_tat=False):
+    """Báo hội thoại đã sửa nhưng bản tóm tắt chưa cập nhật; nút cập nhật và nút khôi phục bản gốc.
+    o_tab_tom_tat: hiện ở tab Tóm tắt (chỉ khi bản tóm tắt chưa cập nhật, không có nút khôi phục)."""
+    da_sua = tep_hoi_thoai_sua(kq).exists()
+    if not da_sua or (o_tab_tom_tat and not doc_ban_sua(kq).get("hoi_thoai_chua_cap_nhat")):
+        return
+    hau_to = "_tt" if o_tab_tom_tat else ""
+    chua_cap_nhat = doc_ban_sua(kq).get("hoi_thoai_chua_cap_nhat")
+    c1, c2, c3 = st.columns([3.2, 1.6, 1.4], vertical_alignment="center")
+    if chua_cap_nhat:
+        c1.markdown('<span class="da-sua"><strong>Hội thoại đã được chỉnh sửa.</strong> Nhấn Cập nhật bản tóm tắt để '
+                    'tạo lại bản tóm tắt từ nội dung đã sửa (vài giây).</span>', unsafe_allow_html=True)
+        if c2.button("Cập nhật bản tóm tắt", key="cap_nhat_tom_tat" + hau_to, type="primary", width="stretch"):
+            co_sua_tay = bool(doc_ban_sua(kq).get("bien_ban"))
+            moi = chay_lai_tom_tat(kq, tep_hoi_thoai_sua(kq))
+            if moi is not None:
+                ghi_ban_sua(moi, hoi_thoai_chua_cap_nhat=None, bien_ban=None)
+                st.session_state["ket_qua"] = moi
+                st.session_state["thong_bao"] = ("Đã cập nhật bản tóm tắt theo hội thoại đã sửa."
+                                                 + (" Các chỉnh sửa tay trước đó trên bản tóm tắt đã được thay bằng "
+                                                    "bản mới." if co_sua_tay else ""))
+                st.rerun()
+    else:
+        c1.markdown('<span class="da-sua">Bạn đang xem hội thoại đã chỉnh sửa; bản tóm tắt đã được tạo từ nội dung '
+                    'này.</span>', unsafe_allow_html=True)
+    if not o_tab_tom_tat and c3.button("Khôi phục hội thoại gốc", key="khoi_phuc_hoi_thoai", type="tertiary",
+                                       icon=":material/undo:"):
+        bo_hoi_thoai_sua(kq)
+        moi = chay_lai_tom_tat(kq, ban_goc(kq))
+        if moi is not None:
+            ghi_ban_sua(moi, bien_ban=None)
+            st.session_state["ket_qua"] = moi
+            st.session_state["thong_bao"] = "Đã khôi phục hội thoại gốc và bản tóm tắt tương ứng."
+            st.rerun()
+
+
+def hien_o_sua_luot(kq, cac_cau, l, i):
+    """Ô sửa các câu của một đoạn; lưu là ghi ngay bản hội thoại đã sửa."""
+    with st.form(f"form_sua_luot_{i}", border=True):
+        st.caption(f"{ten_nguoi(kq, l['nguoi'])}, {gio(l['start'])}. Nghe lại đoạn này trên trình phát, sửa chữ "
+                   f"chưa đúng rồi nhấn Lưu.")
+        moi = {k: st.text_area(f"Câu {so + 1}", chu(cac_cau[k]), key=f"cau_{k}", height=68,
+                               label_visibility="collapsed" if len(l["cau"]) == 1 else "visible")
+               for so, k in enumerate(l["cau"])}
+        a, b, _ = st.columns([1, 1, 4])
+        luu = a.form_submit_button("Lưu", type="primary", width="stretch")
+        huy = b.form_submit_button("Huỷ", width="stretch")
+    if luu:
+        doi = {k: v for k, v in moi.items() if v.strip() and v.strip() != chu(cac_cau[k])}
+        if doi:
+            ghi_hoi_thoai_sua(kq, cac_cau, doi)
+            ghi_ban_sua(kq, hoi_thoai_chua_cap_nhat=True)
+            st.session_state["thong_bao"] = "Đã lưu chỉnh sửa hội thoại."
+        st.session_state.pop("dang_sua_luot", None)
+        st.rerun()
+    if huy:
+        st.session_state.pop("dang_sua_luot", None)
+        st.rerun()
+
+
 def hien_loi_thoai(kq, cac_cau, nhan, mau):
     luot = gop_luot(cac_cau, nhan)
+    hien_thanh_sua_hoi_thoai(kq, cac_cau)
 
     c1, c2 = st.columns([2, 3], gap="medium")
     tim = c1.text_input("Tìm kiếm trong hội thoại", placeholder="Nhập từ khoá, ví dụ: báo cáo",
@@ -619,14 +728,20 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
     mau_tim = re.compile(re.escape(tim), re.IGNORECASE) if tim else None
     hien = [(i, l) for i, l in enumerate(luot)
             if l["nguoi"] in chon and not (mau_tim and not mau_tim.search(l["text"]))]
-    co_nut = st.session_state.get("co_am_thanh") and len(hien) <= SO_LUOT_CO_NUT_NGHE
+    co_nut = len(hien) <= SO_LUOT_CO_NUT_NGHE
+    co_am_thanh = st.session_state.get("co_am_thanh")
     if tim:
         st.caption(f"Tìm thấy {len(hien)} đoạn chứa “{tim}”." if hien
                    else f"Không tìm thấy đoạn nào chứa “{tim}”.")
     elif not hien:
         st.caption("Chọn ít nhất một người nói để hiển thị hội thoại.")
-    elif st.session_state.get("co_am_thanh") and not co_nut:
-        st.caption("Để nghe lại một đoạn, tìm theo từ khoá hoặc lọc theo người nói, sau đó nhấn vào mốc thời gian.")
+    elif not co_nut:
+        st.caption("Để nghe lại hoặc chỉnh sửa một đoạn, tìm theo từ khoá hoặc lọc theo người nói để thu gọn danh sách.")
+    else:
+        st.caption(("Thấy chữ chưa đúng? Nhấn biểu tượng bút để nghe lại và sửa đoạn đó; bản tóm tắt sẽ được cập nhật "
+                    "theo nội dung đã sửa.") if co_am_thanh else
+                   "Thấy chữ chưa đúng? Nhấn biểu tượng bút để sửa đoạn đó; bản tóm tắt sẽ được cập nhật theo nội dung "
+                   "đã sửa.")
 
     def khoi_luot(l, co_gio):
         noi_dung = e(l["text"])
@@ -639,11 +754,21 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
                 f'{e(ten_nguoi(kq, l["nguoi"]))}</span>{noi_dung}</div></div>')
 
     if co_nut:
+        dang_sua = st.session_state.get("dang_sua_luot")
         for i, l in hien:
-            a, b = st.columns([1, 9], gap="small")
+            a, b, c = st.columns([1.1, 0.4, 8.5], gap="small")
             with a:
-                nut_nghe(l["start"], f"luot_{i}")
-            b.markdown(khoi_luot(l, False), unsafe_allow_html=True)
+                if co_am_thanh:
+                    nut_nghe(l["start"], f"luot_{i}")
+                else:
+                    st.markdown(f'<span class="luc-tinh so-gio">{gio(l["start"])}</span>', unsafe_allow_html=True)
+            b.button("", key=f"sua_luot_{i}", type="tertiary", icon=":material/edit:", help="Chỉnh sửa đoạn này",
+                     on_click=mo_sua_luot, args=(i, l["start"]))
+            with c:
+                if dang_sua == i:
+                    hien_o_sua_luot(kq, cac_cau, l, i)
+                else:
+                    st.markdown(khoi_luot(l, False), unsafe_allow_html=True)
     else:
         st.markdown("".join(khoi_luot(l, True) for _, l in hien), unsafe_allow_html=True)
 
@@ -675,7 +800,11 @@ def luu_ten_nguoi(kq, cac_nhan):
 
 
 def hien_ket_qua(kq):
-    cac_cau = json.loads(Path(kq["transcript"]).read_text(encoding="utf-8"))
+    if st.session_state.get("thong_bao"):
+        st.toast(st.session_state.pop("thong_bao"))
+    # Hội thoại đã sửa nhưng chưa cập nhật bản tóm tắt: vẫn hiện chữ đã sửa
+    tep_sua = tep_hoi_thoai_sua(kq)
+    cac_cau = json.loads((tep_sua if tep_sua.exists() else Path(kq["transcript"])).read_text(encoding="utf-8"))
     nhan = nhan_hien_thi(cac_cau)
     mau = bang_mau(nhan)
     ban_sua = doc_ban_sua(kq)
@@ -722,13 +851,15 @@ def hien_ket_qua(kq):
                                          value=max(1, int(so_nguoi)), step=1, key="so_nguoi_tach_lai")
                 bam = c2.button("Nhận diện lại", key="nut_tach_lai")
                 st.caption(f"Chỉ dùng khi số người nói chưa đúng. Hệ thống phân chia lại câu cho từng người mà không "
-                           f"cần chuyển giọng nói lại, mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}.")
+                           f"cần chuyển giọng nói lại, mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}."
+                           + (" Lưu ý: các chỉnh sửa hội thoại sẽ không được giữ lại." if tep_sua.exists() else ""))
                 if bam:
                     moi = chay_co_tien_do(am_thanh, int(so_moi), chi_tach_lai=True,
                                           uoc_tinh=do_dai * HE_SO_TACH_BIET_SO_NGUOI, do_dai=do_dai)
                     if moi is not None:
                         moi["am_thanh"] = am_thanh
                         ghi_ban_sua(moi, ten_nguoi=None)   # chia lại thì Người A, B... đã đổi, tên cũ không còn đúng
+                        bo_hoi_thoai_sua(moi)
                         for n in mau:
                             st.session_state.pop(khoa_ten(kq, n), None)
                         st.session_state["ket_qua"] = moi
@@ -737,6 +868,7 @@ def hien_ket_qua(kq):
     # key: bấm nút nghe trong tab Lời thoại thì trang chạy lại nhưng vẫn ở tab đó
     tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Hội thoại", "Tải xuống"], key="tab_ket_qua")
     with tab1:
+        hien_thanh_sua_hoi_thoai(kq, cac_cau, o_tab_tom_tat=True)
         hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
     with tab2:
         hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai)
@@ -805,6 +937,12 @@ def main():
                         disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:
+        tep_sua = THU_MUC_HOI_THOAI_SUA / f"{Path(duong_dan).stem}.json"
+        if Path(duong_dan).suffix.lower() == ".json":
+            if tep_sua.exists():
+                duong_dan = tep_sua
+        else:
+            tep_sua.unlink(missing_ok=True)   # xử lý lại từ âm thanh: hội thoại mới, bỏ chỉnh sửa cũ
         kq = chay_co_tien_do(duong_dan, int(so_nguoi), uoc_tinh=uoc_tinh, do_dai=giay)
         if kq is not None:
             kq["am_thanh"] = duong_dan if Path(duong_dan).suffix.lower() in DUOI_AM_THANH \
