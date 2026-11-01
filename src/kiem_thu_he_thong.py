@@ -86,9 +86,14 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
     at.sidebar.button[0].click().run()
     if at.exception:
         return f"chạy trên giao diện lỗi: {at.exception}"
-    so = {m.label: m.value for m in at.metric}
-    if so.get("Số người nói") != "2":
-        return f"số người nói hiện sai: {so}"
+    trang = "".join(str(m.value) for m in at.markdown)
+    if 'data-so-nguoi="2"' not in trang:
+        return "số người nói hiện sai (phải là 2)"
+    for muc in ("Nội dung chính", "Việc cần làm", "Quyết định", "Cuộc họp tiếp theo"):
+        if muc not in trang:
+            return f"biên bản thiếu mục {muc}"
+    if "Người B" not in trang:
+        return "lời thoại thiếu tên người nói"
 
 
 @ca
