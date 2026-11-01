@@ -134,6 +134,8 @@ chọn Send to → Desktop (create shortcut). Trình duyệt tự mở `http://l
 - Tab Hội thoại: nhấn biểu tượng bút cạnh một đoạn để nghe lại và sửa chữ nhận dạng sai, rồi nhấn "Cập nhật bản
   tóm tắt" để tạo lại bản tóm tắt từ nội dung đã sửa (vài giây). Bản sửa lưu riêng trong `data/tam/hoi_thoai_sua/`,
   bản gốc trong `data/transcripts/` giữ nguyên, khôi phục được. Nhận diện lại người nói sẽ bỏ các chỉnh sửa này.
+- Tab Tóm tắt: nút "Xem nguyên văn" dưới mỗi công việc, quyết định mở đúng đoạn hội thoại gốc ngay tại chỗ (kèm phát
+  lại) để sửa chữ nghe sai mà không phải đọc cả hội thoại.
 - Bật "Sửa bản tóm tắt" để sửa nội dung, thêm hoặc xoá công việc, quyết định trước khi tải xuống. Bản sửa và tên người
   nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản gốc vẫn giữ nguyên, khôi phục được.
 - Trong lúc xử lý, giao diện hiện các giai đoạn, thời gian còn lại (ước tính lại theo tốc độ thực tế của máy) và

@@ -181,6 +181,38 @@ def giao_dien_sua_hoi_thoai_roi_cap_nhat_tom_tat():
 
 
 @ca
+def giao_dien_xem_va_sua_nguyen_van_tu_tab_tom_tat():
+    """Nút Xem nguyên văn dưới công việc: mở đúng đoạn gốc, sửa, lưu thành bản hội thoại đã sửa."""
+    try:
+        import streamlit.testing.v1  # noqa: F401
+    except ImportError:
+        return None
+    tep_sua = CAC_TEP_TAM[-2]
+    tep_sua.unlink(missing_ok=True)
+    CAC_TEP_TAM[-1].unlink(missing_ok=True)
+    at = mo_ket_qua_tam()
+    nut = [b for b in at.button if b.key and b.key.startswith("nv_viec_")]
+    if not nut:
+        return "không có nút Xem nguyên văn dưới công việc"
+    nut[0].click().run()
+    o = [t for t in at.text_area if t.key and t.key.startswith("cau_tt_viec_")]
+    if not o:
+        return "không mở được đoạn nguyên văn"
+    if "Lan" not in o[0].value:
+        return f"mở sai đoạn nguyên văn: {o[0].value}"
+    o[0].set_value("Bạn Lan làm phần giao diện, hạn chót là thứ bảy.")
+    next(b for b in at.button if b.label == "Lưu").click().run()
+    if at.exception:
+        return f"lưu lỗi: {at.exception}"
+    if "thứ bảy" not in (tep_sua.read_text(encoding="utf-8") if tep_sua.exists() else ""):
+        return "không lưu được nguyên văn đã sửa"
+    if "thứ sáu" not in CAC_TEP_TAM[0].read_text(encoding="utf-8"):
+        return "bản gốc bị thay đổi"
+    tep_sua.unlink(missing_ok=True)
+    CAC_TEP_TAM[-1].unlink(missing_ok=True)
+
+
+@ca
 def cac_ham_nho_cua_giao_dien():
     import tempfile
     import giao_dien as gd

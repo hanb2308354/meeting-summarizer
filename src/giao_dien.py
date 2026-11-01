@@ -147,7 +147,10 @@ div[data-testid="stElementContainer"]:has([data-testid="stAudio"]) {
 [class*="st-key-nghe_"] button { color: var(--muc); padding: 0 .2rem; min-height: 1.6rem;
   font-variant-numeric: tabular-nums; }
 [class*="st-key-nghe_"] button p { font-size: .85rem; }
-.viec-don { padding: .1rem 0 .7rem; border-bottom: 1px solid var(--vien); }
+.viec-don { padding: .1rem 0 .2rem; }
+[class*="st-key-nv_"] button { color: var(--phu); padding: 0; min-height: 1.4rem; margin: -.2rem 0 .5rem; }
+[class*="st-key-nv_"] button p { font-size: .8rem; }
+[class*="st-key-nv_"] button:hover { color: var(--muc); }
 .viec-don .ten { font-weight: 500; line-height: 1.45; display: block; margin-bottom: .3rem; }
 .viec-don .phu { display: flex; flex-wrap: wrap; gap: .3rem .5rem; font-size: .85rem; }
 .quyet-don { padding-left: 1rem; border-left: 3px solid var(--muc); line-height: 1.55; margin: .15rem 0 .6rem; }
@@ -346,8 +349,28 @@ def nut_nghe(giay, khoa):
 
 def mo_sua_luot(i, giay):
     st.session_state["dang_sua_luot"] = i
+    st.session_state.pop("nguyen_van_mo", None)   # chỉ mở một ô sửa một lúc (tránh trùng khoá ô nhập)
     if st.session_state.get("co_am_thanh"):
         nghe_tu(giay)
+
+
+def mo_nguyen_van(muc, giay):
+    """Bấm 'Xem nguyên văn' cạnh một công việc / quyết định: mở (hoặc đóng) đoạn gốc ngay bên dưới và phát lại."""
+    if st.session_state.get("nguyen_van_mo") == muc:
+        st.session_state.pop("nguyen_van_mo", None)
+        return
+    st.session_state["nguyen_van_mo"] = muc
+    st.session_state.pop("dang_sua_luot", None)
+    if st.session_state.get("co_am_thanh") and giay is not None:
+        nghe_tu(giay)
+
+
+def tim_luot(luot, giay):
+    """Chỉ số đoạn hội thoại chứa mốc giay (không có thì đoạn bắt đầu gần nhất)."""
+    for j, l in enumerate(luot):
+        if l["start"] <= giay <= l["end"]:
+            return j
+    return min(range(len(luot)), key=lambda j: abs(luot[j]["start"] - giay)) if luot else None
 
 
 def gop_luot(cac_cau, nhan):
@@ -585,7 +608,25 @@ def form_sua_bien_ban(kq, ket_qua):
         st.rerun()
 
 
-def hien_bien_ban(kq, ket_qua, da_sua):
+def nut_nguyen_van(kq, cac_cau, luot, muc, giay):
+    """Nút 'Xem nguyên văn' dưới một công việc / quyết định; khi mở, hiện ô sửa đoạn gốc ngay tại chỗ."""
+    if giay is None or not luot:
+        return
+    dang_mo = st.session_state.get("nguyen_van_mo") == muc
+    st.button("Ẩn nguyên văn" if dang_mo else "Xem nguyên văn", key=f"nv_{muc}", type="tertiary",
+              icon=":material/expand_less:" if dang_mo else ":material/subject:",
+              help="Xem và sửa đoạn hội thoại gốc mà ý này được tạo ra từ đó",
+              on_click=mo_nguyen_van, args=(muc, giay))
+    if dang_mo:
+        j = tim_luot(luot, giay)
+        l = luot[j]
+        hien_o_sua_luot(kq, cac_cau, l, j, tien_to=f"tt_{muc}_",
+                        loi_dan=f"Nguyên văn: {ten_nguoi(kq, l['nguoi'])}, {gio(l['start'])}. Nếu hệ thống nghe sai "
+                                f"chữ, sửa rồi nhấn Lưu, sau đó Cập nhật bản tóm tắt.")
+
+
+def hien_bien_ban(kq, ket_qua, da_sua, cac_cau=None, nhan=None):
+    luot = gop_luot(cac_cau, nhan) if cac_cau and nhan else []
     if st.session_state.pop("tat_sua", False):
         st.session_state["sua_bien_ban_mo"] = False
     c1, c2, c3 = st.columns([3, 2, 1.3], vertical_alignment="center")
@@ -617,13 +658,17 @@ def hien_bien_ban(kq, ket_qua, da_sua):
             with a:
                 if q.get("start") is not None:
                     nut_nghe(q["start"], f"quyet_{i}")
-            b.markdown(f'<div class="quyet-don">{e(q.get("text", ""))}</div>', unsafe_allow_html=True)
+            with b:
+                st.markdown(f'<div class="quyet-don">{e(q.get("text", ""))}</div>', unsafe_allow_html=True)
+                nut_nguyen_van(kq, cac_cau, luot, f"quyet_{i}", q.get("start"))
 
     with phai:
         viec = ket_qua.get("tasks") or []
         st.markdown(f'<div class="muc">Phân công công việc<small>{len(viec)}</small></div>', unsafe_allow_html=True)
-        if viec and st.session_state.get("co_am_thanh"):
-            st.markdown('<p class="goi-y">Nhấn vào mốc thời gian để nghe lại đoạn được nhắc đến.</p>',
+        if viec:
+            st.markdown('<p class="goi-y">' + ("Ý nào đáng ngờ: nhấn mốc thời gian để nghe lại, hoặc Xem nguyên văn "
+                        "để sửa chữ hệ thống nghe sai." if st.session_state.get("co_am_thanh") else
+                        "Ý nào đáng ngờ: nhấn Xem nguyên văn để đối chiếu và sửa chữ hệ thống nghe sai.") + '</p>',
                         unsafe_allow_html=True)
         elif not viec:
             st.markdown('<p class="rong">Không có công việc nào được phân công.</p>', unsafe_allow_html=True)
@@ -633,11 +678,13 @@ def hien_bien_ban(kq, ket_qua, da_sua):
                 if v.get("start") is not None:
                     nut_nghe(v["start"], f"viec_{i}")
             ai, han = v.get("owner"), v.get("deadline")
-            b.markdown(
-                f'<div class="viec-don"><span class="ten">{e(v.get("task", ""))}</span><span class="phu">'
-                + (f'<span class="the">{e(ai)}</span>' if ai else '<span class="the chua-ro">Chưa xác định người phụ trách</span>')
-                + (f'<span class="the">Thời hạn: {e(han)}</span>' if han else '<span class="the chua-ro">Chưa có thời hạn</span>')
-                + '</span></div>', unsafe_allow_html=True)
+            with b:
+                st.markdown(
+                    f'<div class="viec-don"><span class="ten">{e(v.get("task", ""))}</span><span class="phu">'
+                    + (f'<span class="the">{e(ai)}</span>' if ai else '<span class="the chua-ro">Chưa xác định người phụ trách</span>')
+                    + (f'<span class="the">Thời hạn: {e(han)}</span>' if han else '<span class="the chua-ro">Chưa có thời hạn</span>')
+                    + '</span></div>', unsafe_allow_html=True)
+                nut_nguyen_van(kq, cac_cau, luot, f"viec_{i}", v.get("start"))
 
         hop = ket_qua.get("next_meeting") or {}
         st.markdown('<div class="muc">Cuộc họp tiếp theo</div>' + (
@@ -691,15 +738,16 @@ def hien_thanh_sua_hoi_thoai(kq, cac_cau, o_tab_tom_tat=False):
             st.rerun()
 
 
-def hien_o_sua_luot(kq, cac_cau, l, i):
-    """Ô sửa các câu của một đoạn; lưu là ghi ngay bản hội thoại đã sửa."""
-    with st.form(f"form_sua_luot_{i}", border=True):
-        st.caption(f"{ten_nguoi(kq, l['nguoi'])}, {gio(l['start'])}. Nghe lại đoạn này trên trình phát, sửa chữ "
-                   f"chưa đúng rồi nhấn Lưu.")
-        moi = {k: st.text_area(f"Câu {so + 1}", chu(cac_cau[k]), key=f"cau_{k}", height=68,
+def hien_o_sua_luot(kq, cac_cau, l, i, tien_to="", loi_dan=""):
+    """Ô sửa các câu của một đoạn; lưu là ghi ngay bản hội thoại đã sửa.
+    tien_to: phân biệt khoá khi ô sửa mở từ tab Tóm tắt (Xem nguyên văn) hay tab Hội thoại."""
+    with st.form(f"form_sua_luot_{tien_to}{i}", border=True):
+        st.caption(loi_dan or f"{ten_nguoi(kq, l['nguoi'])}, {gio(l['start'])}. Nghe lại đoạn này trên trình phát, "
+                              f"sửa chữ chưa đúng rồi nhấn Lưu.")
+        moi = {k: st.text_area(f"Câu {so + 1}", chu(cac_cau[k]), key=f"cau_{tien_to}{k}", height=110 if tien_to else 68,
                                label_visibility="collapsed" if len(l["cau"]) == 1 else "visible")
                for so, k in enumerate(l["cau"])}
-        a, b, _ = st.columns([1, 1, 4])
+        a, b, _ = st.columns([1, 1, 0.01] if tien_to else [1, 1, 4])   # ô hẹp (cột phải tab Tóm tắt): nút chia đôi
         luu = a.form_submit_button("Lưu", type="primary", width="stretch")
         huy = b.form_submit_button("Huỷ", width="stretch")
     if luu:
@@ -707,11 +755,13 @@ def hien_o_sua_luot(kq, cac_cau, l, i):
         if doi:
             ghi_hoi_thoai_sua(kq, cac_cau, doi)
             ghi_ban_sua(kq, hoi_thoai_chua_cap_nhat=True)
-            st.session_state["thong_bao"] = "Đã lưu chỉnh sửa hội thoại."
+            st.session_state["thong_bao"] = "Đã lưu nguyên văn đã sửa. Nhấn Cập nhật bản tóm tắt để áp dụng."
         st.session_state.pop("dang_sua_luot", None)
+        st.session_state.pop("nguyen_van_mo", None)
         st.rerun()
     if huy:
         st.session_state.pop("dang_sua_luot", None)
+        st.session_state.pop("nguyen_van_mo", None)
         st.rerun()
 
 
@@ -868,7 +918,7 @@ def hien_ket_qua(kq):
     tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Hội thoại", "Tải xuống"], key="tab_ket_qua")
     with tab1:
         hien_thanh_sua_hoi_thoai(kq, cac_cau, o_tab_tom_tat=True)
-        hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
+        hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")), cac_cau, nhan)
     with tab2:
         hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai)
         hien_loi_thoai(kq, cac_cau, nhan, mau)
