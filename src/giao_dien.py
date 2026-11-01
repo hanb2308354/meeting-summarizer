@@ -595,7 +595,7 @@ def hien_bien_ban(kq, ket_qua, da_sua):
         if c2.button("Khôi phục bản gốc", key="khoi_phuc", type="tertiary", icon=":material/undo:"):
             ghi_ban_sua(kq, bien_ban=None)
             st.rerun()
-    dang_sua = c3.toggle("Chỉnh sửa", key="sua_bien_ban_mo")
+    dang_sua = c3.toggle("Sửa bản tóm tắt", key="sua_bien_ban_mo")
     if dang_sua:
         form_sua_bien_ban(kq, ket_qua)
         return
@@ -738,10 +738,9 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
     elif not co_nut:
         st.caption("Để nghe lại hoặc chỉnh sửa một đoạn, tìm theo từ khoá hoặc lọc theo người nói để thu gọn danh sách.")
     else:
-        st.caption(("Thấy chữ chưa đúng? Nhấn biểu tượng bút để nghe lại và sửa đoạn đó; bản tóm tắt sẽ được cập nhật "
-                    "theo nội dung đã sửa.") if co_am_thanh else
-                   "Thấy chữ chưa đúng? Nhấn biểu tượng bút để sửa đoạn đó; bản tóm tắt sẽ được cập nhật theo nội dung "
-                   "đã sửa.")
+        st.caption("Đây là nguyên văn hệ thống nhận dạng được từ bản ghi âm. Thấy chữ chưa đúng? Nhấn biểu tượng bút "
+                   + ("để nghe lại và sửa nguyên văn đoạn đó" if co_am_thanh else "để sửa nguyên văn đoạn đó")
+                   + ", rồi cập nhật để bản tóm tắt được tạo lại từ nội dung đã sửa.")
 
     def khoi_luot(l, co_gio):
         noi_dung = e(l["text"])
@@ -762,7 +761,7 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
                     nut_nghe(l["start"], f"luot_{i}")
                 else:
                     st.markdown(f'<span class="luc-tinh so-gio">{gio(l["start"])}</span>', unsafe_allow_html=True)
-            b.button("", key=f"sua_luot_{i}", type="tertiary", icon=":material/edit:", help="Chỉnh sửa đoạn này",
+            b.button("", key=f"sua_luot_{i}", type="tertiary", icon=":material/edit:", help="Sửa nguyên văn đoạn này",
                      on_click=mo_sua_luot, args=(i, l["start"]))
             with c:
                 if dang_sua == i:

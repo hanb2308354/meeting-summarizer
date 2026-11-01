@@ -127,7 +127,7 @@ def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
     next(o for o in at.text_input if o.label == "Người nói B").set_value("Lan").run()
     if '"B": "Lan"' not in (tep_sua.read_text(encoding="utf-8") if tep_sua.exists() else ""):
         return "tên người nói không được lưu ra file"
-    next(t for t in at.toggle if t.label == "Chỉnh sửa").set_value(True).run()
+    next(t for t in at.toggle if t.label == "Sửa bản tóm tắt").set_value(True).run()
     next(t for t in at.text_area if t.label == "Nội dung chính").set_value("Tóm tắt sửa tay.")
     next(b for b in at.button if b.label == "Lưu thay đổi").click().run()
     if at.exception:
