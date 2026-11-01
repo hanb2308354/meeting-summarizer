@@ -346,20 +346,24 @@ tách người nói bằng pyannote community-1, mặc định để máy tự �
 | Lỗi nghe, họp thật mới `hop_that_03` (14,1 phút, 12 người, họp trực tuyến; chưa dùng để chỉnh) | **10,8%** |
 | Tách người nói, máy tự đoán số người (Fb x0,5), 3 họp thật | **98,9% / 96,9% / 96,6%** chữ gán đúng người |
 | Tách người nói, 9 hội thoại ghép từ ViMD | DER **7,4%**, đoán đúng số người 8/9 khi không nhập |
-| Thời gian cả hệ thống (laptop 2 nhân, họp thật 5,4 phút) | 1.108 giây = **3,4 lần độ dài** (nghe 2,5 lần, tách người 0,9 lần) |
+| Thời gian cả hệ thống (laptop 2 nhân, 3 họp thật 5–20 phút, máy tự đoán số người) | **khoảng 5 lần độ dài** (nghe 2,5–3,2 lần, tách người 1,8–2,3 lần) |
 | Chạy không cần mạng | Đạt (mô hình tải từ bản đã lưu trên máy) |
 
 Các cách đã thử trên họp thật mà **không** giữ (đều tệ hơn 27,6%): chuẩn hóa âm lượng từng lượt (30,7%), VAD nhạy hơn
 (28,7%), cắt lượt theo người nói (33,2%), tách lượt ở khoảng ngừng 0,5 giây (34,3%), tắt tiền xử lý âm thanh (34,2%),
 giảm tạp âm (30,8%), beam 3 / 2 / 1 để chạy nhanh hơn (29,2% / 30,8% / 32,5%; chỉ nhanh hơn khoảng 1,2 lần).
-Kết luận: phần lỗi còn lại trên họp thật nằm ở chất lượng ghi âm (người ngồi xa micro), không ở cách xử lý: họp trực
-tuyến (mỗi người một micro) chỉ sai 10,8%, họp trong phòng thu bằng một micro sai 27–30%.
+Kết luận: phần lỗi còn lại trên họp thật nằm ở chất lượng lời nói đầu vào, không ở cách xử lý: họp trực tuyến (mỗi
+người một micro, người nói phát âm rõ) chỉ sai 10,8%; họp trong phòng thu một micro, có người ngồi xa, nói nhỏ, nói
+luyến sai 27–30%, đúng những chỗ người chép lời cũng phải nghe lại nhiều lần. Hai yếu tố (cách thu âm, cách nói)
+trùng nhau trên các bản ghi hiện có nên chưa tách được phần của từng yếu tố.
 
 Tách người nói khi không biết số người: Fb gốc của mô hình làm máy đếm thiếu (hop_that 6 -> 4 người, 82,4%). Hệ số
 Fb x0,5 chọn trên hop_that (98,9%) rồi xác nhận trên 2 họp thật mới theo luật định trước (92,6% -> 96,9%, 90,4% ->
-96,6%) nên thành mặc định. Ép đúng số người lại kém hơn trên 2 họp mới (61,8%, 81,0%: khi có người chỉ nói một hai
-câu, ép số người làm máy tách đôi người nói nhiều), nên giao diện để máy tự đoán, ô số người chỉ ở mục nâng cao;
-đoán sai thì dùng "Tách lại người nói".
+96,6%) nên thành mặc định; trung bình 3 họp thật 97,5%, họp 12 người tìm ra 11 người (người sót chỉ nói một câu).
+Ép đúng số người lại kém hơn trên 2 họp mới (61,8%, 81,0%; trung bình 80,5%). Đã đo tách nguyên nhân: đổi bước trượt
+không thay đổi gì (80,5% cả hai), nên nguyên nhân là ép số người khi có người chỉ nói một hai câu (máy tách đôi người
+nói nhiều cho đủ số). Vì vậy giao diện để máy tự đoán, ô số người chỉ ở mục nâng cao; đoán sai thì dùng "Tách lại
+người nói".
 
 ## Văn bản sạch: src/tien_xu_ly (Hân)
 

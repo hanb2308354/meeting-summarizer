@@ -30,8 +30,8 @@ MAU_NGUOI = ["#2563eb", "#dc2626", "#059669", "#d97706", "#7c3aed", "#db2777", "
 # Ước tính thời gian chạy (lần độ dài file), đo trên laptop 2 nhân của nhóm khi máy không chạy việc khác
 # (27/10, họp thật 5,4 phút, cả hệ thống 1.108 giây): nghe 2,5 lần; tách người nói 1,8 lần, còn 0,9 lần khi
 # nhập số người (bước riêng đã qua phép kiểm trên 9 hội thoại).
-HE_SO_NGHE = 2.5
-HE_SO_TACH = 1.8
+HE_SO_NGHE = 2.9   # 01/11, 3 họp thật 5-20 phút: 2,5 / 3,2 / 2,9
+HE_SO_TACH = 2.3   # 01/11, máy tự đoán số người trên họp 14-20 phút: 2,26 / 2,27
 HE_SO_TACH_BIET_SO_NGUOI = 0.9
 TEN_BUOC = {
     "nghe": "Nghe và chép lời",
