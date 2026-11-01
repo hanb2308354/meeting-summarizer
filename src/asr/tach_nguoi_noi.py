@@ -35,10 +35,10 @@ DAO_TOI_DA_SO_TU = 2           # làm mượt: cụm lạc người tối đa 2 
 DAO_TOI_DA_GIAY = 0.6          # ...và ngắn hơn 0,6 giây
 
 # Khi KHÔNG biết số người, nhân tham số Fb của bước gom giọng VBx với hệ số này. Fb mặc định (0,8) làm máy đếm
-# thiếu trên họp thật (6 người -> 4, 82,4% chữ đúng người); Fb x0,5: 6 người, 98,9%, hội thoại giả DER không đổi
-# (6,4%) - đo 28/10 trên họp thật đã dùng để chỉnh, nên CHƯA đổi mặc định: chờ xác nhận trên họp thật mới
-# (danh_gia_tach_nguoi.py xac_nhan_fb). 1.0 = như mô hình gốc.
-HE_SO_FB_KHI_TU_DOAN = 1.0
+# thiếu. Chọn x0,5 trên hop_that (28/10: 82,4% -> 98,9% chữ đúng người, hội thoại giả DER không đổi 6,4%), rồi
+# XÁC NHẬN trên 2 họp thật mới chưa dùng để chỉnh (01/11, luật định trước): hop_that_02 92,6% -> 96,9%, hop_that_03
+# 90,4% -> 96,6% (trung bình 91,5% -> 96,8%) -> đổi mặc định. Biết số người thì luôn dùng Fb gốc.
+HE_SO_FB_KHI_TU_DOAN = 0.5
 
 # Thông số tốc độ đã chọn cho RIÊNG máy này (do `danh_gia_tach_nguoi.py toc_do` đo rồi ghi ra).
 # Tốc độ phụ thuộc máy nên không ghi cứng trong code; không có file thì dùng mặc định của pyannote.

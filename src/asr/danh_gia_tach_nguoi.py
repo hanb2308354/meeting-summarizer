@@ -428,6 +428,46 @@ def xac_nhan_fb(cac_bo, so_luong=None):
                    else "KHÔNG ĐẠT: giữ Fb gốc; khi không biết số người dùng 'Tách lại người nói'"))
 
 
+# Đo 01/11 trên họp thật mới: NHẬP ĐÚNG số người lại kém hơn để máy tự đoán (hop_that_02 61,8%, hop_that_03 81,0%
+# so với 96,9% / 96,6%), có thể do ép số người khi có người chỉ nói một hai câu (máy tách đôi người nói nhiều), hoặc
+# do bước trượt 0,2 dùng riêng khi nhập số người. Phép đo này tách hai nguyên nhân. Luật (định trước, 01/11):
+#   - nhập đúng (bước tốt hơn) không hơn tự đoán >= 1 điểm trung bình -> giao diện khuyên để máy tự đoán (đã làm);
+#   - nhập đúng với bước 0,1 hơn bước 0,2 >= 2 điểm trung bình -> bỏ bước riêng 0,2 (xóa khỏi thông số máy).
+def so_sanh_nhap_so_nguoi(cac_bo, so_luong=None):
+    pipeline = tnn.nap_mo_hinh(tnn.MO_HINH_MAC_DINH, so_luong)
+    buoc_rieng = getattr(pipeline, "_buoc_biet_so_nguoi", None)
+    tong = defaultdict(list)
+    print(f"\n=== Tự đoán (Fb x{tnn.HE_SO_FB_KHI_TU_DOAN:g}) so với nhập đúng số người (bước {buoc_rieng} / bước thường) ===")
+    for ten_bo in cac_bo:
+        nhan = json.loads((THU_MUC_BO / ten_bo / "nhan.json").read_text(encoding="utf-8"))[0]
+        k = len({l["nguoi"] for l in nhan["luot"]})
+        dem = Counter(l["nguoi"] for l in nhan["luot"])
+        cac_tu = tu_asr_hop_that(nhan, ten_bo, so_luong or asr.SO_LUONG_CPU)
+        song = asr.doc_am_thanh(THU_MUC_BO / ten_bo / nhan["tep"])
+        dong = []
+        for ten, tham_so, buoc in (("tự đoán", {}, buoc_rieng), ("nhập đúng, bước riêng", {"so_nguoi": k}, buoc_rieng),
+                                   ("nhập đúng, bước thường", {"so_nguoi": k}, None)):
+            pipeline._buoc_biet_so_nguoi = buoc
+            bd = time.time()
+            r = cham_nguoi_theo_chu(nhan["luot"], asr.tach_cau(asr.gan_nguoi_vao_tu(cac_tu, tnn.tach(song, pipeline,
+                                                                                                    **tham_so))))
+            tong[ten].append(r["ty_le"])
+            dong.append(f"{ten} {r['ty_le']:.1%} ({len(r['may'])} người, {time.time() - bd:.0f} giây)")
+        it_noi = sum(1 for n, so in dem.items() if so <= 1)
+        print(f"  {ten_bo} ({k} người, {it_noi} người chỉ nói 1 lượt): " + " | ".join(dong))
+    pipeline._buoc_biet_so_nguoi = buoc_rieng
+    tb = {ten: sum(v) / len(v) for ten, v in tong.items()}
+    print("Trung bình: " + " | ".join(f"{ten} {v:.1%}" for ten, v in tb.items()))
+    tot_nhat_nhap = max(tb["nhập đúng, bước riêng"], tb["nhập đúng, bước thường"])
+    print("-> " + ("Nhập đúng số người hơn tự đoán rõ: giao diện nên khuyên nhập" if tot_nhat_nhap - tb["tự đoán"] >= 0.01
+                   else "Tự đoán không kém nhập đúng: giao diện khuyên để máy tự đoán (giữ như hiện tại)"))
+    if tb["nhập đúng, bước thường"] - tb["nhập đúng, bước riêng"] >= 0.02:
+        tnn.doi_buoc_biet_so_nguoi(None, "bỏ: nhập đúng số người với bước thường tốt hơn trên họp thật (01/11)")
+        print("-> Bước riêng 0,2 làm kém đi khi nhập số người: đã bỏ khỏi thông số máy.")
+    else:
+        print("-> Giữ bước riêng khi nhập số người.")
+
+
 def cham_hoi_thoai(so_hoi_thoai=SO_HOI_THOAI, so_luong=None):
     from pyannote.metrics.diarization import DiarizationErrorRate
     ds = tao_hoi_thoai(so_hoi_thoai)
@@ -683,7 +723,7 @@ def so_toc_do_hop_that(ten_bo="hop_that", so_luong=None):
 
 def main():
     parser = argparse.ArgumentParser(description="Chấm phần tách người nói.")
-    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi", "tham_so_vbx", "xac_nhan_fb"])
+    parser.add_argument("viec", choices=["hoi_thoai_gia", "hop_that", "toc_do", "buoc_biet_so_nguoi", "goi_y_so_nguoi", "tham_so_vbx", "xac_nhan_fb", "so_sanh_nhap_so_nguoi"])
     parser.add_argument("--so-hoi-thoai", type=int, default=SO_HOI_THOAI)
     parser.add_argument("--ten-bo", default="hop_that", help="Tên bộ họp thật (mặc định hop_that)")
     parser.add_argument("--cac-bo", nargs="+", default=None, help="xac_nhan_fb: các bộ họp thật mới")
@@ -692,6 +732,8 @@ def main():
     args = parser.parse_args()
     if args.viec == "hoi_thoai_gia":
         cham_hoi_thoai(args.so_hoi_thoai, args.so_luong)
+    elif args.viec == "so_sanh_nhap_so_nguoi":
+        so_sanh_nhap_so_nguoi(args.cac_bo or ["hop_that", "hop_that_02", "hop_that_03"], args.so_luong)
     elif args.viec == "xac_nhan_fb":
         xac_nhan_fb(args.cac_bo or ["hop_that_02", "hop_that_03"], args.so_luong)
     elif args.viec == "tham_so_vbx":

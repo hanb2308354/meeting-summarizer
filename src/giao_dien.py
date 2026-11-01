@@ -255,13 +255,12 @@ def main():
 
         so_nguoi = 0
         if nguon != "Kết quả đã chạy trước":
-            so_nguoi = st.number_input("Số người có nói (nếu nhớ)", min_value=0, max_value=30, value=0, step=1,
-                                       help="Đếm người có lên tiếng trong file, không tính người chỉ ngồi nghe. "
-                                            "0 = máy tự đoán. Đoán sai thì sau khi chạy có thể tách lại "
-                                            "người nói với số đúng mà không phải chờ nghe lại.")
-            if not so_nguoi:
-                st.caption("Máy tự đoán số người: dễ gộp hai giọng giống nhau làm một "
-                           "(họp thật: 82% chữ đúng người; nhập đúng số người: 99%).")
+            st.caption("Máy tự đoán số người nói (đo trên 3 cuộc họp thật: 97–99% chữ gán đúng người).")
+            with st.expander("Nâng cao: ép đúng số người nói"):
+                so_nguoi = st.number_input("Số người có nói", min_value=0, max_value=30, value=0, step=1,
+                                           help="0 = để máy tự đoán (khuyên dùng). Chỉ nhập khi chắc chắn và mọi "
+                                                "người đều nói khá nhiều: người chỉ nói một hai câu thì ép số người "
+                                                "có thể làm máy tách đôi một người nói nhiều.")
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
