@@ -78,11 +78,12 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
     at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
     if at.exception:
         return f"mở trang lỗi: {at.exception}"
-    at.sidebar.radio[0].set_value("Kết quả đã chạy trước").run()
+    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã làm").run()
     chon = at.sidebar.selectbox[0]
-    if TEN_TAM not in [Path(str(o)).stem for o in chon.options]:
+    ten_hien = TEN_TAM.replace("_", " ")   # giao diện hiện tên cuộc họp không có dấu gạch dưới
+    if ten_hien not in chon.options:
         return f"không thấy bản chép lời tạm trong danh sách: {chon.options}"
-    chon.set_value(next(o for o in chon.options if Path(str(o)).stem == TEN_TAM))
+    chon.set_value(next(p for p in THU_MUC_GOC.joinpath("data", "transcripts").glob("*.json") if p.stem == TEN_TAM))
     at.sidebar.button[0].click().run()
     if at.exception:
         return f"chạy trên giao diện lỗi: {at.exception}"
