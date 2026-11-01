@@ -29,7 +29,8 @@ MAU = [
 CAC_TEP_TAM = [THU_MUC_GOC / "data" / "transcripts" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "data" / "processed" / f"{TEN_TAM}.json",
                THU_MUC_GOC / "outputs" / f"{TEN_TAM}.json",
-               THU_MUC_GOC / "outputs" / f"{TEN_TAM}.md"]
+               THU_MUC_GOC / "outputs" / f"{TEN_TAM}.md",
+               THU_MUC_GOC / "data" / "tam" / "ban_sua" / f"{TEN_TAM}.json"]
 CAC_CA = []
 
 
@@ -95,6 +96,75 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
             return f"biên bản thiếu mục {muc}"
     if "Người B" not in trang:
         return "lời thoại thiếu tên người nói"
+
+
+def mo_ket_qua_tam():
+    """Mở giao diện, chọn bản chép lời tạm, bấm Mở biên bản. Trả AppTest đã có kết quả."""
+    from streamlit.testing.v1 import AppTest
+    tep = CAC_TEP_TAM[0]
+    if not tep.exists():
+        tep.write_text(json.dumps(MAU, ensure_ascii=False), encoding="utf-8")
+    at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
+    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã làm").run()
+    at.sidebar.selectbox[0].set_value(tep.resolve() if tep.resolve() in at.sidebar.selectbox[0].options else tep).run()
+    at.sidebar.button[0].click().run()
+    return at
+
+
+@ca
+def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
+    """Đặt tên người nói và sửa biên bản: lưu ra file, mở lại trang vẫn còn, khôi phục được bản máy làm."""
+    try:
+        import streamlit.testing.v1  # noqa: F401
+    except ImportError:
+        return None
+    tep_sua = CAC_TEP_TAM[-1]
+    tep_sua.unlink(missing_ok=True)
+    at = mo_ket_qua_tam()
+    if at.exception:
+        return f"mở kết quả lỗi: {at.exception}"
+    next(o for o in at.text_input if o.label == "Người B").set_value("Lan").run()
+    if '"B": "Lan"' not in (tep_sua.read_text(encoding="utf-8") if tep_sua.exists() else ""):
+        return "tên người nói không được lưu ra file"
+    next(t for t in at.toggle if t.label == "Sửa biên bản").set_value(True).run()
+    next(t for t in at.text_area if t.label == "Nội dung chính").set_value("Tóm tắt sửa tay.")
+    next(b for b in at.button if b.label == "Lưu biên bản").click().run()
+    if at.exception:
+        return f"lưu biên bản lỗi: {at.exception}"
+    luu = json.loads(tep_sua.read_text(encoding="utf-8"))
+    if luu.get("bien_ban", {}).get("summary") != "Tóm tắt sửa tay." or luu.get("ten_nguoi", {}).get("B") != "Lan":
+        return f"file bản sửa sai: {luu}"
+    if len(luu["bien_ban"]["tasks"]) != 1 or luu["bien_ban"]["tasks"][0]["start"] is None:
+        return f"việc cần làm bị mất khi lưu: {luu['bien_ban']['tasks']}"
+
+    at = mo_ket_qua_tam()   # mở lại như phiên mới
+    trang = "".join(str(m.value) for m in at.markdown)
+    if "Tóm tắt sửa tay." not in trang or "Lan" not in trang:
+        return "mở lại trang không còn bản sửa hoặc tên người nói"
+    next(b for b in at.button if b.label == "Khôi phục bản máy làm").click().run()
+    if "Tóm tắt sửa tay." in "".join(str(m.value) for m in at.markdown):
+        return "khôi phục bản máy làm không được"
+
+
+@ca
+def cac_ham_nho_cua_giao_dien():
+    import tempfile
+    import giao_dien as gd
+    with tempfile.TemporaryDirectory() as tm:
+        tm = Path(tm)
+        a = gd.luu_tep_tai_len(tm, "hop.wav", b"aaa")
+        b = gd.luu_tep_tai_len(tm, "hop.wav", b"bbbb")   # trùng tên, khác nội dung
+        c = gd.luu_tep_tai_len(tm, "hop.wav", b"bbbb")   # tải lại đúng file đó
+        if (a.name, b.name, c.name) != ("hop.wav", "hop_2.wav", "hop_2.wav") or a.read_bytes() != b"aaa":
+            return f"tải lên trùng tên sai: {a.name}, {b.name}, {c.name}"
+    if [gd.doc_gio(x) for x in ("05:49", "1:05:49", "", "abc", "5")] != [349, 3949, None, None, None]:
+        return "đọc mốc thời gian sai"
+    goc = [{"x": 1}, {"x": 2}, {"x": 3}]
+    moi = gd.ap_thay_doi_bang(goc, {"edited_rows": {"0": {"x": 9}}, "deleted_rows": [1], "added_rows": [{"x": 4}]})
+    if moi != [{"x": 9}, {"x": 3}, {"x": 4}] or goc[0]["x"] != 1:
+        return f"áp thay đổi bảng sai: {moi}"
+    if gd.ap_ban_sua({"summary": "a", "tasks": [1]}, {"summary": "b"}) != {"summary": "b", "tasks": [1]}:
+        return "áp bản sửa sai"
 
 
 @ca

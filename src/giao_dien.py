@@ -26,6 +26,9 @@ import chay_he_thong as he_thong  # noqa: E402
 THU_MUC_GOC = he_thong.THU_MUC_GOC
 THU_MUC_AM_THANH = THU_MUC_GOC / "data" / "audio"
 THU_MUC_CHEP_LOI = THU_MUC_GOC / "data" / "transcripts"
+# Tên người nói và biên bản người dùng sửa tay, mỗi cuộc họp một file (giữ lại khi mở lại trang)
+THU_MUC_BAN_SUA = THU_MUC_GOC / "data" / "tam" / "ban_sua"
+SO_LUOT_CO_NUT_NGHE = 120   # lời thoại dài hơn thì không gắn nút nghe từng đoạn (trang chạy lại chậm)
 DUOI_AM_THANH = {".wav", ".mp3", ".m4a", ".aac", ".ogg", ".flac", ".mp4", ".webm"}
 # Màu từng người nói: 8 màu dễ phân biệt, chữ màu đều đọc rõ trên nền trắng (độ tương phản >= 4,5:1)
 MAU_NGUOI = ["#2459C7", "#C2410C", "#15803D", "#A21CAF", "#0E7490", "#A16207", "#BE123C", "#57534E"]
@@ -125,6 +128,19 @@ section[data-testid="stSidebar"] .uoc-tinh { color: var(--phu); font-size: .88re
 [data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0; }
 [data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Hoặc kéo thả vào đây, tối đa 1 GB"; font-size: .8rem; line-height: 1.4; }
 
+/* Trình phát âm thanh dính trên đầu khi cuộn, để bấm mốc thời gian là nghe ngay */
+div[data-testid="stElementContainer"]:has([data-testid="stAudio"]) {
+  position: sticky; top: 3.4rem; z-index: 20; background: #FCFCFD; padding: .4rem 0; }
+.st-key-sua_bien_ban_mo, .st-key-khoi_phuc { margin-top: .2rem; }
+[class*="st-key-nghe_"] button { color: var(--muc); padding: 0 .2rem; min-height: 1.6rem;
+  font-variant-numeric: tabular-nums; }
+[class*="st-key-nghe_"] button p { font-size: .85rem; }
+.viec-don { padding: .1rem 0 .7rem; border-bottom: 1px solid var(--vien); }
+.viec-don .ten { font-weight: 500; line-height: 1.45; display: block; margin-bottom: .3rem; }
+.viec-don .phu { display: flex; flex-wrap: wrap; gap: .3rem .5rem; font-size: .85rem; }
+.quyet-don { padding-left: 1rem; border-left: 3px solid var(--muc); line-height: 1.55; margin: .15rem 0 .6rem; }
+.da-sua { color: var(--phu); font-size: .88rem; }
+
 @media (max-width: 720px) {
   .block-container { padding-top: 3.2rem; }
   .cac-buoc { grid-template-columns: 1fr; }
@@ -207,6 +223,58 @@ def e(s):
     return html.escape(str(s))
 
 
+def tep_ban_sua(kq):
+    return THU_MUC_BAN_SUA / f"{Path(kq['transcript']).stem}.json"
+
+
+def doc_ban_sua(kq):
+    try:
+        return json.loads(tep_ban_sua(kq).read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def ghi_ban_sua(kq, **thay_doi):
+    """Ghi đè từng phần (ten_nguoi, bien_ban); giá trị None là xoá phần đó."""
+    du_lieu = doc_ban_sua(kq)
+    for k, v in thay_doi.items():
+        if v is None:
+            du_lieu.pop(k, None)
+        else:
+            du_lieu[k] = v
+    tep = tep_ban_sua(kq)
+    tep.parent.mkdir(parents=True, exist_ok=True)
+    tep.write_text(json.dumps(du_lieu, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def luu_tep_tai_len(thu_muc, ten, du_lieu):
+    """Lưu file tải lên. Trùng tên mà khác nội dung thì đặt tên mới (họp.mp3 -> họp_2.mp3), không ghi đè
+    file cũ; trùng cả nội dung thì dùng lại file đã có."""
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    goc = Path(ten).name
+    dich, i = thu_muc / goc, 2
+    while dich.exists():
+        if dich.stat().st_size == len(du_lieu) and dich.read_bytes() == bytes(du_lieu):
+            return dich
+        dich, i = thu_muc / f"{Path(goc).stem}_{i}{Path(goc).suffix}", i + 1
+    dich.write_bytes(du_lieu)
+    return dich
+
+
+def doc_gio(chu_gio):
+    """'05:49' hoặc '1:05:49' -> số giây; ô trống hoặc viết sai -> None."""
+    try:
+        so = [int(x) for x in str(chu_gio).strip().split(":")]
+    except ValueError:
+        return None
+    if not 2 <= len(so) <= 3:
+        return None
+    giay = 0
+    for x in so:
+        giay = giay * 60 + x
+    return giay
+
+
 def ten_cuoc_hop(duong_dan):
     return Path(duong_dan).stem.replace("_", " ")
 
@@ -218,6 +286,19 @@ def khoa_ten(kq, n):
 def ten_nguoi(kq, n):
     """Tên người dùng đặt cho người nói n (ô 'Đặt tên người nói'), chưa đặt thì 'Người A'."""
     return (st.session_state.get(khoa_ten(kq, n)) or "").strip() or f"Người {n}"
+
+
+def nghe_tu(giay):
+    giay = int(giay or 0)
+    # Bấm lại đúng mốc đang phát: lùi 1 giây để trình phát nhận là mốc mới và tua lại
+    st.session_state["nghe_tu"] = max(0, giay - 1) if st.session_state.get("nghe_tu") == giay else giay
+    st.session_state["tu_phat"] = True
+
+
+def nut_nghe(giay, khoa):
+    """Nút nhỏ ghi mốc thời gian; bấm là trình phát trên đầu trang chạy từ mốc đó."""
+    st.button(gio(giay), key=f"nghe_{khoa}", type="tertiary", icon=":material/play_arrow:",
+              help=f"Nghe từ {gio(giay)}", on_click=nghe_tu, args=(giay,), disabled=not st.session_state.get("co_am_thanh"))
 
 
 def gop_luot(cac_cau, nhan):
@@ -335,7 +416,84 @@ def hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai):
                 f'<div class="truc">{moc}</div><div class="chu-giai">{chu_giai}</div>', unsafe_allow_html=True)
 
 
-def hien_bien_ban(ket_qua):
+def ap_ban_sua(ket_qua, bien_ban):
+    """Biên bản đang hiện: bản người dùng sửa (nếu có) đè lên bản máy làm."""
+    if not bien_ban:
+        return ket_qua
+    return {**ket_qua, **{k: bien_ban[k] for k in ("summary", "decisions", "tasks", "next_meeting") if k in bien_ban}}
+
+
+def ap_thay_doi_bang(goc, thay_doi):
+    """Áp các thay đổi của st.data_editor (sửa, thêm, xoá dòng) lên danh sách dòng gốc."""
+    dong = [dict(d) for d in goc]
+    for i, cot in (thay_doi.get("edited_rows") or {}).items():
+        dong[int(i)].update(cot)
+    them = [dict(d) for d in thay_doi.get("added_rows") or []]
+    xoa = {int(i) for i in thay_doi.get("deleted_rows") or []}
+    return [d for i, d in enumerate(dong) if i not in xoa] + them
+
+
+def form_sua_bien_ban(kq, ket_qua):
+    viec_goc = [{"Việc": v.get("task") or "", "Người làm": v.get("owner") or "", "Hạn": v.get("deadline") or "",
+                 "Lúc": gio(v.get("start")) if v.get("start") is not None else ""}
+                for v in ket_qua.get("tasks") or []]
+    quyet_goc = [{"Quyết định": q.get("text") or "", "Lúc": gio(q.get("start")) if q.get("start") is not None else ""}
+                 for q in ket_qua.get("decisions") or []]
+    hop = ket_qua.get("next_meeting") or {}
+    cot_chu = st.column_config.TextColumn
+    with st.form("form_sua_bien_ban", border=False):
+        tom_tat = st.text_area("Nội dung chính", ket_qua.get("summary") or "", height=180)
+        st.markdown('<div class="muc">Việc cần làm</div>', unsafe_allow_html=True)
+        st.caption("Bấm vào ô để sửa. Thêm việc ở dòng trống cuối bảng. Xoá: chọn ô vuông đầu dòng rồi bấm "
+                   "thùng rác. Cột Lúc ghi phút:giây được nhắc tới, để trống cũng được.")
+        st.data_editor(viec_goc, key="sua_viec", num_rows="dynamic", width="stretch", column_config={
+            "Việc": cot_chu(width="large", required=True), "Người làm": cot_chu(), "Hạn": cot_chu(),
+            "Lúc": cot_chu(width="small")}, column_order=["Việc", "Người làm", "Hạn", "Lúc"])
+        st.markdown('<div class="muc">Quyết định</div>', unsafe_allow_html=True)
+        st.data_editor(quyet_goc, key="sua_quyet", num_rows="dynamic", width="stretch", column_config={
+            "Quyết định": cot_chu(width="large", required=True), "Lúc": cot_chu(width="small")},
+            column_order=["Quyết định", "Lúc"])
+        st.markdown('<div class="muc">Cuộc họp tiếp theo</div>', unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        thoi_gian = c1.text_input("Thời gian", hop.get("time") or "", placeholder="Ví dụ: 8 giờ tối thứ Tư")
+        dia_diem = c2.text_input("Địa điểm", hop.get("place") or "", placeholder="Ví dụ: Google Meet")
+        c1, c2, _ = st.columns([1, 1, 3])
+        luu = c1.form_submit_button("Lưu biên bản", type="primary", width="stretch")
+        huy = c2.form_submit_button("Huỷ", width="stretch")
+    if luu:
+        viec = [{"task": d["Việc"].strip(), "owner": (d.get("Người làm") or "").strip() or None,
+                 "deadline": (d.get("Hạn") or "").strip() or None, "start": doc_gio(d.get("Lúc"))}
+                for d in ap_thay_doi_bang(viec_goc, st.session_state.get("sua_viec") or {})
+                if (d.get("Việc") or "").strip()]
+        quyet = [{"text": d["Quyết định"].strip(), "start": doc_gio(d.get("Lúc"))}
+                 for d in ap_thay_doi_bang(quyet_goc, st.session_state.get("sua_quyet") or {})
+                 if (d.get("Quyết định") or "").strip()]
+        ghi_ban_sua(kq, bien_ban={"summary": tom_tat.strip(), "tasks": viec, "decisions": quyet,
+                                  "next_meeting": {"time": thoi_gian.strip() or None,
+                                                   "place": dia_diem.strip() or None}})
+        st.session_state["tat_sua"] = True
+        st.toast("Đã lưu biên bản.")
+        st.rerun()
+    if huy:
+        st.session_state["tat_sua"] = True
+        st.rerun()
+
+
+def hien_bien_ban(kq, ket_qua, da_sua):
+    if st.session_state.pop("tat_sua", False):
+        st.session_state["sua_bien_ban_mo"] = False
+    c1, c2, c3 = st.columns([3, 2, 1.3], vertical_alignment="center")
+    if da_sua:
+        c1.markdown('<span class="da-sua">Đang hiện biên bản bạn đã sửa. Tải về cũng là bản này.</span>',
+                    unsafe_allow_html=True)
+        if c2.button("Khôi phục bản máy làm", key="khoi_phuc", type="tertiary", icon=":material/undo:"):
+            ghi_ban_sua(kq, bien_ban=None)
+            st.rerun()
+    dang_sua = c3.toggle("Sửa biên bản", key="sua_bien_ban_mo")
+    if dang_sua:
+        form_sua_bien_ban(kq, ket_qua)
+        return
+
     trai, phai = st.columns([3, 2], gap="large")
     with trai:
         st.markdown('<div class="muc">Nội dung chính</div>', unsafe_allow_html=True)
@@ -344,37 +502,43 @@ def hien_bien_ban(ket_qua):
                     else '<p class="rong">Chưa tóm tắt được nội dung.</p>', unsafe_allow_html=True)
 
         quyet = ket_qua.get("decisions") or []
-        khoi = [f'<div class="muc">Quyết định<small>{len(quyet)}</small></div>' if quyet
-                else '<div class="muc">Quyết định</div>']
-        khoi += [f'<div class="quyet"><span class="luc so-gio">{gio(q.get("start"))}</span>{e(q.get("text", ""))}</div>'
-                 for q in quyet] or ['<p class="rong">Cuộc họp không có quyết định nào được chốt rõ.</p>']
-        st.markdown("".join(khoi), unsafe_allow_html=True)
+        st.markdown(f'<div class="muc">Quyết định<small>{len(quyet)}</small></div>' if quyet
+                    else '<div class="muc">Quyết định</div>', unsafe_allow_html=True)
+        if not quyet:
+            st.markdown('<p class="rong">Cuộc họp không có quyết định nào được chốt rõ.</p>', unsafe_allow_html=True)
+        for i, q in enumerate(quyet):
+            a, b = st.columns([1, 6], gap="small")
+            with a:
+                if q.get("start") is not None:
+                    nut_nghe(q["start"], f"quyet_{i}")
+            b.markdown(f'<div class="quyet-don">{e(q.get("text", ""))}</div>', unsafe_allow_html=True)
 
     with phai:
         viec = ket_qua.get("tasks") or []
-        khoi = [f'<div class="muc">Việc cần làm<small>{len(viec)}</small></div>']
+        st.markdown(f'<div class="muc">Việc cần làm<small>{len(viec)}</small></div>', unsafe_allow_html=True)
         if viec:
-            khoi.append('<p class="goi-y">Số bên trái là lúc việc đó được nhắc tới trong file ghi âm.</p>')
-        for v in viec:
-            ai = v.get("owner")
-            han = v.get("deadline")
-            khoi.append(
-                f'<div class="viec"><span class="luc so-gio">{gio(v.get("start"))}</span>'
-                f'<span class="ten">{e(v.get("task", ""))}</span><span class="phu">'
+            st.markdown('<p class="goi-y">Bấm mốc thời gian để nghe lại lúc việc đó được nhắc tới.</p>',
+                        unsafe_allow_html=True)
+        else:
+            st.markdown('<p class="rong">Không có việc nào được giao.</p>', unsafe_allow_html=True)
+        for i, v in enumerate(viec):
+            a, b = st.columns([1, 3.2], gap="small")
+            with a:
+                if v.get("start") is not None:
+                    nut_nghe(v["start"], f"viec_{i}")
+            ai, han = v.get("owner"), v.get("deadline")
+            b.markdown(
+                f'<div class="viec-don"><span class="ten">{e(v.get("task", ""))}</span><span class="phu">'
                 + (f'<span class="the">{e(ai)}</span>' if ai else '<span class="the chua-ro">Chưa rõ ai làm</span>')
                 + (f'<span class="the">Hạn {e(han)}</span>' if han else '<span class="the chua-ro">Chưa có hạn</span>')
-                + '</span></div>')
-        if not viec:
-            khoi.append('<p class="rong">Không có việc nào được giao.</p>')
+                + '</span></div>', unsafe_allow_html=True)
 
         hop = ket_qua.get("next_meeting") or {}
-        khoi.append('<div class="muc">Cuộc họp tiếp theo</div>')
-        if hop.get("time") or hop.get("place"):
-            khoi.append(f'<div class="hop-sau"><span>Thời gian</span>{e(hop.get("time") or "Chưa rõ")}<br>'
-                        f'<span>Địa điểm</span>{e(hop.get("place") or "Chưa rõ")}</div>')
-        else:
-            khoi.append('<p class="rong">Không hẹn buổi họp sau.</p>')
-        st.markdown("".join(khoi), unsafe_allow_html=True)
+        st.markdown('<div class="muc">Cuộc họp tiếp theo</div>' + (
+            f'<div class="hop-sau"><span>Thời gian</span>{e(hop.get("time") or "Chưa rõ")}<br>'
+            f'<span>Địa điểm</span>{e(hop.get("place") or "Chưa rõ")}</div>'
+            if hop.get("time") or hop.get("place") else '<p class="rong">Không hẹn buổi họp sau.</p>'),
+            unsafe_allow_html=True)
 
 
 def hien_loi_thoai(kq, cac_cau, nhan, mau):
@@ -386,22 +550,35 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
                     format_func=lambda n: ten_nguoi(kq, n), key="loc_nguoi") or []
 
     mau_tim = re.compile(re.escape(tim), re.IGNORECASE) if tim else None
-    khoi = []
-    for l in luot:
-        if l["nguoi"] not in chon or (mau_tim and not mau_tim.search(l["text"])):
-            continue
+    hien = [(i, l) for i, l in enumerate(luot)
+            if l["nguoi"] in chon and not (mau_tim and not mau_tim.search(l["text"]))]
+    co_nut = st.session_state.get("co_am_thanh") and len(hien) <= SO_LUOT_CO_NUT_NGHE
+    if tim:
+        st.caption(f"{len(hien)} đoạn có “{tim}”." if hien else f"Không đoạn nào có “{tim}”. Thử từ khác.")
+    elif not hien:
+        st.caption("Bấm vào tên ít nhất một người nói để xem lời thoại.")
+    elif st.session_state.get("co_am_thanh") and not co_nut:
+        st.caption("Muốn nghe lại một đoạn: gõ một từ trong đoạn đó vào ô tìm, hoặc chỉ chọn một người nói, "
+                   "rồi bấm mốc thời gian.")
+
+    def khoi_luot(l, co_gio):
         noi_dung = e(l["text"])
         if mau_tim:
             noi_dung = re.sub(re.escape(e(tim)), lambda m: f"<mark>{m.group(0)}</mark>", noi_dung, flags=re.IGNORECASE)
         m = mau[l["nguoi"]]
-        khoi.append(f'<div class="luot"><span class="luc so-gio">{gio(l["start"])}</span>'
-                    f'<div class="noi" style="border-color:{m}"><span class="ai" style="color:{m}">'
-                    f'{e(ten_nguoi(kq, l["nguoi"]))}</span>{noi_dung}</div></div>')
-    if tim:
-        st.caption(f"{len(khoi)} đoạn có “{tim}”." if khoi else f"Không đoạn nào có “{tim}”. Thử từ khác.")
-    elif not khoi:
-        st.caption("Bấm vào tên ít nhất một người nói để xem lời thoại.")
-    st.markdown("".join(khoi), unsafe_allow_html=True)
+        return ((f'<div class="luot"><span class="luc so-gio">{gio(l["start"])}</span>' if co_gio
+                 else '<div class="luot" style="grid-template-columns:1fr">')
+                + f'<div class="noi" style="border-color:{m}"><span class="ai" style="color:{m}">'
+                f'{e(ten_nguoi(kq, l["nguoi"]))}</span>{noi_dung}</div></div>')
+
+    if co_nut:
+        for i, l in hien:
+            a, b = st.columns([1, 9], gap="small")
+            with a:
+                nut_nghe(l["start"], f"luot_{i}")
+            b.markdown(khoi_luot(l, False), unsafe_allow_html=True)
+    else:
+        st.markdown("".join(khoi_luot(l, True) for _, l in hien), unsafe_allow_html=True)
 
 
 def hien_tai_ve(kq, ket_qua, cac_cau, nhan, do_dai):
@@ -426,11 +603,21 @@ def hien_tai_ve(kq, ket_qua, cac_cau, nhan, do_dai):
             st.caption("Thời gian từng bước: " + ", ".join(f"{k} {gio(v)}" for k, v in kq["thoi_gian"].items()))
 
 
+def luu_ten_nguoi(kq, cac_nhan):
+    ghi_ban_sua(kq, ten_nguoi={n: (st.session_state.get(khoa_ten(kq, n)) or "").strip() for n in cac_nhan})
+
+
 def hien_ket_qua(kq):
     cac_cau = json.loads(Path(kq["transcript"]).read_text(encoding="utf-8"))
-    ket_qua = kq["ket_qua"]
     nhan = nhan_hien_thi(cac_cau)
     mau = bang_mau(nhan)
+    ban_sua = doc_ban_sua(kq)
+    ket_qua = ap_ban_sua(kq["ket_qua"], ban_sua.get("bien_ban"))
+    for n in mau:   # tên người nói đã đặt lần trước
+        if khoa_ten(kq, n) not in st.session_state:
+            st.session_state[khoa_ten(kq, n)] = (ban_sua.get("ten_nguoi") or {}).get(n, "")
+    am_thanh = kq.get("am_thanh")
+    st.session_state["co_am_thanh"] = bool(am_thanh and Path(am_thanh).exists())
     so_nguoi = len(mau)
     do_dai = max((c["end"] for c in cac_cau), default=0)
     so_viec = len(ket_qua.get("tasks") or [])
@@ -448,14 +635,14 @@ def hien_ket_qua(kq):
 
     # key: giữ ô đang mở sau mỗi lần gõ tên (không có key thì trang chạy lại sẽ đóng ô)
     with st.expander("Đặt tên người nói", icon=":material/badge:", key="mo_dat_ten"):
-        st.caption("Nghe lại vài câu rồi gõ tên thật (ví dụ Lan, thầy Minh). Tên sẽ hiện trong lời thoại và "
-                   "file tải về.")
+        st.caption("Nghe lại vài câu rồi gõ tên thật (ví dụ Lan, thầy Minh). Tên tự lưu, hiện trong lời thoại "
+                   "và file tải về.")
         cot = st.columns(min(4, len(mau)) or 1)
         for i, n in enumerate(mau):
-            cot[i % len(cot)].text_input(f"Người {n}", key=khoa_ten(kq, n), placeholder=f"Người {n}")
+            cot[i % len(cot)].text_input(f"Người {n}", key=khoa_ten(kq, n), placeholder=f"Người {n}",
+                                         on_change=luu_ten_nguoi, args=(kq, list(mau)))
 
-    am_thanh = kq.get("am_thanh")
-    if am_thanh and Path(am_thanh).exists():
+    if st.session_state["co_am_thanh"]:
         import chuyen_giong_noi as asr
         if asr.tep_chu_da_nghe(am_thanh).exists():
             with st.expander(f"Máy nhận ra {so_nguoi} người nói. Sai số người? Sửa ở đây",
@@ -471,13 +658,19 @@ def hien_ket_qua(kq):
                                           uoc_tinh=do_dai * HE_SO_TACH_BIET_SO_NGUOI)
                     if moi is not None:
                         moi["am_thanh"] = am_thanh
+                        ghi_ban_sua(moi, ten_nguoi=None)   # chia lại thì Người A, B... đã đổi, tên cũ không còn đúng
+                        for n in mau:
+                            st.session_state.pop(khoa_ten(kq, n), None)
                         st.session_state["ket_qua"] = moi
                         st.rerun()
-        st.audio(str(am_thanh))
+        # autoplay giữ nguyên sau lần bấm đầu: trình phát không bị dựng lại (và không dừng) khi gõ tên, đổi tab...
+        st.audio(str(am_thanh), start_time=st.session_state.get("nghe_tu", 0),
+                 autoplay=st.session_state.get("tu_phat", False))
 
-    tab1, tab2, tab3 = st.tabs(["Biên bản", "Lời thoại", "Tải về"])
+    # key: bấm nút nghe trong tab Lời thoại thì trang chạy lại nhưng vẫn ở tab đó
+    tab1, tab2, tab3 = st.tabs(["Biên bản", "Lời thoại", "Tải về"], key="tab_ket_qua")
     with tab1:
-        hien_bien_ban(ket_qua)
+        hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
     with tab2:
         hien_loi_thoai(kq, cac_cau, nhan, mau)
     with tab3:
@@ -516,10 +709,12 @@ def main():
             tep = st.file_uploader("File ghi âm", type=[d.strip(".") for d in DUOI_AM_THANH],
                                    label_visibility="collapsed")
             if tep is not None:
-                THU_MUC_AM_THANH.mkdir(parents=True, exist_ok=True)
-                duong_dan = THU_MUC_AM_THANH / Path(tep.name).name
-                if not duong_dan.exists() or duong_dan.stat().st_size != tep.size:
-                    duong_dan.write_bytes(tep.getbuffer())
+                da_luu = st.session_state.setdefault("tep_da_luu", {})
+                if tep.file_id not in da_luu or not Path(da_luu[tep.file_id]).exists():
+                    da_luu[tep.file_id] = luu_tep_tai_len(THU_MUC_AM_THANH, tep.name, tep.getbuffer())
+                duong_dan = Path(da_luu[tep.file_id])
+                if duong_dan.name != Path(tep.name).name:
+                    st.caption(f"Đã có file khác cùng tên, file này được lưu thành {duong_dan.name}.")
         elif nguon == NGUON[1]:
             if am_thanh:
                 duong_dan = st.selectbox("File", am_thanh, format_func=lambda p: p.name)
@@ -557,6 +752,8 @@ def main():
             kq["am_thanh"] = duong_dan if Path(duong_dan).suffix.lower() in DUOI_AM_THANH \
                 else tim_am_thanh(Path(duong_dan).stem)
             st.session_state["ket_qua"] = kq
+            st.session_state["nghe_tu"] = 0
+            st.session_state["tu_phat"] = False
 
     if "ket_qua" in st.session_state:
         hien_ket_qua(st.session_state["ket_qua"])

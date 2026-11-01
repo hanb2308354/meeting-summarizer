@@ -120,13 +120,18 @@ Quy ước: nếu người nói tự xưng ("mình", "tôi", "em") thì `owner` 
 streamlit run src/giao_dien.py
 ```
 
-Trình duyệt tự mở `http://localhost:8501`.
+Hoặc nhấp đúp `Mo_bien_ban.bat` ở thư mục gốc, không cần gõ lệnh. Muốn có lối tắt ngoài Desktop thì chuột phải vào file,
+chọn Send to → Desktop (create shortcut). Trình duyệt tự mở `http://localhost:8501`. Giữ cửa sổ đen mở trong lúc dùng:
+đóng cửa sổ đó là tắt giao diện.
 
 - "Xem lại cuộc họp đã làm" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ lập lại biên bản (vài giây).
   Hợp với cuộc họp dài đã chạy từ trước.
 - Số người nói để 0 thì máy tự đếm. Nếu máy đếm sai, mở "Sai số người? Sửa ở đây" dưới kết quả và nhập số đúng.
   Máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
-- "Đặt tên người nói" thay Người A, B bằng tên thật. Tên hiện trong lời thoại và trong file tải về.
+- "Đặt tên người nói" thay Người A, B bằng tên thật. Tên hiện trong lời thoại và trong file tải về, tự lưu lại.
+- Bấm mốc thời gian (cạnh việc cần làm, quyết định, lời thoại) để nghe lại đúng đoạn đó.
+- Bật "Sửa biên bản" để sửa nội dung, thêm hoặc xoá việc cần làm, quyết định trước khi tải về. Bản sửa và tên người
+  nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản máy làm vẫn giữ nguyên, khôi phục được.
 
 Tab **Biên bản** hiện thẳng kết quả của phần NLP (`src/nlp/chay_nlp.py`), nên sửa luật NLP thì giao diện tự đổi theo,
 không cần sửa `src/giao_dien.py`. Giao diện đọc các trường sau, giữ nguyên tên trường là đủ:
