@@ -8,6 +8,11 @@ if not exist "venv\Scripts\activate.bat" (
   exit /b 1
 )
 call "venv\Scripts\activate.bat"
+rem Lan dau chay, Streamlit hoi email va dung cho nhap: tao san file tra loi trong de no khong hoi
+if not exist "%USERPROFILE%\.streamlit\credentials.toml" (
+  mkdir "%USERPROFILE%\.streamlit" 2>nul
+  > "%USERPROFILE%\.streamlit\credentials.toml" (echo [general]& echo email = "")
+)
 echo Dang mo giao dien Bien ban hop, trinh duyet se tu mo sau vai giay.
 echo Giu cua so nay mo trong luc dung. Dong cua so nay la tat giao dien.
 streamlit run src\giao_dien.py
