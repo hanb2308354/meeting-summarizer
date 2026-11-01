@@ -114,16 +114,29 @@ Quy ước: nếu người nói tự xưng ("mình", "tôi", "em") thì `owner` 
 
 ## Cách chạy
 
-**Giao diện** (chọn hoặc tải file ghi âm lên, nhập số người nói, xem bản chép lời có người nói và bản tóm tắt):
+**Giao diện** (giao diện hoàn chỉnh của đồ án: tải file ghi âm lên, xem biên bản, lời thoại có người nói, tải về):
 
 ```powershell
 streamlit run src/giao_dien.py
 ```
 
-Trình duyệt tự mở `http://localhost:8501`. Mục "Kết quả đã chạy trước" dùng bản chép lời có sẵn trong
-`data/transcripts/`, chỉ chạy lại phần tóm tắt (vài giây), hợp cho cuộc họp dài đã chạy từ trước.
-Không nhớ số người nói thì để 0 (máy tự đoán); nếu máy đoán sai, bấm **Tách lại người nói** dưới kết quả và nhập
-số đúng: chỉ chạy lại phần tách người nói (khoảng 1 lần độ dài file), không phải nghe lại.
+Trình duyệt tự mở `http://localhost:8501`.
+
+- "Xem lại cuộc họp đã làm" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ lập lại biên bản (vài giây).
+  Hợp với cuộc họp dài đã chạy từ trước.
+- Số người nói để 0 thì máy tự đếm. Nếu máy đếm sai, mở "Sai số người? Sửa ở đây" dưới kết quả và nhập số đúng.
+  Máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
+- "Đặt tên người nói" thay Người A, B bằng tên thật. Tên hiện trong lời thoại và trong file tải về.
+
+Tab **Biên bản** hiện thẳng kết quả của phần NLP (`src/nlp/chay_nlp.py`), nên sửa luật NLP thì giao diện tự đổi theo,
+không cần sửa `src/giao_dien.py`. Giao diện đọc các trường sau, giữ nguyên tên trường là đủ:
+
+| Trường | Hiện ở |
+|---|---|
+| `summary` | Nội dung chính |
+| `decisions[]`: `text`, `start` | Quyết định (kèm phút được nhắc tới) |
+| `tasks[]`: `task`, `owner`, `deadline`, `start` | Việc cần làm (trống thì hiện "Chưa rõ ai làm", "Chưa có hạn") |
+| `next_meeting`: `time`, `place` | Cuộc họp tiếp theo |
 
 **Cả hệ thống bằng một lệnh** (file ghi âm → bản chép lời → văn bản sạch → tóm tắt), giống hệt giao diện:
 
