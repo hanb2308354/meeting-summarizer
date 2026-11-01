@@ -124,15 +124,17 @@ Hoặc nhấp đúp `Mo_tom_tat_cuoc_hop.bat` ở thư mục gốc, không cần
 chọn Send to → Desktop (create shortcut). Trình duyệt tự mở `http://localhost:8501`. Giữ cửa sổ đen mở trong lúc dùng:
 đóng cửa sổ đó là tắt giao diện.
 
-- "Xem lại cuộc họp đã tóm tắt" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ tóm tắt lại (vài giây).
-  Hợp với cuộc họp dài đã chạy từ trước.
-- Máy tự đếm số người nói. Mục "Đặt tên người nói, sửa số người nói" (đóng sẵn, dưới trình phát):
-  thay Người A, B bằng tên thật (tự lưu, hiện trong lời thoại và file tải về); nếu máy đếm sai thì nhập số đúng,
-  máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
-- Tab Lời thoại có dải "Ai nói lúc nào" (mỗi màu một người) phía trên lời thoại.
-- Bấm mốc thời gian (cạnh việc cần làm, quyết định, lời thoại) để nghe lại đúng đoạn đó.
-- Bật "Chỉnh sửa" để sửa nội dung, thêm hoặc xoá việc cần làm, quyết định trước khi tải về. Bản sửa và tên người
+- "Cuộc họp đã xử lý" mở bản ghi hội thoại có sẵn trong `data/transcripts/`, chỉ tóm tắt lại (vài giây).
+  Hợp với cuộc họp dài đã xử lý từ trước.
+- Hệ thống tự nhận diện số người nói. Mục "Đặt tên và điều chỉnh người nói" (đóng sẵn, dưới trình phát):
+  thay Người nói A, B bằng tên thật (tự lưu, áp dụng cho hội thoại và tệp tải xuống); nếu số người chưa đúng thì
+  nhập số thực tế, hệ thống chỉ nhận diện lại người nói (khoảng 1 lần độ dài tệp), không chuyển giọng nói lại.
+- Tab Hội thoại có dải "Diễn biến phát biểu" (mỗi màu một người) phía trên hội thoại.
+- Nhấn mốc thời gian (cạnh công việc, quyết định, đoạn hội thoại) để nghe lại đúng đoạn đó.
+- Bật "Chỉnh sửa" để sửa nội dung, thêm hoặc xoá công việc, quyết định trước khi tải xuống. Bản sửa và tên người
   nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản gốc vẫn giữ nguyên, khôi phục được.
+- Trong lúc xử lý, giao diện hiện các giai đoạn, thời gian còn lại (ước tính lại theo tốc độ thực tế của máy) và
+  đổi tiêu đề thẻ trình duyệt theo tiến độ, nên có thể chuyển sang việc khác rồi quay lại khi thẻ báo hoàn tất.
 
 Tab **Tóm tắt** hiện thẳng kết quả của phần NLP (`src/nlp/chay_nlp.py`), nên sửa luật NLP thì giao diện tự đổi theo,
 không cần sửa `src/giao_dien.py`. Giao diện đọc các trường sau, giữ nguyên tên trường là đủ:
@@ -141,7 +143,7 @@ không cần sửa `src/giao_dien.py`. Giao diện đọc các trường sau, gi
 |---|---|
 | `summary` | Nội dung chính |
 | `decisions[]`: `text`, `start` | Quyết định (kèm phút được nhắc tới) |
-| `tasks[]`: `task`, `owner`, `deadline`, `start` | Việc cần làm (trống thì hiện "Chưa rõ ai làm", "Chưa có hạn") |
+| `tasks[]`: `task`, `owner`, `deadline`, `start` | Phân công công việc (trống thì hiện "Chưa xác định người phụ trách", "Chưa có thời hạn") |
 | `next_meeting`: `time`, `place` | Cuộc họp tiếp theo |
 
 **Cả hệ thống bằng một lệnh** (file ghi âm → bản chép lời → văn bản sạch → tóm tắt), giống hệt giao diện:

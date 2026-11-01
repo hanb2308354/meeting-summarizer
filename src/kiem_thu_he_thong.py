@@ -79,7 +79,7 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
     at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
     if at.exception:
         return f"mở trang lỗi: {at.exception}"
-    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã tóm tắt").run()
+    at.sidebar.radio[0].set_value("Cuộc họp đã xử lý").run()
     chon = at.sidebar.selectbox[0]
     ten_hien = TEN_TAM.replace("_", " ")   # giao diện hiện tên cuộc họp không có dấu gạch dưới
     if ten_hien not in chon.options:
@@ -91,10 +91,10 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
     trang = "".join(str(m.value) for m in at.markdown)
     if 'data-so-nguoi="2"' not in trang:
         return "số người nói hiện sai (phải là 2)"
-    for muc in ("Nội dung chính", "Việc cần làm", "Quyết định", "Cuộc họp tiếp theo"):
+    for muc in ("Nội dung chính", "Phân công công việc", "Quyết định", "Cuộc họp tiếp theo"):
         if muc not in trang:
             return f"biên bản thiếu mục {muc}"
-    if "Người B" not in trang:
+    if "Người nói B" not in trang:
         return "lời thoại thiếu tên người nói"
 
 
@@ -105,7 +105,7 @@ def mo_ket_qua_tam():
     if not tep.exists():
         tep.write_text(json.dumps(MAU, ensure_ascii=False), encoding="utf-8")
     at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
-    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã tóm tắt").run()
+    at.sidebar.radio[0].set_value("Cuộc họp đã xử lý").run()
     at.sidebar.selectbox[0].set_value(tep.resolve() if tep.resolve() in at.sidebar.selectbox[0].options else tep).run()
     at.sidebar.button[0].click().run()
     return at
@@ -123,12 +123,12 @@ def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
     at = mo_ket_qua_tam()
     if at.exception:
         return f"mở kết quả lỗi: {at.exception}"
-    next(o for o in at.text_input if o.label == "Người B").set_value("Lan").run()
+    next(o for o in at.text_input if o.label == "Người nói B").set_value("Lan").run()
     if '"B": "Lan"' not in (tep_sua.read_text(encoding="utf-8") if tep_sua.exists() else ""):
         return "tên người nói không được lưu ra file"
     next(t for t in at.toggle if t.label == "Chỉnh sửa").set_value(True).run()
     next(t for t in at.text_area if t.label == "Nội dung chính").set_value("Tóm tắt sửa tay.")
-    next(b for b in at.button if b.label == "Lưu bản tóm tắt").click().run()
+    next(b for b in at.button if b.label == "Lưu thay đổi").click().run()
     if at.exception:
         return f"lưu biên bản lỗi: {at.exception}"
     luu = json.loads(tep_sua.read_text(encoding="utf-8"))

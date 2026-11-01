@@ -36,26 +36,23 @@ MAU_NGUOI = ["#2459C7", "#C2410C", "#15803D", "#A21CAF", "#0E7490", "#A16207", "
 HE_SO_NGHE = 2.9   # 01/11, 3 họp thật 5-20 phút: 2,5 / 3,2 / 2,9
 HE_SO_TACH = 2.3   # 01/11, máy tự đoán số người trên họp 14-20 phút: 2,26 / 2,27
 HE_SO_TACH_BIET_SO_NGUOI = 0.9
-TEN_BUOC = {
+# Các giai đoạn xử lý hiện cho người dùng (theo đúng thứ tự hệ thống chạy)
+GIAI_DOAN = {
+    "chuan_bi": "Khởi động hệ thống",
     "nghe": "Chuyển giọng nói thành văn bản",
-    "segmentation": "Nhận diện người nói: tìm các đoạn có tiếng nói",
-    "speaker_counting": "Nhận diện người nói: xác định số người nói",
-    "embeddings": "Nhận diện người nói: trích đặc trưng giọng nói",
-    "discrete_diarization": "Nhận diện người nói: gán câu cho từng người",
+    "tach": "Nhận diện người nói",
+    "lam_sach": "Chuẩn hoá văn bản",
+    "tom_tat": "Tạo bản tóm tắt",
 }
-# Dòng báo tiến độ của hệ thống, đổi sang lời người không chuyên đọc hiểu (None = không hiện)
-LOI_DE_HIEU = [
-    ("Đang tải mô hình nghe", "Khởi động mô hình chuyển giọng nói thành văn bản..."),
-    ("Đang tải mô hình tách người nói", "Khởi động mô hình nhận diện người nói..."),
-    ("Dùng bản chép lời có sẵn", "Dùng lại bản ghi lời thoại đã có, không xử lý lại âm thanh."),
-    ("Bước 1/3: tách lại", "Bước 1/3: nhận diện lại người nói (dùng lại văn bản đã chuyển)..."),
-    ("Bước 1/3", "Bước 1/3: chuyển giọng nói thành văn bản và nhận diện người nói (bước lâu nhất)..."),
-    ("Bước 2/3", "Bước 2/3: chuẩn hoá văn bản..."),
-    ("Bước 3/3", "Bước 3/3: tóm tắt nội dung, trích quyết định và việc cần làm..."),
-    ("Xong", None),
-    ("  (", None),
+# Dòng báo của src/chay_he_thong.py -> giai đoạn tương ứng (None: bỏ qua, không hiện)
+DONG_BAO_SANG_GIAI_DOAN = [
+    ("Đang tải mô hình", "chuan_bi"),
+    ("Bước 1/3: tách lại", "tach"),
+    ("Bước 1/3", "nghe"),
+    ("Bước 2/3", "lam_sach"),
+    ("Bước 3/3", "tom_tat"),
 ]
-NGUON = ["Tải lên file ghi âm", "Xem lại cuộc họp đã tóm tắt"]
+NGUON = ["Tải lên tệp ghi âm", "Cuộc họp đã xử lý"]
 
 CSS = """
 <style>
@@ -91,7 +88,16 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .chu-giai { margin-bottom: 1.4rem !important; }
 .nhan-dai small { color: var(--phu); font-weight: 400; margin-left: .4rem; font-size: .88rem; }
 
-.dong-bao { font-size: .95rem; margin: .1rem 0; }
+/* Các giai đoạn xử lý */
+.cac-giai-doan { list-style: none; padding: 0; margin: .2rem 0 .8rem; }
+.cac-giai-doan li { display: flex; align-items: center; gap: .7rem; padding: .3rem 0; color: var(--phu); }
+.cac-giai-doan li b { width: 1.5rem; height: 1.5rem; border-radius: 50%; display: inline-flex; align-items: center;
+  justify-content: center; font-size: .78rem; font-weight: 600; border: 1.5px solid var(--vien); flex: none; }
+.cac-giai-doan li.dang { color: var(--chu); font-weight: 600; }
+.cac-giai-doan li.dang b { border-color: var(--muc); color: var(--muc); }
+.cac-giai-doan li.xong b { background: var(--muc); border-color: var(--muc); color: #fff; }
+.cac-giai-doan li.xong { color: var(--chu); }
+.ly-do { color: var(--phu); font-size: .82rem; line-height: 1.5; margin: -.4rem 0 .9rem; }
 
 /* Bản tóm tắt */
 .tom-tat { font-size: 1.06rem; line-height: 1.7; max-width: 68ch; margin: 0 0 1.6rem; }
@@ -123,13 +129,14 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 section[data-testid="stSidebar"] .ten-ung-dung { font-size: 1.35rem; font-weight: 700; color: var(--muc); margin: 0; }
 section[data-testid="stSidebar"] .mo-ta { color: var(--phu); font-size: .88rem; margin: .2rem 0 1.2rem; line-height: 1.5; }
 section[data-testid="stSidebar"] .buoc { font-weight: 600; margin: 1.1rem 0 .3rem; }
+section[data-testid="stSidebar"] .ly-do { font-size: .82rem; margin: -.4rem 0 1rem; }
 section[data-testid="stSidebar"] .uoc-tinh { color: var(--phu); font-size: .88rem; margin: .4rem 0 .8rem; line-height: 1.5; }
 
 /* Ô tải file: đổi chữ mặc định tiếng Anh sang tiếng Việt */
 [data-testid="stFileUploaderDropzone"] button p { font-size: 0; }
-[data-testid="stFileUploaderDropzone"] button p::after { content: "Chọn file"; font-size: .9rem; }
+[data-testid="stFileUploaderDropzone"] button p::after { content: "Chọn tệp"; font-size: .9rem; }
 [data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0; }
-[data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Hoặc kéo thả vào đây, tối đa 1 GB"; font-size: .8rem; line-height: 1.4; }
+[data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Hoặc kéo thả tệp vào đây, tối đa 1 GB"; font-size: .8rem; line-height: 1.4; }
 
 /* Trình phát âm thanh dính trên đầu khi cuộn, để bấm mốc thời gian là nghe ngay */
 div[data-testid="stElementContainer"]:has([data-testid="stAudio"]) {
@@ -287,8 +294,8 @@ def khoa_ten(kq, n):
 
 
 def ten_nguoi(kq, n):
-    """Tên người dùng đặt cho người nói n (ô 'Đặt tên người nói'), chưa đặt thì 'Người A'."""
-    return (st.session_state.get(khoa_ten(kq, n)) or "").strip() or f"Người {n}"
+    """Tên người dùng đặt cho người nói n (mục 'Đặt tên người nói'), chưa đặt thì 'Người nói A'."""
+    return (st.session_state.get(khoa_ten(kq, n)) or "").strip() or f"Người nói {n}"
 
 
 def nghe_tu(giay):
@@ -301,7 +308,7 @@ def nghe_tu(giay):
 def nut_nghe(giay, khoa):
     """Nút nhỏ ghi mốc thời gian; bấm là trình phát trên đầu trang chạy từ mốc đó."""
     st.button(gio(giay), key=f"nghe_{khoa}", type="tertiary", icon=":material/play_arrow:",
-              help=f"Nghe từ {gio(giay)}", on_click=nghe_tu, args=(giay,), disabled=not st.session_state.get("co_am_thanh"))
+              help=f"Nghe lại từ {gio(giay)}", on_click=nghe_tu, args=(giay,), disabled=not st.session_state.get("co_am_thanh"))
 
 
 def gop_luot(cac_cau, nhan):
@@ -320,17 +327,19 @@ def gop_luot(cac_cau, nhan):
 
 def van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai):
     """Biên bản dạng chữ thường: mở được bằng Notepad, Word, Zalo... không cần biết định dạng file."""
-    d = [f"TÓM TẮT CUỘC HỌP: {ten_cuoc_hop(kq['transcript'])}",
-         f"Độ dài: {phut_doc_du(do_dai)}. Người nói: " + ", ".join(ten_nguoi(kq, n) for n in dict.fromkeys(nhan.values())),
-         "", "NỘI DUNG CHÍNH", ket_qua.get("summary") or "(chưa tóm tắt được)", "", "QUYẾT ĐỊNH"]
-    d += [f"- [{gio(q.get('start'))}] {q.get('text', '')}" for q in ket_qua.get("decisions") or []] or ["(không có)"]
-    d += ["", "VIỆC CẦN LÀM"]
-    d += [f"- {v.get('task', '')} | Người làm: {v.get('owner') or 'chưa rõ'} | Hạn: {v.get('deadline') or 'chưa có'}"
-          f" | Nhắc tới lúc {gio(v.get('start'))}" for v in ket_qua.get("tasks") or []] or ["(không có)"]
+    d = [f"BẢN TÓM TẮT CUỘC HỌP: {ten_cuoc_hop(kq['transcript'])}",
+         f"Thời lượng: {phut_doc_du(do_dai)}",
+         "Người tham gia phát biểu: " + ", ".join(ten_nguoi(kq, n) for n in dict.fromkeys(nhan.values())),
+         "", "1. NỘI DUNG CHÍNH", ket_qua.get("summary") or "(Không có)", "", "2. QUYẾT ĐỊNH"]
+    d += [f"- [{gio(q.get('start'))}] {q.get('text', '')}" for q in ket_qua.get("decisions") or []] or ["(Không có)"]
+    d += ["", "3. PHÂN CÔNG CÔNG VIỆC"]
+    d += [f"- {v.get('task', '')}\n  Người phụ trách: {v.get('owner') or 'chưa xác định'}. "
+          f"Thời hạn: {v.get('deadline') or 'chưa xác định'}. Mốc thời gian: {gio(v.get('start'))}."
+          for v in ket_qua.get("tasks") or []] or ["(Không có)"]
     hop = ket_qua.get("next_meeting") or {}
-    d += ["", "CUỘC HỌP TIẾP THEO",
-          f"Thời gian: {hop.get('time') or 'chưa rõ'}. Địa điểm: {hop.get('place') or 'chưa rõ'}."
-          if hop.get("time") or hop.get("place") else "(không hẹn)"]
+    d += ["", "4. CUỘC HỌP TIẾP THEO",
+          f"Thời gian: {hop.get('time') or 'chưa xác định'}. Địa điểm: {hop.get('place') or 'chưa xác định'}."
+          if hop.get("time") or hop.get("place") else "(Không đề cập)"]
     return "\n".join(d) + "\n"
 
 
@@ -343,56 +352,105 @@ def van_ban_loi_thoai(kq, cac_cau, nhan):
 # ======================================================================
 # CHẠY
 # ======================================================================
-def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False, uoc_tinh=0.0):
-    """uoc_tinh: số giây dự kiến cả lượt chạy (0 = không biết), để báo 'còn khoảng ... phút'."""
-    khung = st.status("Đang nhận diện lại người nói..." if chi_tach_lai else "Đang tóm tắt cuộc họp...",
-                      expanded=True)
-    if uoc_tinh > 120:
-        khung.caption(f"Thời gian xử lý ước tính: khoảng {phut_doc(uoc_tinh)}. Vui lòng giữ trang này mở đến khi xong.")
-    thanh = khung.progress(0.0, text="Đang khởi động...")
-    bd = time.time()
+def dat_tieu_de_tab(o, chu):
+    """Đổi tiêu đề tab trình duyệt (người dùng chuyển sang tab khác vẫn thấy tiến độ, thấy lúc xong)."""
+    import streamlit.components.v1 as components
+    with o.container():
+        components.html(f"<script>parent.document.title = {json.dumps(chu)};</script>", height=0)
 
-    def viet(dong):   # cùng cỡ chữ với dòng tiến độ, không to hơn
-        khung.markdown(f'<p class="dong-bao">{e(dong)}</p>', unsafe_allow_html=True)
+
+def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False, uoc_tinh=0.0, do_dai=0.0):
+    """Chạy hệ thống, hiện các giai đoạn xử lý, thanh tiến độ và thời gian còn lại.
+    uoc_tinh: số giây dự kiến cả lượt (0 = không biết). do_dai: độ dài âm thanh (giây), để ước tính lại theo
+    tốc độ thực tế của máy trong lúc chạy."""
+    mo_lai = Path(duong_dan).suffix.lower() == ".json"
+    thu_tu = (["lam_sach", "tom_tat"] if mo_lai else
+              ["chuan_bi", "tach", "lam_sach", "tom_tat"] if chi_tach_lai else list(GIAI_DOAN))
+    khung = st.status("Đang mở bản tóm tắt..." if mo_lai else
+                      "Đang nhận diện lại người nói..." if chi_tach_lai else "Đang xử lý bản ghi âm...", expanded=True)
+    if uoc_tinh > 120:
+        khung.markdown(f'<p class="ly-do">Thời gian dự kiến khoảng {phut_doc(uoc_tinh)}. Bạn có thể chuyển sang '
+                       f'việc khác; tiêu đề thẻ trình duyệt sẽ báo khi hoàn tất. Vui lòng không đóng trang này.</p>',
+                       unsafe_allow_html=True)
+    o_giai_doan = khung.empty()
+    thanh = khung.progress(0.0, text="Đang khởi động...")
+    o_tieu_de = st.empty()
+    bd = time.time()
+    tt = {"giai_doan": thu_tu[0], "bd_giai_doan": bd, "phan_tram": -1}
+
+    def ve_giai_doan():
+        dang = thu_tu.index(tt["giai_doan"]) if tt["giai_doan"] in thu_tu else -1
+        dong = []
+        for k, ten in enumerate(thu_tu):
+            lop = "xong" if k < dang else "dang" if k == dang else ""
+            dau = "✓" if k < dang else str(k + 1)
+            dong.append(f'<li class="{lop}"><b>{dau}</b>{GIAI_DOAN[ten]}</li>')
+        o_giai_doan.markdown(f'<ol class="cac-giai-doan">{"".join(dong)}</ol>', unsafe_allow_html=True)
+
+    def sang_giai_doan(ten):
+        if ten != tt["giai_doan"] and ten in thu_tu and thu_tu.index(ten) > thu_tu.index(tt["giai_doan"]):
+            tt["giai_doan"], tt["bd_giai_doan"] = ten, time.time()
+            ve_giai_doan()
+            if ten in ("lam_sach", "tom_tat"):
+                thanh.progress(1.0 if ten == "tom_tat" else 0.95, text=GIAI_DOAN[ten] + "...")
 
     def bao(dong):
-        for dau, thay in LOI_DE_HIEU:
+        if dong.startswith("⚠"):
+            khung.caption(dong.lstrip("⚠ ").strip())
+            return
+        for dau, ten in DONG_BAO_SANG_GIAI_DOAN:
             if dong.startswith(dau):
-                if thay:
-                    viet(thay)
+                sang_giai_doan(ten)
                 return
-        viet(dong)
 
-    def con_lai():
-        if not uoc_tinh:
-            return f"đã chạy {phut_doc(time.time() - bd)}"
-        con = uoc_tinh - (time.time() - bd)
-        return f"còn khoảng {phut_doc(con)}" if con > 60 else "sắp xong"
+    def con_lai(ty_le):
+        """Ước tính lại theo tốc độ thực tế của giai đoạn đang chạy, cộng phần ước tính của các giai đoạn sau."""
+        da_chay = time.time() - tt["bd_giai_doan"]
+        if tt["giai_doan"] == "nghe" and do_dai:
+            con = (da_chay / ty_le * (1 - ty_le) if ty_le > 0.05 else do_dai * HE_SO_NGHE * (1 - ty_le)) \
+                + do_dai * (HE_SO_TACH_BIET_SO_NGUOI if so_nguoi else HE_SO_TACH)
+        elif tt["giai_doan"] == "tach" and do_dai:
+            con = do_dai * (HE_SO_TACH_BIET_SO_NGUOI if (so_nguoi or chi_tach_lai) else HE_SO_TACH) - da_chay
+        elif uoc_tinh:
+            con = uoc_tinh - (time.time() - bd)
+        else:
+            return ""
+        return f"Còn khoảng {phut_doc(con)}." if con > 60 else "Sắp hoàn tất."
 
     def theo_doi(buoc, xong, tong):
         if not tong:
             return
+        sang_giai_doan("nghe" if buoc == "nghe" else "tach")
         ty_le = min(max(float(xong) / float(tong), 0.0), 1.0)
-        ten = TEN_BUOC.get(buoc, buoc)
         if buoc == "nghe":
-            chu_tien_do = f"{ten}: đã nghe {gio(xong)} trên {gio(tong)} ({con_lai()})"
+            chu = f"Đã xử lý {gio(xong)} / {gio(tong)} của bản ghi âm. {con_lai(ty_le)}"
         else:
-            chu_tien_do = f"{ten}: {ty_le:.0%} ({con_lai()})"
-        thanh.progress(ty_le, text=chu_tien_do)
+            chu = f"{GIAI_DOAN['tach']}: {ty_le:.0%}. {con_lai(ty_le)}"
+        thanh.progress(ty_le, text=chu)
+        phan_tram = int(ty_le * 100) // 5 * 5
+        if phan_tram != tt["phan_tram"]:   # đổi tiêu đề tab mỗi 5%, không gửi quá nhiều
+            tt["phan_tram"] = phan_tram
+            dat_tieu_de_tab(o_tieu_de, f"{phan_tram}% {GIAI_DOAN[tt['giai_doan']]} | Tóm tắt cuộc họp")
 
+    ve_giai_doan()
     try:
         kq = he_thong.chay(duong_dan, so_nguoi=so_nguoi or None, bao=bao, an_chi_tiet=True, theo_doi=theo_doi,
                            chi_tach_lai_nguoi=chi_tach_lai)
     except Exception as loi:
-        khung.update(label="Không tóm tắt được cuộc họp", state="error", expanded=True)
-        st.error("Máy gặp lỗi khi xử lý file này. Thử lại: kiểm tra file nghe được bình thường, đóng bớt "
-                 "chương trình khác rồi bấm lại. Nếu vẫn lỗi, gửi phần chi tiết bên dưới cho người hỗ trợ.")
-        with st.expander("Chi tiết lỗi (dành cho người hỗ trợ)"):
+        khung.update(label="Không thể xử lý bản ghi âm", state="error", expanded=True)
+        dat_tieu_de_tab(o_tieu_de, "Lỗi xử lý | Tóm tắt cuộc họp")
+        st.error("Hệ thống gặp lỗi khi xử lý tệp này. Vui lòng kiểm tra tệp phát được bình thường, đóng bớt các "
+                 "ứng dụng đang chạy rồi thử lại. Nếu lỗi vẫn tiếp diễn, gửi nội dung chi tiết bên dưới cho bộ phận "
+                 "hỗ trợ.")
+        with st.expander("Chi tiết kỹ thuật"):
             st.exception(loi)
         return None
-    thanh.progress(1.0, text="Xong")
-    khung.update(label=f"Đã xong sau {phut_doc(time.time() - bd)}", state="complete", expanded=False)
-    st.toast("Đã tóm tắt xong cuộc họp.")
+    tt["giai_doan"] = "xong"
+    khung.update(label=("Đã mở bản tóm tắt" if mo_lai else f"Hoàn tất sau {phut_doc(time.time() - bd)}"),
+                 state="complete", expanded=False)
+    if not mo_lai:
+        dat_tieu_de_tab(o_tieu_de, "✓ Hoàn tất | Tóm tắt cuộc họp")
+        st.toast("Đã tạo xong bản tóm tắt cuộc họp.")
     kq["tong_giay"] = time.time() - bd
     return kq
 
@@ -410,15 +468,15 @@ def hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai):
         dai = max(0.0, c["end"] - c["start"])
         thoi_luong[n] = thoi_luong.get(n, 0) + dai
         doan.append(f'<i style="left:{c["start"] / do_dai * 100:.3f}%;width:{dai / do_dai * 100:.3f}%;'
-                    f'background:{mau[n]}" title="{e(ten_nguoi(kq, n))}, lúc {gio(c["start"])}"></i>')
+                    f'background:{mau[n]}" title="{e(ten_nguoi(kq, n))}, {gio(c["start"])}"></i>')
     tong = sum(thoi_luong.values()) or 1
     chu_giai = "".join(
-        f'<span title="{e(ten_nguoi(kq, n))} nói {thoi_luong.get(n, 0) / tong:.0%} thời gian">'
+        f'<span title="{e(ten_nguoi(kq, n))}: {thoi_luong.get(n, 0) / tong:.0%} thời lượng phát biểu">'
         f'<i style="background:{mau[n]}"></i>{e(ten_nguoi(kq, n))} <em>{thoi_luong.get(n, 0) / tong:.0%}</em></span>'
         for n in mau)
     moc = "".join(f'<span class="so-gio">{gio(do_dai * k / 4)}</span>' for k in range(5))
-    st.markdown(f'<p class="nhan-dai">Ai nói lúc nào<small>mỗi màu là một người, số % là phần thời gian người đó '
-                f'nói</small></p><div class="dai" role="img" aria-label="Thời gian nói của từng người">{"".join(doan)}</div>'
+    st.markdown(f'<p class="nhan-dai">Diễn biến phát biểu<small>mỗi màu tương ứng một người nói, tỉ lệ phần trăm là '
+                f'thời lượng phát biểu</small></p><div class="dai" role="img" aria-label="Diễn biến phát biểu">{"".join(doan)}</div>'
                 f'<div class="truc">{moc}</div><div class="chu-giai">{chu_giai}</div>', unsafe_allow_html=True)
 
 
@@ -440,45 +498,47 @@ def ap_thay_doi_bang(goc, thay_doi):
 
 
 def form_sua_bien_ban(kq, ket_qua):
-    viec_goc = [{"Việc": v.get("task") or "", "Người làm": v.get("owner") or "", "Hạn": v.get("deadline") or "",
-                 "Lúc": gio(v.get("start")) if v.get("start") is not None else ""}
+    viec_goc = [{"Công việc": v.get("task") or "", "Người phụ trách": v.get("owner") or "",
+                 "Thời hạn": v.get("deadline") or "", "Mốc thời gian": gio(v.get("start")) if v.get("start") is not None else ""}
                 for v in ket_qua.get("tasks") or []]
-    quyet_goc = [{"Quyết định": q.get("text") or "", "Lúc": gio(q.get("start")) if q.get("start") is not None else ""}
+    quyet_goc = [{"Quyết định": q.get("text") or "",
+                  "Mốc thời gian": gio(q.get("start")) if q.get("start") is not None else ""}
                  for q in ket_qua.get("decisions") or []]
     hop = ket_qua.get("next_meeting") or {}
     cot_chu = st.column_config.TextColumn
     with st.form("form_sua_bien_ban", border=False):
         tom_tat = st.text_area("Nội dung chính", ket_qua.get("summary") or "", height=180)
-        st.markdown('<div class="muc">Việc cần làm</div>', unsafe_allow_html=True)
-        st.caption("Bấm vào ô để sửa. Thêm việc ở dòng trống cuối bảng. Xoá: chọn ô vuông đầu dòng rồi bấm "
-                   "thùng rác. Cột Lúc ghi phút:giây được nhắc tới, để trống cũng được.")
+        st.markdown('<div class="muc">Phân công công việc</div>', unsafe_allow_html=True)
+        st.caption("Nhấn vào ô để chỉnh sửa. Thêm công việc ở dòng trống cuối bảng; để xoá, chọn ô đầu dòng rồi "
+                   "nhấn biểu tượng thùng rác. Mốc thời gian có dạng phút:giây, có thể để trống.")
         st.data_editor(viec_goc, key="sua_viec", num_rows="dynamic", width="stretch", column_config={
-            "Việc": cot_chu(width="large", required=True), "Người làm": cot_chu(), "Hạn": cot_chu(),
-            "Lúc": cot_chu(width="small")}, column_order=["Việc", "Người làm", "Hạn", "Lúc"])
+            "Công việc": cot_chu(width="large", required=True), "Người phụ trách": cot_chu(), "Thời hạn": cot_chu(),
+            "Mốc thời gian": cot_chu(width="small")},
+            column_order=["Công việc", "Người phụ trách", "Thời hạn", "Mốc thời gian"])
         st.markdown('<div class="muc">Quyết định</div>', unsafe_allow_html=True)
         st.data_editor(quyet_goc, key="sua_quyet", num_rows="dynamic", width="stretch", column_config={
-            "Quyết định": cot_chu(width="large", required=True), "Lúc": cot_chu(width="small")},
-            column_order=["Quyết định", "Lúc"])
+            "Quyết định": cot_chu(width="large", required=True), "Mốc thời gian": cot_chu(width="small")},
+            column_order=["Quyết định", "Mốc thời gian"])
         st.markdown('<div class="muc">Cuộc họp tiếp theo</div>', unsafe_allow_html=True)
         c1, c2 = st.columns(2)
-        thoi_gian = c1.text_input("Thời gian", hop.get("time") or "", placeholder="Ví dụ: 8 giờ tối thứ Tư")
+        thoi_gian = c1.text_input("Thời gian", hop.get("time") or "", placeholder="Ví dụ: 20 giờ thứ Tư")
         dia_diem = c2.text_input("Địa điểm", hop.get("place") or "", placeholder="Ví dụ: Google Meet")
         c1, c2, _ = st.columns([1, 1, 3])
-        luu = c1.form_submit_button("Lưu bản tóm tắt", type="primary", width="stretch")
+        luu = c1.form_submit_button("Lưu thay đổi", type="primary", width="stretch")
         huy = c2.form_submit_button("Huỷ", width="stretch")
     if luu:
-        viec = [{"task": d["Việc"].strip(), "owner": (d.get("Người làm") or "").strip() or None,
-                 "deadline": (d.get("Hạn") or "").strip() or None, "start": doc_gio(d.get("Lúc"))}
+        viec = [{"task": d["Công việc"].strip(), "owner": (d.get("Người phụ trách") or "").strip() or None,
+                 "deadline": (d.get("Thời hạn") or "").strip() or None, "start": doc_gio(d.get("Mốc thời gian"))}
                 for d in ap_thay_doi_bang(viec_goc, st.session_state.get("sua_viec") or {})
-                if (d.get("Việc") or "").strip()]
-        quyet = [{"text": d["Quyết định"].strip(), "start": doc_gio(d.get("Lúc"))}
+                if (d.get("Công việc") or "").strip()]
+        quyet = [{"text": d["Quyết định"].strip(), "start": doc_gio(d.get("Mốc thời gian"))}
                  for d in ap_thay_doi_bang(quyet_goc, st.session_state.get("sua_quyet") or {})
                  if (d.get("Quyết định") or "").strip()]
         ghi_ban_sua(kq, bien_ban={"summary": tom_tat.strip(), "tasks": viec, "decisions": quyet,
                                   "next_meeting": {"time": thoi_gian.strip() or None,
                                                    "place": dia_diem.strip() or None}})
         st.session_state["tat_sua"] = True
-        st.toast("Đã lưu bản tóm tắt.")
+        st.toast("Đã lưu thay đổi.")
         st.rerun()
     if huy:
         st.session_state["tat_sua"] = True
@@ -490,7 +550,7 @@ def hien_bien_ban(kq, ket_qua, da_sua):
         st.session_state["sua_bien_ban_mo"] = False
     c1, c2, c3 = st.columns([3, 2, 1.3], vertical_alignment="center")
     if da_sua:
-        c1.markdown('<span class="da-sua">Đang hiển thị bản tóm tắt đã chỉnh sửa. File tải về cũng là bản này.</span>',
+        c1.markdown('<span class="da-sua">Bạn đang xem bản tóm tắt đã chỉnh sửa. Tệp tải xuống sẽ dùng bản này.</span>',
                     unsafe_allow_html=True)
         if c2.button("Khôi phục bản gốc", key="khoi_phuc", type="tertiary", icon=":material/undo:"):
             ghi_ban_sua(kq, bien_ban=None)
@@ -505,13 +565,13 @@ def hien_bien_ban(kq, ket_qua, da_sua):
         st.markdown('<div class="muc">Nội dung chính</div>', unsafe_allow_html=True)
         tom_tat = ket_qua.get("summary")
         st.markdown(f'<p class="tom-tat">{e(tom_tat)}</p>' if tom_tat
-                    else '<p class="rong">Chưa tóm tắt được nội dung.</p>', unsafe_allow_html=True)
+                    else '<p class="rong">Không có nội dung tóm tắt.</p>', unsafe_allow_html=True)
 
         quyet = ket_qua.get("decisions") or []
         st.markdown(f'<div class="muc">Quyết định<small>{len(quyet)}</small></div>' if quyet
                     else '<div class="muc">Quyết định</div>', unsafe_allow_html=True)
         if not quyet:
-            st.markdown('<p class="rong">Cuộc họp không có quyết định nào được chốt rõ.</p>', unsafe_allow_html=True)
+            st.markdown('<p class="rong">Không có quyết định nào được ghi nhận.</p>', unsafe_allow_html=True)
         for i, q in enumerate(quyet):
             a, b = st.columns([1, 6], gap="small")
             with a:
@@ -521,12 +581,12 @@ def hien_bien_ban(kq, ket_qua, da_sua):
 
     with phai:
         viec = ket_qua.get("tasks") or []
-        st.markdown(f'<div class="muc">Việc cần làm<small>{len(viec)}</small></div>', unsafe_allow_html=True)
+        st.markdown(f'<div class="muc">Phân công công việc<small>{len(viec)}</small></div>', unsafe_allow_html=True)
         if viec and st.session_state.get("co_am_thanh"):
-            st.markdown('<p class="goi-y">Bấm mốc thời gian để nghe lại lúc việc đó được nhắc tới.</p>',
+            st.markdown('<p class="goi-y">Nhấn vào mốc thời gian để nghe lại đoạn được nhắc đến.</p>',
                         unsafe_allow_html=True)
         elif not viec:
-            st.markdown('<p class="rong">Không có việc nào được giao.</p>', unsafe_allow_html=True)
+            st.markdown('<p class="rong">Không có công việc nào được phân công.</p>', unsafe_allow_html=True)
         for i, v in enumerate(viec):
             a, b = st.columns([1, 3.2], gap="small")
             with a:
@@ -535,15 +595,15 @@ def hien_bien_ban(kq, ket_qua, da_sua):
             ai, han = v.get("owner"), v.get("deadline")
             b.markdown(
                 f'<div class="viec-don"><span class="ten">{e(v.get("task", ""))}</span><span class="phu">'
-                + (f'<span class="the">{e(ai)}</span>' if ai else '<span class="the chua-ro">Chưa rõ ai làm</span>')
-                + (f'<span class="the">Hạn {e(han)}</span>' if han else '<span class="the chua-ro">Chưa có hạn</span>')
+                + (f'<span class="the">{e(ai)}</span>' if ai else '<span class="the chua-ro">Chưa xác định người phụ trách</span>')
+                + (f'<span class="the">Thời hạn: {e(han)}</span>' if han else '<span class="the chua-ro">Chưa có thời hạn</span>')
                 + '</span></div>', unsafe_allow_html=True)
 
         hop = ket_qua.get("next_meeting") or {}
         st.markdown('<div class="muc">Cuộc họp tiếp theo</div>' + (
-            f'<div class="hop-sau"><span>Thời gian</span>{e(hop.get("time") or "Chưa rõ")}<br>'
-            f'<span>Địa điểm</span>{e(hop.get("place") or "Chưa rõ")}</div>'
-            if hop.get("time") or hop.get("place") else '<p class="rong">Không hẹn buổi họp sau.</p>'),
+            f'<div class="hop-sau"><span>Thời gian</span>{e(hop.get("time") or "Chưa xác định")}<br>'
+            f'<span>Địa điểm</span>{e(hop.get("place") or "Chưa xác định")}</div>'
+            if hop.get("time") or hop.get("place") else '<p class="rong">Không đề cập đến cuộc họp tiếp theo.</p>'),
             unsafe_allow_html=True)
 
 
@@ -551,8 +611,9 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
     luot = gop_luot(cac_cau, nhan)
 
     c1, c2 = st.columns([2, 3], gap="medium")
-    tim = c1.text_input("Tìm trong lời thoại", placeholder="Ví dụ: hạn chót, báo cáo", key="tim_loi_thoai").strip()
-    chon = c2.pills("Người nói", list(mau), default=list(mau), selection_mode="multi",
+    tim = c1.text_input("Tìm kiếm trong hội thoại", placeholder="Nhập từ khoá, ví dụ: báo cáo",
+                        key="tim_loi_thoai").strip()
+    chon = c2.pills("Lọc theo người nói", list(mau), default=list(mau), selection_mode="multi",
                     format_func=lambda n: ten_nguoi(kq, n), key="loc_nguoi") or []
 
     mau_tim = re.compile(re.escape(tim), re.IGNORECASE) if tim else None
@@ -560,12 +621,12 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
             if l["nguoi"] in chon and not (mau_tim and not mau_tim.search(l["text"]))]
     co_nut = st.session_state.get("co_am_thanh") and len(hien) <= SO_LUOT_CO_NUT_NGHE
     if tim:
-        st.caption(f"{len(hien)} đoạn có “{tim}”." if hien else f"Không đoạn nào có “{tim}”. Thử từ khác.")
+        st.caption(f"Tìm thấy {len(hien)} đoạn chứa “{tim}”." if hien
+                   else f"Không tìm thấy đoạn nào chứa “{tim}”.")
     elif not hien:
-        st.caption("Bấm vào tên ít nhất một người nói để xem lời thoại.")
+        st.caption("Chọn ít nhất một người nói để hiển thị hội thoại.")
     elif st.session_state.get("co_am_thanh") and not co_nut:
-        st.caption("Muốn nghe lại một đoạn: gõ một từ trong đoạn đó vào ô tìm, hoặc chỉ chọn một người nói, "
-                   "rồi bấm mốc thời gian.")
+        st.caption("Để nghe lại một đoạn, tìm theo từ khoá hoặc lọc theo người nói, sau đó nhấn vào mốc thời gian.")
 
     def khoi_luot(l, co_gio):
         noi_dung = e(l["text"])
@@ -590,18 +651,18 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
 def hien_tai_ve(kq, ket_qua, cac_cau, nhan, do_dai):
     ten = Path(kq["transcript"]).stem
     for nhan_nut, mo_ta, noi_dung, ten_tep in (
-            ("Tải bản tóm tắt", "Nội dung chính, quyết định, việc cần làm, cuộc họp tiếp theo. Mở bằng Notepad "
-             "hoặc Word.", van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai), f"tom_tat_{ten}.txt"),
-            ("Tải bản ghi lời thoại", "Toàn bộ lời thoại kèm người nói và mốc thời gian.",
+            ("Tải bản tóm tắt", "Nội dung chính, quyết định, phân công công việc và cuộc họp tiếp theo. Mở được "
+             "bằng Word hoặc Notepad.", van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai), f"tom_tat_{ten}.txt"),
+            ("Tải bản ghi hội thoại", "Toàn bộ hội thoại kèm người nói và mốc thời gian.",
              van_ban_loi_thoai(kq, cac_cau, nhan), f"loi_thoai_{ten}.txt")):
         c1, c2 = st.columns([2, 3], vertical_alignment="center")
         c1.download_button(nhan_nut, noi_dung.encode("utf-8-sig"), file_name=ten_tep, mime="text/plain",
                            key=ten_tep, width="stretch", type="primary" if nhan_nut == "Tải bản tóm tắt" else "secondary")
         c2.caption(mo_ta)
-    with st.expander("File cho lập trình viên"):
+    with st.expander("Tệp dữ liệu dành cho nhà phát triển"):
         for nhan_nut, khoa, kieu in (("Bản tóm tắt (.md)", "ket_qua_md", "text/markdown"),
                                      ("Bản tóm tắt (.json)", "ket_qua_json", "application/json"),
-                                     ("Lời thoại có người nói (.json)", "transcript", "application/json")):
+                                     ("Bản ghi hội thoại (.json)", "transcript", "application/json")):
             tep = Path(kq[khoa])
             if tep.exists():
                 st.download_button(nhan_nut, tep.read_bytes(), file_name=tep.name, mime=kieu, key=khoa)
@@ -628,11 +689,11 @@ def hien_ket_qua(kq):
     do_dai = max((c["end"] for c in cac_cau), default=0)
     so_viec = len(ket_qua.get("tasks") or [])
 
-    thong_so = [f"<span>Dài <strong>{phut_doc_du(do_dai)}</strong></span>",
+    thong_so = [f"<span>Thời lượng <strong>{phut_doc_du(do_dai)}</strong></span>",
                 f"<span><strong>{so_nguoi}</strong> người nói</span>",
-                f"<span><strong>{so_viec}</strong> việc cần làm</span>"]
+                f"<span><strong>{so_viec}</strong> công việc được phân công</span>"]
     if kq.get("tong_giay", 0) >= 5:   # mở lại kết quả cũ chỉ mất vài giây: không hiện cho đỡ gây hiểu nhầm
-        thong_so.append(f"<span>Xử lý trong <strong>{phut_doc(kq['tong_giay'])}</strong></span>")
+        thong_so.append(f"<span>Thời gian xử lý <strong>{phut_doc(kq['tong_giay'])}</strong></span>")
     st.markdown(f'<div class="dau"><h1>{e(ten_cuoc_hop(kq["transcript"]))}</h1></div>'
                 f'<div class="thong-so" data-so-nguoi="{so_nguoi}">{"".join(thong_so)}</div>',
                 unsafe_allow_html=True)
@@ -643,27 +704,28 @@ def hien_ket_qua(kq):
                  autoplay=st.session_state.get("tu_phat", False))
 
     # Chức năng phụ gói trong một mục đóng sẵn; key giữ mục đang mở sau mỗi lần gõ tên
-    with st.expander("Đặt tên người nói, sửa số người nói", icon=":material/badge:", key="mo_cong_cu"):
+    with st.expander("Đặt tên và điều chỉnh người nói", icon=":material/badge:", key="mo_cong_cu"):
         st.markdown('<div class="muc">Đặt tên người nói</div>', unsafe_allow_html=True)
-        st.caption("Gõ tên thật thay cho Người A, B... Tên tự lưu, hiện trong lời thoại và file tải về.")
+        st.caption("Nhập tên thật để thay cho Người nói A, B... Tên được lưu tự động và áp dụng cho hội thoại và "
+                   "tệp tải xuống.")
         cot = st.columns(min(4, len(mau)) or 1)
         for i, n in enumerate(mau):
-            cot[i % len(cot)].text_input(f"Người {n}", key=khoa_ten(kq, n), placeholder=f"Người {n}",
+            cot[i % len(cot)].text_input(f"Người nói {n}", key=khoa_ten(kq, n), placeholder=f"Người nói {n}",
                                          on_change=luu_ten_nguoi, args=(kq, list(mau)))
         if st.session_state["co_am_thanh"]:
             import chuyen_giong_noi as asr
             if asr.tep_chu_da_nghe(am_thanh).exists():
-                st.markdown(f'<div class="muc">Sửa số người nói<small>máy đếm được {so_nguoi}</small></div>',
+                st.markdown(f'<div class="muc">Điều chỉnh số người nói<small>hệ thống nhận diện được {so_nguoi}</small></div>',
                             unsafe_allow_html=True)
                 c1, c2 = st.columns([1, 2], vertical_alignment="bottom")
-                so_moi = c1.number_input("Số người có nói", min_value=1, max_value=30,
+                so_moi = c1.number_input("Số người nói thực tế", min_value=1, max_value=30,
                                          value=max(1, int(so_nguoi)), step=1, key="so_nguoi_tach_lai")
-                bam = c2.button("Chia lại người nói", key="nut_tach_lai")
-                st.caption(f"Chỉ dùng khi máy đếm sai. Máy chia lại câu cho từng người, không nghe lại từ đầu: "
-                           f"mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}.")
+                bam = c2.button("Nhận diện lại", key="nut_tach_lai")
+                st.caption(f"Chỉ dùng khi số người nói chưa đúng. Hệ thống phân chia lại câu cho từng người mà không "
+                           f"cần chuyển giọng nói lại, mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}.")
                 if bam:
                     moi = chay_co_tien_do(am_thanh, int(so_moi), chi_tach_lai=True,
-                                          uoc_tinh=do_dai * HE_SO_TACH_BIET_SO_NGUOI)
+                                          uoc_tinh=do_dai * HE_SO_TACH_BIET_SO_NGUOI, do_dai=do_dai)
                     if moi is not None:
                         moi["am_thanh"] = am_thanh
                         ghi_ban_sua(moi, ten_nguoi=None)   # chia lại thì Người A, B... đã đổi, tên cũ không còn đúng
@@ -673,7 +735,7 @@ def hien_ket_qua(kq):
                         st.rerun()
 
     # key: bấm nút nghe trong tab Lời thoại thì trang chạy lại nhưng vẫn ở tab đó
-    tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Lời thoại", "Tải về"], key="tab_ket_qua")
+    tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Hội thoại", "Tải xuống"], key="tab_ket_qua")
     with tab1:
         hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
     with tab2:
@@ -685,15 +747,15 @@ def hien_ket_qua(kq):
 
 def hien_trang_trong():
     st.markdown(
-        '<div class="trong"><h1>Tóm tắt cuộc họp từ file ghi âm</h1>'
-        '<p class="dan">Hệ thống chuyển giọng nói trong file ghi âm cuộc họp tiếng Việt thành văn bản, nhận diện người '
-        'nói, rồi tóm tắt nội dung chính, quyết định, việc cần làm và lịch họp tiếp theo.</p>'
+        '<div class="trong"><h1>Tóm tắt cuộc họp từ bản ghi âm</h1>'
+        '<p class="dan">Tải lên bản ghi âm cuộc họp tiếng Việt. Hệ thống chuyển giọng nói thành văn bản, nhận diện '
+        'người nói và tạo bản tóm tắt gồm nội dung chính, các quyết định, phân công công việc và lịch họp tiếp theo.</p>'
         '<div class="cac-buoc">'
-        '<div><b>1</b><span>Tải lên file ghi âm cuộc họp ở cột bên trái.</span></div>'
-        '<div><b>2</b><span>Bấm <strong>Tóm tắt cuộc họp</strong>. Hệ thống hiển thị tiến độ và thời gian còn lại.</span></div>'
-        '<div><b>3</b><span>Xem bản tóm tắt, nghe lại từng đoạn và tải về.</span></div>'
+        '<div><b>1</b><span>Tải lên tệp ghi âm ở khung bên trái.</span></div>'
+        '<div><b>2</b><span>Nhấn <strong>Tóm tắt cuộc họp</strong> và theo dõi tiến độ xử lý.</span></div>'
+        '<div><b>3</b><span>Xem, chỉnh sửa và tải bản tóm tắt về máy.</span></div>'
         '</div>'
-        '<div class="ghi-chu">Toàn bộ xử lý chạy trên máy này, không cần kết nối mạng và không gửi âm thanh ra ngoài.</div></div>',
+        '<div class="ghi-chu">Toàn bộ dữ liệu được xử lý trên máy tính này, không gửi lên Internet.</div></div>',
         unsafe_allow_html=True)
 
 
@@ -707,12 +769,12 @@ def main():
     _, chep_loi = cac_file_co_san()
     with st.sidebar:
         st.markdown('<p class="ten-ung-dung">Tóm tắt cuộc họp</p>'
-                    '<p class="mo-ta">Từ file ghi âm cuộc họp tiếng Việt đến bản tóm tắt có người nói.</p>', unsafe_allow_html=True)
+                    '<p class="mo-ta">Từ bản ghi âm cuộc họp tiếng Việt đến bản tóm tắt có phân biệt người nói.</p>', unsafe_allow_html=True)
         st.markdown('<p class="buoc">Cuộc họp</p>', unsafe_allow_html=True)
         nguon = st.radio("Lấy từ đâu", NGUON, label_visibility="collapsed")
         duong_dan = None
         if nguon == NGUON[0]:
-            tep = st.file_uploader("File ghi âm", type=[d.strip(".") for d in DUOI_AM_THANH],
+            tep = st.file_uploader("Tệp ghi âm", type=[d.strip(".") for d in DUOI_AM_THANH],
                                    label_visibility="collapsed")
             if tep is not None:
                 da_luu = st.session_state.setdefault("tep_da_luu", {})
@@ -720,28 +782,30 @@ def main():
                     da_luu[tep.file_id] = luu_tep_tai_len(THU_MUC_AM_THANH, tep.name, tep.getbuffer())
                 duong_dan = Path(da_luu[tep.file_id])
                 if duong_dan.name != Path(tep.name).name:
-                    st.caption(f"Đã có file khác cùng tên, file này được lưu thành {duong_dan.name}.")
+                    st.caption(f"Đã có tệp khác cùng tên; tệp này được lưu với tên {duong_dan.name}.")
         else:
             if chep_loi:
                 duong_dan = st.selectbox("Chọn cuộc họp", chep_loi, format_func=ten_cuoc_hop,
-                                         help="Mới làm gần nhất ở trên cùng. Mở ra chỉ mất vài giây.")
+                                         help="Sắp xếp theo thời gian xử lý, mới nhất ở trên cùng.")
             else:
-                st.caption("Chưa có cuộc họp nào. Tải một file ghi âm lên để bắt đầu.")
+                st.caption("Chưa có cuộc họp nào được xử lý. Tải lên tệp ghi âm để bắt đầu.")
 
         # Số người nói: máy tự đếm (đúng 97-99% trên họp thật). Đếm sai thì sửa ở trang kết quả.
-        so_nguoi, uoc_tinh = 0, 0.0
+        so_nguoi, uoc_tinh, giay = 0, 0.0, 0.0
         if nguon == NGUON[0]:
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
                     uoc_tinh = giay * (HE_SO_NGHE + HE_SO_TACH)
-                    st.markdown(f'<p class="uoc-tinh">Độ dài {phut_doc_du(giay)}. Thời gian xử lý ước tính: khoảng '
-                                f'{phut_doc(uoc_tinh)}.</p>', unsafe_allow_html=True)
+                    st.markdown(f'<p class="uoc-tinh">Thời lượng {phut_doc_du(giay)}. Thời gian xử lý dự kiến khoảng '
+                                f'{phut_doc(uoc_tinh)}.</p><p class="ly-do">Toàn bộ xử lý diễn ra trên máy tính này '
+                                f'để bảo mật nội dung cuộc họp, nên thời gian phụ thuộc cấu hình máy.</p>',
+                                unsafe_allow_html=True)
         bam = st.button("Xem bản tóm tắt" if nguon == NGUON[1] else "Tóm tắt cuộc họp", type="primary",
                         disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:
-        kq = chay_co_tien_do(duong_dan, int(so_nguoi), uoc_tinh=uoc_tinh)
+        kq = chay_co_tien_do(duong_dan, int(so_nguoi), uoc_tinh=uoc_tinh, do_dai=giay)
         if kq is not None:
             kq["am_thanh"] = duong_dan if Path(duong_dan).suffix.lower() in DUOI_AM_THANH \
                 else tim_am_thanh(Path(duong_dan).stem)
