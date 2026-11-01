@@ -126,9 +126,10 @@ chọn Send to → Desktop (create shortcut). Trình duyệt tự mở `http://l
 
 - "Xem lại cuộc họp đã làm" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ lập lại biên bản (vài giây).
   Hợp với cuộc họp dài đã chạy từ trước.
-- Số người nói để 0 thì máy tự đếm. Nếu máy đếm sai, mở "Sai số người? Sửa ở đây" dưới kết quả và nhập số đúng.
-  Máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
-- "Đặt tên người nói" thay Người A, B bằng tên thật. Tên hiện trong lời thoại và trong file tải về, tự lưu lại.
+- Máy tự đếm số người nói. Mục "Đặt tên người nói, sửa số người nói" (đóng sẵn, dưới trình phát):
+  thay Người A, B bằng tên thật (tự lưu, hiện trong lời thoại và file tải về); nếu máy đếm sai thì nhập số đúng,
+  máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
+- Tab Lời thoại có dải "Ai nói lúc nào" (mỗi màu một người) phía trên lời thoại.
 - Bấm mốc thời gian (cạnh việc cần làm, quyết định, lời thoại) để nghe lại đúng đoạn đó.
 - Bật "Sửa biên bản" để sửa nội dung, thêm hoặc xoá việc cần làm, quyết định trước khi tải về. Bản sửa và tên người
   nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản máy làm vẫn giữ nguyên, khôi phục được.

@@ -55,7 +55,7 @@ LOI_DE_HIEU = [
     ("Xong", None),
     ("  (", None),
 ]
-NGUON = ["Tải file ghi âm mới", "File đã tải lên trước đây", "Xem lại cuộc họp đã làm"]
+NGUON = ["Tải file ghi âm mới", "Xem lại cuộc họp đã làm"]
 
 CSS = """
 <style>
@@ -87,7 +87,8 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .chu-giai span { display: inline-flex; align-items: center; gap: .45rem; }
 .chu-giai i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .chu-giai em { font-style: normal; color: var(--phu); }
-.nhan-dai { font-weight: 600; margin: 0 0 .5rem; }
+.nhan-dai { font-weight: 600; margin: .4rem 0 .5rem; }
+.chu-giai { margin-bottom: 1.4rem !important; }
 .nhan-dai small { color: var(--phu); font-weight: 400; margin-left: .4rem; font-size: .88rem; }
 
 /* Biên bản */
@@ -631,28 +632,30 @@ def hien_ket_qua(kq):
                 f'<div class="thong-so" data-so-nguoi="{so_nguoi}">{"".join(thong_so)}</div>',
                 unsafe_allow_html=True)
 
-    hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai)
+    if st.session_state["co_am_thanh"]:
+        # autoplay giữ nguyên sau lần bấm đầu: trình phát không bị dựng lại (và không dừng) khi gõ tên, đổi tab...
+        st.audio(str(am_thanh), start_time=st.session_state.get("nghe_tu", 0),
+                 autoplay=st.session_state.get("tu_phat", False))
 
-    # key: giữ ô đang mở sau mỗi lần gõ tên (không có key thì trang chạy lại sẽ đóng ô)
-    with st.expander("Đặt tên người nói", icon=":material/badge:", key="mo_dat_ten"):
-        st.caption("Nghe lại vài câu rồi gõ tên thật (ví dụ Lan, thầy Minh). Tên tự lưu, hiện trong lời thoại "
-                   "và file tải về.")
+    # Chức năng phụ gói trong một mục đóng sẵn; key giữ mục đang mở sau mỗi lần gõ tên
+    with st.expander("Đặt tên người nói, sửa số người nói", icon=":material/badge:", key="mo_cong_cu"):
+        st.markdown('<div class="muc">Đặt tên người nói</div>', unsafe_allow_html=True)
+        st.caption("Gõ tên thật thay cho Người A, B... Tên tự lưu, hiện trong lời thoại và file tải về.")
         cot = st.columns(min(4, len(mau)) or 1)
         for i, n in enumerate(mau):
             cot[i % len(cot)].text_input(f"Người {n}", key=khoa_ten(kq, n), placeholder=f"Người {n}",
                                          on_change=luu_ten_nguoi, args=(kq, list(mau)))
-
-    if st.session_state["co_am_thanh"]:
-        import chuyen_giong_noi as asr
-        if asr.tep_chu_da_nghe(am_thanh).exists():
-            with st.expander(f"Máy nhận ra {so_nguoi} người nói. Sai số người? Sửa ở đây",
-                             icon=":material/group:", key="mo_chia_lai"):
+        if st.session_state["co_am_thanh"]:
+            import chuyen_giong_noi as asr
+            if asr.tep_chu_da_nghe(am_thanh).exists():
+                st.markdown(f'<div class="muc">Sửa số người nói<small>máy đếm được {so_nguoi}</small></div>',
+                            unsafe_allow_html=True)
                 c1, c2 = st.columns([1, 2], vertical_alignment="bottom")
                 so_moi = c1.number_input("Số người có nói", min_value=1, max_value=30,
                                          value=max(1, int(so_nguoi)), step=1, key="so_nguoi_tach_lai")
                 bam = c2.button("Chia lại người nói", key="nut_tach_lai")
-                st.caption(f"Nhập đúng số người có nói trong cuộc họp. Máy chia lại câu cho từng người, không "
-                           f"nghe lại từ đầu: mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}.")
+                st.caption(f"Chỉ dùng khi máy đếm sai. Máy chia lại câu cho từng người, không nghe lại từ đầu: "
+                           f"mất khoảng {phut_doc(do_dai * HE_SO_TACH_BIET_SO_NGUOI)}.")
                 if bam:
                     moi = chay_co_tien_do(am_thanh, int(so_moi), chi_tach_lai=True,
                                           uoc_tinh=do_dai * HE_SO_TACH_BIET_SO_NGUOI)
@@ -663,15 +666,13 @@ def hien_ket_qua(kq):
                             st.session_state.pop(khoa_ten(kq, n), None)
                         st.session_state["ket_qua"] = moi
                         st.rerun()
-        # autoplay giữ nguyên sau lần bấm đầu: trình phát không bị dựng lại (và không dừng) khi gõ tên, đổi tab...
-        st.audio(str(am_thanh), start_time=st.session_state.get("nghe_tu", 0),
-                 autoplay=st.session_state.get("tu_phat", False))
 
     # key: bấm nút nghe trong tab Lời thoại thì trang chạy lại nhưng vẫn ở tab đó
     tab1, tab2, tab3 = st.tabs(["Biên bản", "Lời thoại", "Tải về"], key="tab_ket_qua")
     with tab1:
         hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
     with tab2:
+        hien_dai_nguoi_noi(kq, cac_cau, nhan, mau, do_dai)
         hien_loi_thoai(kq, cac_cau, nhan, mau)
     with tab3:
         hien_tai_ve(kq, ket_qua, cac_cau, nhan, do_dai)
@@ -683,9 +684,9 @@ def hien_trang_trong():
         '<p class="dan">Đưa vào file ghi âm cuộc họp tiếng Việt. Máy nghe, nhận ra ai nói câu nào, rồi lập biên bản: '
         'nội dung chính, quyết định, việc cần làm và lịch họp sau.</p>'
         '<div class="cac-buoc">'
-        '<div><b>1</b><span>Chọn file ghi âm ở cột bên trái, hoặc xem lại một cuộc họp đã làm.</span></div>'
+        '<div><b>1</b><span>Chọn file ghi âm ở cột bên trái.</span></div>'
         '<div><b>2</b><span>Bấm <strong>Lập biên bản</strong>. Máy báo đang làm gì và còn bao lâu.</span></div>'
-        '<div><b>3</b><span>Đọc biên bản, nghe lại, tìm trong lời thoại và tải file về.</span></div>'
+        '<div><b>3</b><span>Đọc biên bản và tải về.</span></div>'
         '</div>'
         '<div class="ghi-chu">Mọi thứ chạy trên máy này, không gửi âm thanh đi đâu và không cần mạng.</div></div>',
         unsafe_allow_html=True)
@@ -698,7 +699,7 @@ def main():
     st.set_page_config(page_title="Biên bản họp", page_icon="📝", layout="wide", initial_sidebar_state="expanded")
     st.markdown(CSS, unsafe_allow_html=True)
 
-    am_thanh, chep_loi = cac_file_co_san()
+    _, chep_loi = cac_file_co_san()
     with st.sidebar:
         st.markdown('<p class="ten-ung-dung">Biên bản họp</p>'
                     '<p class="mo-ta">Ghi âm tiếng Việt thành biên bản có tên người nói.</p>', unsafe_allow_html=True)
@@ -715,11 +716,6 @@ def main():
                 duong_dan = Path(da_luu[tep.file_id])
                 if duong_dan.name != Path(tep.name).name:
                     st.caption(f"Đã có file khác cùng tên, file này được lưu thành {duong_dan.name}.")
-        elif nguon == NGUON[1]:
-            if am_thanh:
-                duong_dan = st.selectbox("File", am_thanh, format_func=lambda p: p.name)
-            else:
-                st.caption("Chưa có file nào. Chọn “Tải file ghi âm mới” để thêm.")
         else:
             if chep_loi:
                 duong_dan = st.selectbox("Chọn cuộc họp", chep_loi, format_func=ten_cuoc_hop,
@@ -727,23 +723,16 @@ def main():
             else:
                 st.caption("Chưa có cuộc họp nào. Tải một file ghi âm lên để bắt đầu.")
 
+        # Số người nói: máy tự đếm (đúng 97-99% trên họp thật). Đếm sai thì sửa ở trang kết quả.
         so_nguoi, uoc_tinh = 0, 0.0
-        if nguon != NGUON[2]:
-            with st.expander("Tuỳ chọn: số người nói"):
-                so_nguoi = st.number_input("Số người có nói (0 = máy tự đếm)", min_value=0, max_value=30, value=0,
-                                           step=1)
-                st.caption("Nên để 0: máy tự đếm đúng trên các cuộc họp thật đã thử. Chỉ nhập khi biết chắc và "
-                           "ai cũng nói nhiều. Nếu có người chỉ nói một hai câu, nhập số dễ làm máy chia sai.")
+        if nguon == NGUON[0]:
             if duong_dan is not None:
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
-                    import tach_nguoi_noi as tnn
-                    he_so_tach = HE_SO_TACH_BIET_SO_NGUOI if (so_nguoi and tnn.doc_toc_do_may().get(
-                        "buoc_biet_so_nguoi")) else HE_SO_TACH
-                    uoc_tinh = giay * (HE_SO_NGHE + he_so_tach)
+                    uoc_tinh = giay * (HE_SO_NGHE + HE_SO_TACH)
                     st.markdown(f'<p class="uoc-tinh">File dài {phut_doc_du(giay)}. Lập biên bản mất khoảng '
                                 f'{phut_doc(uoc_tinh)}.</p>', unsafe_allow_html=True)
-        bam = st.button("Mở biên bản" if nguon == NGUON[2] else "Lập biên bản", type="primary",
+        bam = st.button("Mở biên bản" if nguon == NGUON[1] else "Lập biên bản", type="primary",
                         disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:
