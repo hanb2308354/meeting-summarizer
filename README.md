@@ -9,8 +9,8 @@
 
 | Thành viên  | MSSV     | Phụ trách                                                                            |
 | ----------- | -------- | ------------------------------------------------------------------------------------ |
-| Tô Tiểu Hân | B2308354 | Nhận dạng giọng nói (`src/asr`), tiền xử lý văn bản (`src/tien_xu_ly`), ghép nối hệ thống, giao diện demo, đánh giá kết quả |
-| Lê Tuấn Anh | B2308345 | Xử lý văn bản (`src/nlp`): chuẩn hóa, tách từ, tóm tắt, trích xuất thông tin         |
+| Tô Tiểu Hân | B2308354 | Nhận dạng giọng nói và tách người nói (`src/asr`), tiền xử lý văn bản (`src/tien_xu_ly`), ghép nối hệ thống, giao diện; đánh giá phần nhận dạng giọng nói và tách người nói |
+| Lê Tuấn Anh | B2308345 | Xử lý văn bản (`src/nlp`): chuẩn hóa, tách từ, tóm tắt, trích xuất thông tin; đánh giá kết quả đầu ra của hệ thống (bản tóm tắt, quyết định, phân công công việc, lịch họp) |
 
 ## Luồng xử lý
 
@@ -477,11 +477,12 @@ Hướng mở rộng: gắn hạn theo vị trí (hạn đứng trước việc,
 
 - [x] Chọn công cụ nhận dạng giọng nói: faster-whisper, model `medium`, int8
 - [x] Code chuyển ghi âm thành JSON
-- [x] Tách người nói (pyannote community-1), nhãn A, B, C; chờ đo trên buổi họp thật
+- [x] Tách người nói (pyannote community-1), nhãn A, B, C; đã đo trên 3 cuộc họp thật
 - [x] Xử lý văn bản (`src/nlp`):
   - [x] Chuẩn hóa và tách từ
   - [x] Tóm tắt
   - [x] Trích xuất thông tin
-- [ ] Ghép nối toàn bộ hệ thống
-- [ ] Giao diện demo
-- [ ] Đánh giá kết quả (WER, độ chính xác trích xuất)
+- [x] Ghép nối toàn bộ hệ thống
+- [x] Giao diện
+- [x] Đánh giá nhận dạng giọng nói và tách người nói (Hân)
+- [ ] Đánh giá kết quả đầu ra: tóm tắt, trích xuất trên cuộc họp thật (Anh)
