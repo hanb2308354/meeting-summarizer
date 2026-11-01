@@ -1,5 +1,4 @@
 venv/
-venv_loc_on/
 __pycache__/
 *.wav
 *.mp3

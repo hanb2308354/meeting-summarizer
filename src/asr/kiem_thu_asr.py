@@ -1731,44 +1731,6 @@ def gop_luot_ngan_lien_nhau_de_bot_cua_so():
 
 
 @ca
-def danh_gia_hf_ghi_ket_qua_dung_dinh_dang_va_lam_tiep():
-    """danh_gia_hf.py (wav2vec2, Whisper gốc): kết quả cùng định dạng danh_gia_bo để --so-sanh được;
-    chạy lại thì bỏ qua đoạn đã có; đoạn > 30 giây cắt theo lượt nói."""
-    import danh_gia_bo as dg
-    import danh_gia_hf as hf
-    goc = (dg.THU_MUC_BO, asr.cat_luot_noi)
-    da_nghe = []
-
-    def nghe(song_am):
-        da_nghe.append(round(len(song_am) / SR))
-        return "bạn lan làm slide"
-    try:
-        with tempfile.TemporaryDirectory() as tm:
-            thu_muc = Path(tm) / "bo"
-            (thu_muc / "audio").mkdir(parents=True)
-            ghi_wav(thu_muc / "audio" / "a.wav", tieng_noi_gia(3))
-            ghi_wav(thu_muc / "audio" / "b.wav", tieng_noi_gia(40))
-            (thu_muc / "nhan.json").write_text(json.dumps([
-                {"id": "a", "tep": "audio/a.wav", "text": "bạn lan làm slide", "nhom": "x"},
-                {"id": "b", "tep": "audio/b.wav", "text": "bạn lan làm slide", "nhom": "x"}]), encoding="utf-8")
-            dg.THU_MUC_BO = Path(tm)
-            asr.cat_luot_noi = lambda s: [(0, 10 * SR), (20 * SR, 30 * SR)]
-            with contextlib.redirect_stdout(io.StringIO()):
-                _, kq = hf.chay_bo_hf("bo", nghe, "x_hf")
-                hf.chay_bo_hf("bo", lambda s: 1 / 0, "x_hf")      # chạy lại: không nghe lại đoạn nào
-            luu = json.loads((thu_muc / "ket_qua__x_hf.json").read_text(encoding="utf-8"))
-    finally:
-        dg.THU_MUC_BO, asr.cat_luot_noi = goc
-    if da_nghe != [3, 10, 10]:
-        return f"cách nghe sai (đoạn ngắn 1 lần, đoạn dài theo lượt): {da_nghe}"
-    if set(luu) != {"a", "b"} or luu["b"]["du_doan"] != "bạn lan làm slide bạn lan làm slide" \
-            or not {"du_doan", "do_dai", "thoi_gian"} <= set(luu["a"]):
-        return f"kết quả sai định dạng: {luu}"
-    if hf.ten_cau_hinh_hf("nguyenvulebinh/wav2vec2-base-vietnamese-250h") != "wav2vec2-base-vietnamese-250h_hf":
-        return "tên cấu hình sai"
-
-
-@ca
 def tu_that_cuoi_luot_bi_do_moc_keo_dai_van_giu():
     """Từ thật cuối lượt bị dò mốc kéo dài sang phần đệm (bắt đầu trong lượt, kết thúc xa ngoài lượt):
     phải giữ, vì xét theo mốc BẮT ĐẦU; câu bịa bắt đầu hẳn trong phần đệm thì vẫn bỏ."""

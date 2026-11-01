@@ -1,9 +1,0 @@
-# Separate venv ONLY for src/asr/loc_on_hoc_sau.py (deep-learning noise filter experiment).
-# deepfilternet 0.5.6 needs numpy<2 and torchaudio 2.0, which conflict with the main venv. Do not install in venv.
-#     py -3.11 -m venv venv_loc_on
-#     .\venv_loc_on\Scripts\python -m pip install -r requirements_loc_on.txt
-# (ASCII-only on purpose: old pip on Windows cannot read Vietnamese text in this file.)
-torch==2.0.1
-torchaudio==2.0.2
-numpy<2
-deepfilternet==0.5.6
