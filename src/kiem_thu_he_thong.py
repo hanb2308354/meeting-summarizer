@@ -79,7 +79,7 @@ def giao_dien_mo_duoc_va_hien_ket_qua():
     at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
     if at.exception:
         return f"mở trang lỗi: {at.exception}"
-    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã làm").run()
+    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã tóm tắt").run()
     chon = at.sidebar.selectbox[0]
     ten_hien = TEN_TAM.replace("_", " ")   # giao diện hiện tên cuộc họp không có dấu gạch dưới
     if ten_hien not in chon.options:
@@ -105,7 +105,7 @@ def mo_ket_qua_tam():
     if not tep.exists():
         tep.write_text(json.dumps(MAU, ensure_ascii=False), encoding="utf-8")
     at = AppTest.from_file(str(THU_MUC_SRC / "giao_dien.py"), default_timeout=120).run()
-    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã làm").run()
+    at.sidebar.radio[0].set_value("Xem lại cuộc họp đã tóm tắt").run()
     at.sidebar.selectbox[0].set_value(tep.resolve() if tep.resolve() in at.sidebar.selectbox[0].options else tep).run()
     at.sidebar.button[0].click().run()
     return at
@@ -126,9 +126,9 @@ def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
     next(o for o in at.text_input if o.label == "Người B").set_value("Lan").run()
     if '"B": "Lan"' not in (tep_sua.read_text(encoding="utf-8") if tep_sua.exists() else ""):
         return "tên người nói không được lưu ra file"
-    next(t for t in at.toggle if t.label == "Sửa biên bản").set_value(True).run()
+    next(t for t in at.toggle if t.label == "Chỉnh sửa").set_value(True).run()
     next(t for t in at.text_area if t.label == "Nội dung chính").set_value("Tóm tắt sửa tay.")
-    next(b for b in at.button if b.label == "Lưu biên bản").click().run()
+    next(b for b in at.button if b.label == "Lưu bản tóm tắt").click().run()
     if at.exception:
         return f"lưu biên bản lỗi: {at.exception}"
     luu = json.loads(tep_sua.read_text(encoding="utf-8"))
@@ -141,7 +141,7 @@ def giao_dien_luu_ten_nguoi_noi_va_ban_sua():
     trang = "".join(str(m.value) for m in at.markdown)
     if "Tóm tắt sửa tay." not in trang or "Lan" not in trang:
         return "mở lại trang không còn bản sửa hoặc tên người nói"
-    next(b for b in at.button if b.label == "Khôi phục bản máy làm").click().run()
+    next(b for b in at.button if b.label == "Khôi phục bản gốc").click().run()
     if "Tóm tắt sửa tay." in "".join(str(m.value) for m in at.markdown):
         return "khôi phục bản máy làm không được"
 

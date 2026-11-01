@@ -114,27 +114,27 @@ Quy ước: nếu người nói tự xưng ("mình", "tôi", "em") thì `owner` 
 
 ## Cách chạy
 
-**Giao diện** (giao diện hoàn chỉnh của đồ án: tải file ghi âm lên, xem biên bản, lời thoại có người nói, tải về):
+**Giao diện** (giao diện hoàn chỉnh của đồ án: tải file ghi âm lên, xem bản tóm tắt, lời thoại có người nói, tải về):
 
 ```powershell
 streamlit run src/giao_dien.py
 ```
 
-Hoặc nhấp đúp `Mo_bien_ban.bat` ở thư mục gốc, không cần gõ lệnh. Muốn có lối tắt ngoài Desktop thì chuột phải vào file,
+Hoặc nhấp đúp `Mo_tom_tat_cuoc_hop.bat` ở thư mục gốc, không cần gõ lệnh. Muốn có lối tắt ngoài Desktop thì chuột phải vào file,
 chọn Send to → Desktop (create shortcut). Trình duyệt tự mở `http://localhost:8501`. Giữ cửa sổ đen mở trong lúc dùng:
 đóng cửa sổ đó là tắt giao diện.
 
-- "Xem lại cuộc họp đã làm" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ lập lại biên bản (vài giây).
+- "Xem lại cuộc họp đã tóm tắt" mở bản chép lời có sẵn trong `data/transcripts/`, chỉ tóm tắt lại (vài giây).
   Hợp với cuộc họp dài đã chạy từ trước.
 - Máy tự đếm số người nói. Mục "Đặt tên người nói, sửa số người nói" (đóng sẵn, dưới trình phát):
   thay Người A, B bằng tên thật (tự lưu, hiện trong lời thoại và file tải về); nếu máy đếm sai thì nhập số đúng,
   máy chỉ chia lại người nói (khoảng 1 lần độ dài file), không nghe lại.
 - Tab Lời thoại có dải "Ai nói lúc nào" (mỗi màu một người) phía trên lời thoại.
 - Bấm mốc thời gian (cạnh việc cần làm, quyết định, lời thoại) để nghe lại đúng đoạn đó.
-- Bật "Sửa biên bản" để sửa nội dung, thêm hoặc xoá việc cần làm, quyết định trước khi tải về. Bản sửa và tên người
-  nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản máy làm vẫn giữ nguyên, khôi phục được.
+- Bật "Chỉnh sửa" để sửa nội dung, thêm hoặc xoá việc cần làm, quyết định trước khi tải về. Bản sửa và tên người
+  nói lưu trong `data/tam/ban_sua/` (không đưa lên git); bản gốc vẫn giữ nguyên, khôi phục được.
 
-Tab **Biên bản** hiện thẳng kết quả của phần NLP (`src/nlp/chay_nlp.py`), nên sửa luật NLP thì giao diện tự đổi theo,
+Tab **Tóm tắt** hiện thẳng kết quả của phần NLP (`src/nlp/chay_nlp.py`), nên sửa luật NLP thì giao diện tự đổi theo,
 không cần sửa `src/giao_dien.py`. Giao diện đọc các trường sau, giữ nguyên tên trường là đủ:
 
 | Trường | Hiện ở |

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Giao diện demo: chọn / tải file ghi âm cuộc họp -> biên bản: tóm tắt, việc cần làm, quyết định, lịch họp sau,
+Giao diện hệ thống tóm tắt cuộc họp: tải file ghi âm -> bản tóm tắt, quyết định, việc cần làm, lịch họp sau,
 cùng lời thoại có tên người nói. Chạy trên máy, không cần mạng (mô hình và phông chữ đã để sẵn trên máy).
 
     pip install -r requirements_giao_dien.txt
@@ -37,25 +37,25 @@ HE_SO_NGHE = 2.9   # 01/11, 3 họp thật 5-20 phút: 2,5 / 3,2 / 2,9
 HE_SO_TACH = 2.3   # 01/11, máy tự đoán số người trên họp 14-20 phút: 2,26 / 2,27
 HE_SO_TACH_BIET_SO_NGUOI = 0.9
 TEN_BUOC = {
-    "nghe": "Đang nghe và ghi lại lời nói",
-    "segmentation": "Đang tìm những đoạn có người nói",
-    "speaker_counting": "Đang đếm số người nói",
-    "embeddings": "Đang nhận giọng từng người",
-    "discrete_diarization": "Đang ghép câu với người nói",
+    "nghe": "Chuyển giọng nói thành văn bản",
+    "segmentation": "Nhận diện người nói: tìm các đoạn có tiếng nói",
+    "speaker_counting": "Nhận diện người nói: xác định số người nói",
+    "embeddings": "Nhận diện người nói: trích đặc trưng giọng nói",
+    "discrete_diarization": "Nhận diện người nói: gán câu cho từng người",
 }
 # Dòng báo tiến độ của hệ thống, đổi sang lời người không chuyên đọc hiểu (None = không hiện)
 LOI_DE_HIEU = [
-    ("Đang tải mô hình nghe", "Đang chuẩn bị phần nghe tiếng Việt..."),
-    ("Đang tải mô hình tách người nói", "Đang chuẩn bị phần nhận giọng người nói..."),
-    ("Dùng bản chép lời có sẵn", "Mở lời thoại đã có, không cần nghe lại."),
-    ("Bước 1/3: tách lại", "Bước 1/3: chia lại câu cho từng người nói (không nghe lại)..."),
-    ("Bước 1/3", "Bước 1/3: nghe và nhận ra ai nói câu nào. Đây là bước lâu nhất."),
-    ("Bước 2/3", "Bước 2/3: sửa lỗi chính tả, bỏ từ đệm..."),
-    ("Bước 3/3", "Bước 3/3: viết biên bản..."),
+    ("Đang tải mô hình nghe", "Khởi động mô hình chuyển giọng nói thành văn bản..."),
+    ("Đang tải mô hình tách người nói", "Khởi động mô hình nhận diện người nói..."),
+    ("Dùng bản chép lời có sẵn", "Dùng lại bản ghi lời thoại đã có, không xử lý lại âm thanh."),
+    ("Bước 1/3: tách lại", "Bước 1/3: nhận diện lại người nói (dùng lại văn bản đã chuyển)..."),
+    ("Bước 1/3", "Bước 1/3: chuyển giọng nói thành văn bản và nhận diện người nói (bước lâu nhất)..."),
+    ("Bước 2/3", "Bước 2/3: chuẩn hoá văn bản..."),
+    ("Bước 3/3", "Bước 3/3: tóm tắt nội dung, trích quyết định và việc cần làm..."),
     ("Xong", None),
     ("  (", None),
 ]
-NGUON = ["Tải file ghi âm mới", "Xem lại cuộc họp đã làm"]
+NGUON = ["Tải lên file ghi âm", "Xem lại cuộc họp đã tóm tắt"]
 
 CSS = """
 <style>
@@ -91,7 +91,9 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .chu-giai { margin-bottom: 1.4rem !important; }
 .nhan-dai small { color: var(--phu); font-weight: 400; margin-left: .4rem; font-size: .88rem; }
 
-/* Biên bản */
+.dong-bao { font-size: .95rem; margin: .1rem 0; }
+
+/* Bản tóm tắt */
 .tom-tat { font-size: 1.06rem; line-height: 1.7; max-width: 68ch; margin: 0 0 1.6rem; }
 .muc { font-size: 1.05rem; font-weight: 600; margin: 1.6rem 0 .6rem; color: var(--chu); }
 .muc:first-child { margin-top: 0; }
@@ -318,7 +320,7 @@ def gop_luot(cac_cau, nhan):
 
 def van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai):
     """Biên bản dạng chữ thường: mở được bằng Notepad, Word, Zalo... không cần biết định dạng file."""
-    d = [f"BIÊN BẢN HỌP: {ten_cuoc_hop(kq['transcript'])}",
+    d = [f"TÓM TẮT CUỘC HỌP: {ten_cuoc_hop(kq['transcript'])}",
          f"Độ dài: {phut_doc_du(do_dai)}. Người nói: " + ", ".join(ten_nguoi(kq, n) for n in dict.fromkeys(nhan.values())),
          "", "NỘI DUNG CHÍNH", ket_qua.get("summary") or "(chưa tóm tắt được)", "", "QUYẾT ĐỊNH"]
     d += [f"- [{gio(q.get('start'))}] {q.get('text', '')}" for q in ket_qua.get("decisions") or []] or ["(không có)"]
@@ -333,7 +335,7 @@ def van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai):
 
 
 def van_ban_loi_thoai(kq, cac_cau, nhan):
-    d = [f"LỜI THOẠI: {ten_cuoc_hop(kq['transcript'])}", ""]
+    d = [f"BẢN GHI LỜI THOẠI: {ten_cuoc_hop(kq['transcript'])}", ""]
     d += [f"[{gio(l['start'])}] {ten_nguoi(kq, l['nguoi'])}: {l['text']}" for l in gop_luot(cac_cau, nhan)]
     return "\n".join(d) + "\n"
 
@@ -343,20 +345,23 @@ def van_ban_loi_thoai(kq, cac_cau, nhan):
 # ======================================================================
 def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False, uoc_tinh=0.0):
     """uoc_tinh: số giây dự kiến cả lượt chạy (0 = không biết), để báo 'còn khoảng ... phút'."""
-    khung = st.status("Đang chia lại câu cho từng người nói..." if chi_tach_lai else "Đang lập biên bản...",
+    khung = st.status("Đang nhận diện lại người nói..." if chi_tach_lai else "Đang tóm tắt cuộc họp...",
                       expanded=True)
     if uoc_tinh > 120:
-        khung.caption(f"Mất khoảng {phut_doc(uoc_tinh)}. Có thể làm việc khác, nhưng đừng đóng cửa sổ này.")
-    thanh = khung.progress(0.0, text="Đang chuẩn bị...")
+        khung.caption(f"Thời gian xử lý ước tính: khoảng {phut_doc(uoc_tinh)}. Vui lòng giữ trang này mở đến khi xong.")
+    thanh = khung.progress(0.0, text="Đang khởi động...")
     bd = time.time()
+
+    def viet(dong):   # cùng cỡ chữ với dòng tiến độ, không to hơn
+        khung.markdown(f'<p class="dong-bao">{e(dong)}</p>', unsafe_allow_html=True)
 
     def bao(dong):
         for dau, thay in LOI_DE_HIEU:
             if dong.startswith(dau):
                 if thay:
-                    khung.write(thay)
+                    viet(thay)
                 return
-        khung.write(dong)
+        viet(dong)
 
     def con_lai():
         if not uoc_tinh:
@@ -379,7 +384,7 @@ def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False, uoc_tinh=0.0):
         kq = he_thong.chay(duong_dan, so_nguoi=so_nguoi or None, bao=bao, an_chi_tiet=True, theo_doi=theo_doi,
                            chi_tach_lai_nguoi=chi_tach_lai)
     except Exception as loi:
-        khung.update(label="Chưa lập được biên bản", state="error", expanded=True)
+        khung.update(label="Không tóm tắt được cuộc họp", state="error", expanded=True)
         st.error("Máy gặp lỗi khi xử lý file này. Thử lại: kiểm tra file nghe được bình thường, đóng bớt "
                  "chương trình khác rồi bấm lại. Nếu vẫn lỗi, gửi phần chi tiết bên dưới cho người hỗ trợ.")
         with st.expander("Chi tiết lỗi (dành cho người hỗ trợ)"):
@@ -387,7 +392,7 @@ def chay_co_tien_do(duong_dan, so_nguoi, chi_tach_lai=False, uoc_tinh=0.0):
         return None
     thanh.progress(1.0, text="Xong")
     khung.update(label=f"Đã xong sau {phut_doc(time.time() - bd)}", state="complete", expanded=False)
-    st.toast("Biên bản đã xong.")
+    st.toast("Đã tóm tắt xong cuộc họp.")
     kq["tong_giay"] = time.time() - bd
     return kq
 
@@ -459,7 +464,7 @@ def form_sua_bien_ban(kq, ket_qua):
         thoi_gian = c1.text_input("Thời gian", hop.get("time") or "", placeholder="Ví dụ: 8 giờ tối thứ Tư")
         dia_diem = c2.text_input("Địa điểm", hop.get("place") or "", placeholder="Ví dụ: Google Meet")
         c1, c2, _ = st.columns([1, 1, 3])
-        luu = c1.form_submit_button("Lưu biên bản", type="primary", width="stretch")
+        luu = c1.form_submit_button("Lưu bản tóm tắt", type="primary", width="stretch")
         huy = c2.form_submit_button("Huỷ", width="stretch")
     if luu:
         viec = [{"task": d["Việc"].strip(), "owner": (d.get("Người làm") or "").strip() or None,
@@ -473,7 +478,7 @@ def form_sua_bien_ban(kq, ket_qua):
                                   "next_meeting": {"time": thoi_gian.strip() or None,
                                                    "place": dia_diem.strip() or None}})
         st.session_state["tat_sua"] = True
-        st.toast("Đã lưu biên bản.")
+        st.toast("Đã lưu bản tóm tắt.")
         st.rerun()
     if huy:
         st.session_state["tat_sua"] = True
@@ -485,12 +490,12 @@ def hien_bien_ban(kq, ket_qua, da_sua):
         st.session_state["sua_bien_ban_mo"] = False
     c1, c2, c3 = st.columns([3, 2, 1.3], vertical_alignment="center")
     if da_sua:
-        c1.markdown('<span class="da-sua">Đang hiện biên bản bạn đã sửa. Tải về cũng là bản này.</span>',
+        c1.markdown('<span class="da-sua">Đang hiển thị bản tóm tắt đã chỉnh sửa. File tải về cũng là bản này.</span>',
                     unsafe_allow_html=True)
-        if c2.button("Khôi phục bản máy làm", key="khoi_phuc", type="tertiary", icon=":material/undo:"):
+        if c2.button("Khôi phục bản gốc", key="khoi_phuc", type="tertiary", icon=":material/undo:"):
             ghi_ban_sua(kq, bien_ban=None)
             st.rerun()
-    dang_sua = c3.toggle("Sửa biên bản", key="sua_bien_ban_mo")
+    dang_sua = c3.toggle("Chỉnh sửa", key="sua_bien_ban_mo")
     if dang_sua:
         form_sua_bien_ban(kq, ket_qua)
         return
@@ -517,10 +522,10 @@ def hien_bien_ban(kq, ket_qua, da_sua):
     with phai:
         viec = ket_qua.get("tasks") or []
         st.markdown(f'<div class="muc">Việc cần làm<small>{len(viec)}</small></div>', unsafe_allow_html=True)
-        if viec:
+        if viec and st.session_state.get("co_am_thanh"):
             st.markdown('<p class="goi-y">Bấm mốc thời gian để nghe lại lúc việc đó được nhắc tới.</p>',
                         unsafe_allow_html=True)
-        else:
+        elif not viec:
             st.markdown('<p class="rong">Không có việc nào được giao.</p>', unsafe_allow_html=True)
         for i, v in enumerate(viec):
             a, b = st.columns([1, 3.2], gap="small")
@@ -585,17 +590,17 @@ def hien_loi_thoai(kq, cac_cau, nhan, mau):
 def hien_tai_ve(kq, ket_qua, cac_cau, nhan, do_dai):
     ten = Path(kq["transcript"]).stem
     for nhan_nut, mo_ta, noi_dung, ten_tep in (
-            ("Tải biên bản", "Nội dung chính, quyết định, việc cần làm. Mở bằng Notepad hoặc Word, dán vào "
-             "Zalo, email.", van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai), f"bien_ban_{ten}.txt"),
-            ("Tải lời thoại", "Toàn bộ lời nói kèm tên người nói và thời điểm.",
+            ("Tải bản tóm tắt", "Nội dung chính, quyết định, việc cần làm, cuộc họp tiếp theo. Mở bằng Notepad "
+             "hoặc Word.", van_ban_bien_ban(kq, ket_qua, cac_cau, nhan, do_dai), f"tom_tat_{ten}.txt"),
+            ("Tải bản ghi lời thoại", "Toàn bộ lời thoại kèm người nói và mốc thời gian.",
              van_ban_loi_thoai(kq, cac_cau, nhan), f"loi_thoai_{ten}.txt")):
         c1, c2 = st.columns([2, 3], vertical_alignment="center")
         c1.download_button(nhan_nut, noi_dung.encode("utf-8-sig"), file_name=ten_tep, mime="text/plain",
-                           key=ten_tep, width="stretch", type="primary" if nhan_nut == "Tải biên bản" else "secondary")
+                           key=ten_tep, width="stretch", type="primary" if nhan_nut == "Tải bản tóm tắt" else "secondary")
         c2.caption(mo_ta)
     with st.expander("File cho lập trình viên"):
-        for nhan_nut, khoa, kieu in (("Biên bản (.md)", "ket_qua_md", "text/markdown"),
-                                     ("Biên bản (.json)", "ket_qua_json", "application/json"),
+        for nhan_nut, khoa, kieu in (("Bản tóm tắt (.md)", "ket_qua_md", "text/markdown"),
+                                     ("Bản tóm tắt (.json)", "ket_qua_json", "application/json"),
                                      ("Lời thoại có người nói (.json)", "transcript", "application/json")):
             tep = Path(kq[khoa])
             if tep.exists():
@@ -668,7 +673,7 @@ def hien_ket_qua(kq):
                         st.rerun()
 
     # key: bấm nút nghe trong tab Lời thoại thì trang chạy lại nhưng vẫn ở tab đó
-    tab1, tab2, tab3 = st.tabs(["Biên bản", "Lời thoại", "Tải về"], key="tab_ket_qua")
+    tab1, tab2, tab3 = st.tabs(["Tóm tắt", "Lời thoại", "Tải về"], key="tab_ket_qua")
     with tab1:
         hien_bien_ban(kq, ket_qua, bool(ban_sua.get("bien_ban")))
     with tab2:
@@ -680,15 +685,15 @@ def hien_ket_qua(kq):
 
 def hien_trang_trong():
     st.markdown(
-        '<div class="trong"><h1>Biên bản họp từ file ghi âm</h1>'
-        '<p class="dan">Đưa vào file ghi âm cuộc họp tiếng Việt. Máy nghe, nhận ra ai nói câu nào, rồi lập biên bản: '
-        'nội dung chính, quyết định, việc cần làm và lịch họp sau.</p>'
+        '<div class="trong"><h1>Tóm tắt cuộc họp từ file ghi âm</h1>'
+        '<p class="dan">Hệ thống chuyển giọng nói trong file ghi âm cuộc họp tiếng Việt thành văn bản, nhận diện người '
+        'nói, rồi tóm tắt nội dung chính, quyết định, việc cần làm và lịch họp tiếp theo.</p>'
         '<div class="cac-buoc">'
-        '<div><b>1</b><span>Chọn file ghi âm ở cột bên trái.</span></div>'
-        '<div><b>2</b><span>Bấm <strong>Lập biên bản</strong>. Máy báo đang làm gì và còn bao lâu.</span></div>'
-        '<div><b>3</b><span>Đọc biên bản và tải về.</span></div>'
+        '<div><b>1</b><span>Tải lên file ghi âm cuộc họp ở cột bên trái.</span></div>'
+        '<div><b>2</b><span>Bấm <strong>Tóm tắt cuộc họp</strong>. Hệ thống hiển thị tiến độ và thời gian còn lại.</span></div>'
+        '<div><b>3</b><span>Xem bản tóm tắt, nghe lại từng đoạn và tải về.</span></div>'
         '</div>'
-        '<div class="ghi-chu">Mọi thứ chạy trên máy này, không gửi âm thanh đi đâu và không cần mạng.</div></div>',
+        '<div class="ghi-chu">Toàn bộ xử lý chạy trên máy này, không cần kết nối mạng và không gửi âm thanh ra ngoài.</div></div>',
         unsafe_allow_html=True)
 
 
@@ -696,13 +701,13 @@ def hien_trang_trong():
 # TRANG
 # ======================================================================
 def main():
-    st.set_page_config(page_title="Biên bản họp", page_icon="📝", layout="wide", initial_sidebar_state="expanded")
+    st.set_page_config(page_title="Tóm tắt cuộc họp", page_icon="📝", layout="wide", initial_sidebar_state="expanded")
     st.markdown(CSS, unsafe_allow_html=True)
 
     _, chep_loi = cac_file_co_san()
     with st.sidebar:
-        st.markdown('<p class="ten-ung-dung">Biên bản họp</p>'
-                    '<p class="mo-ta">Ghi âm tiếng Việt thành biên bản có tên người nói.</p>', unsafe_allow_html=True)
+        st.markdown('<p class="ten-ung-dung">Tóm tắt cuộc họp</p>'
+                    '<p class="mo-ta">Từ file ghi âm cuộc họp tiếng Việt đến bản tóm tắt có người nói.</p>', unsafe_allow_html=True)
         st.markdown('<p class="buoc">Cuộc họp</p>', unsafe_allow_html=True)
         nguon = st.radio("Lấy từ đâu", NGUON, label_visibility="collapsed")
         duong_dan = None
@@ -730,9 +735,9 @@ def main():
                 giay = do_dai_am_thanh(duong_dan)
                 if giay:
                     uoc_tinh = giay * (HE_SO_NGHE + HE_SO_TACH)
-                    st.markdown(f'<p class="uoc-tinh">File dài {phut_doc_du(giay)}. Lập biên bản mất khoảng '
+                    st.markdown(f'<p class="uoc-tinh">Độ dài {phut_doc_du(giay)}. Thời gian xử lý ước tính: khoảng '
                                 f'{phut_doc(uoc_tinh)}.</p>', unsafe_allow_html=True)
-        bam = st.button("Mở biên bản" if nguon == NGUON[1] else "Lập biên bản", type="primary",
+        bam = st.button("Xem bản tóm tắt" if nguon == NGUON[1] else "Tóm tắt cuộc họp", type="primary",
                         disabled=duong_dan is None, width="stretch")
 
     if bam and duong_dan is not None:

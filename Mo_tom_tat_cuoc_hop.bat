@@ -1,5 +1,5 @@
 @echo off
-rem Nhap dup file nay de mo giao dien Bien ban hop (khong can go lenh).
+rem Nhap dup file nay de mo giao dien Tom tat cuoc hop (khong can go lenh).
 cd /d "%~dp0"
 set PYTHONUTF8=1
 if not exist "venv\Scripts\activate.bat" (
@@ -13,7 +13,7 @@ if not exist "%USERPROFILE%\.streamlit\credentials.toml" (
   mkdir "%USERPROFILE%\.streamlit" 2>nul
   > "%USERPROFILE%\.streamlit\credentials.toml" (echo [general]& echo email = "")
 )
-echo Dang mo giao dien Bien ban hop, trinh duyet se tu mo sau vai giay.
+echo Dang mo giao dien Tom tat cuoc hop, trinh duyet se tu mo sau vai giay.
 echo Giu cua so nay mo trong luc dung. Dong cua so nay la tat giao dien.
 streamlit run src\giao_dien.py
 pause
