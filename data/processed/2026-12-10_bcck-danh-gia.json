@@ -1,0 +1,332 @@
+[
+  {
+    "stt": 0,
+    "speaker": "A",
+    "start": 5.01,
+    "end": 19.63,
+    "goc": "em xin chào cô nhóm chúng em là nhóm bốn nhóm chúng em phụ trách chủ đề vốn là nhóm phụ trách công tác khảo sát và báo cáo sự hài lòng của nhân viên về công tác lương thưởng phúc lợi em tên là dương thị thu ngân mã số sinh viên là a hai hai không không mười hai.",
+    "sach": "em xin chào cô nhóm chúng em là nhóm bốn nhóm chúng em phụ trách chủ đề vốn là nhóm phụ trách công tác khảo sát và báo cáo sự hài lòng của nhân viên về công tác lương thưởng phúc lợi em tên là dương thị thu ngân mã số sinh viên là a hai hai không không mười hai.",
+    "tach_tu": "em xin chào cô nhóm chúng em là nhóm bốn nhóm chúng em phụ_trách chủ_đề vốn là nhóm phụ_trách công_tác khảo_sát và báo_cáo sự hài_lòng của nhân_viên về công_tác lương thưởng phúc_lợi em tên là dương thị thu_ngân mã_số sinh_viên là a hai hai không không mười hai .",
+    "xa_giao": false
+  },
+  {
+    "stt": 1,
+    "speaker": "B",
+    "start": 21.01,
+    "end": 25.71,
+    "goc": "em tên là hà thị quỳnh thoa mã số sinh viên a hai hai không không không mười ba",
+    "sach": "em tên là hà thị quỳnh thoa mã số sinh viên a hai hai không không không mười ba",
+    "tach_tu": "em tên là hà_thị quỳnh thoa mã_số sinh_viên a hai hai không không không mười ba",
+    "xa_giao": false
+  },
+  {
+    "stt": 2,
+    "speaker": "C",
+    "start": 25.71,
+    "end": 31.99,
+    "goc": "em tên là hoàng phương ly mã số sinh viên a hai hai không không không một tám em là bùi",
+    "sach": "em tên là hoàng phương ly mã số sinh viên a hai hai không không không một tám em là bùi",
+    "tach_tu": "em tên là hoàng phương ly mã_số sinh_viên a hai hai không không không một tám em là bùi",
+    "xa_giao": false
+  },
+  {
+    "stt": 3,
+    "speaker": "D",
+    "start": 31.99,
+    "end": 35.53,
+    "goc": "ngọc quỳnh vân mã số sinh viên a hai hai không không không một.",
+    "sach": "ngọc quỳnh vân mã số sinh viên a hai hai không không không một.",
+    "tach_tu": "ngọc quỳnh vân mã_số sinh_viên a hai hai không không không một .",
+    "xa_giao": false
+  },
+  {
+    "stt": 4,
+    "speaker": "A",
+    "start": 36.94,
+    "end": 42.6,
+    "goc": "thì sau đây nhóm chúng em xin trình bày tóm tắt về nội dung buổi họp đánh giá việc triển khai dự án.",
+    "sach": "thì sau đây nhóm chúng em xin trình bày tóm tắt về nội dung buổi họp đánh giá việc triển khai dự án.",
+    "tach_tu": "thì sau đây nhóm chúng em xin trình_bày tóm_tắt về nội_dung buổi họp đánh_giá việc triển_khai dự_án .",
+    "xa_giao": false
+  },
+  {
+    "stt": 5,
+    "speaker": "A",
+    "start": 44.66,
+    "end": 54.52,
+    "goc": "xin chào mọi người cám ơn mọi người đã dành một ít phút thời gian để đến với buổi họp về việc mình đánh giá việc triển khai dự án khảo sát và báo cáo mức độ hài lòng của nhân",
+    "sach": "xin chào mọi người cám ơn mọi người đã dành một ít phút thời gian để đến với buổi họp về việc mình đánh giá việc triển khai dự án khảo sát và báo cáo mức độ hài lòng của nhân",
+    "tach_tu": "xin chào mọi người cám_ơn mọi người đã dành một_ít phút thời_gian để đến với buổi họp về việc mình đánh_giá việc triển_khai dự_án khảo_sát và báo_cáo mức_độ hài_lòng của nhân",
+    "xa_giao": false
+  },
+  {
+    "stt": 6,
+    "speaker": "A",
+    "start": 54.52,
+    "end": 65.8,
+    "goc": "viên về chế độ lương thưởng phúc lợi của tập đoàn virus mình vào năm hai không hai lăm vừa qua thì qua một quãng thời gian chúng ta đã thực hiện cũng như là tôi đã triển khai về dự án.",
+    "sach": "viên về chế độ lương thưởng phúc lợi của tập đoàn virus mình vào năm hai không hai lăm vừa qua thì qua một quãng thời gian chúng ta đã thực hiện cũng như là tôi đã triển khai về dự án.",
+    "tach_tu": "viên về chế_độ lương thưởng phúc_lợi của tập_đoàn virus mình vào năm hai không hai lăm vừa_qua thì qua một quãng thời_gian chúng_ta đã thực_hiện cũng như là tôi đã triển_khai về dự_án .",
+    "xa_giao": false
+  },
+  {
+    "stt": 7,
+    "speaker": "A",
+    "start": 65.87,
+    "end": 75.49,
+    "goc": "và thực hiện thành công dự án thì nhìn chung thì tôi có một vài nhận xét như sau thì thứ nhất là dự án này đã hoàn thành được các mục tiêu đề ra rất tốt cụ",
+    "sach": "và thực hiện thành công dự án thì nhìn chung thì tôi có một vài nhận xét như sau thì thứ nhất là dự án này đã hoàn thành được các mục tiêu đề ra rất tốt cụ",
+    "tach_tu": "và thực_hiện thành_công dự_án thì nhìn_chung thì tôi có một_vài nhận_xét như sau thì thứ nhất là dự_án này đã hoàn_thành được các mục_tiêu_đề ra rất tốt_cụ",
+    "xa_giao": false
+  },
+  {
+    "stt": 8,
+    "speaker": "A",
+    "start": 75.49,
+    "end": 86.47,
+    "goc": "thể là nội dung khảo sát được xây dựng đầy đủ có định tính có định lượng khảo sát này được triển khai trong vòng ngày và đã đạt được tỷ lệ tham gia là phần trăm nhân viên.",
+    "sach": "thể là nội dung khảo sát được xây dựng đầy đủ có định tính có định lượng khảo sát này được triển khai trong vòng ngày và đã đạt được tỷ lệ tham gia là phần trăm nhân viên.",
+    "tach_tu": "thể là nội_dung khảo_sát được xây_dựng đầy_đủ có định_tính có định_lượng khảo_sát này được triển_khai trong vòng ngày và đã đạt được tỷ_lệ tham_gia là phần_trăm nhân_viên .",
+    "xa_giao": false
+  },
+  {
+    "stt": 9,
+    "speaker": "A",
+    "start": 86.46,
+    "end": 97.48,
+    "goc": "và dữ liệu sau đó cũng đã được xử lý phân tích qua các phần mềm cũng như là đã cho ra một cái kết quả là phản hồi được cái mức độ hài lòng của nhân viên từ đó mà nhận diện được",
+    "sach": "và dữ liệu sau đó cũng đã được xử lý phân tích qua các phần mềm cũng như là đã cho ra một cái kết quả là phản hồi được cái mức độ hài lòng của nhân viên từ đó mà nhận diện được",
+    "tach_tu": "và dữ_liệu sau đó cũng đã được xử_lý phân_tích qua các phần_mềm cũng như là đã cho ra một cái kết_quả là phản_hồi được cái mức_độ hài_lòng của nhân_viên từ đó mà nhận_diện được",
+    "xa_giao": false
+  },
+  {
+    "stt": 10,
+    "speaker": "A",
+    "start": 97.48,
+    "end": 109.48,
+    "goc": "các vấn đề cũng như là cái hạn chế và đề xuất ra cái giải pháp cải tiến phù hợp đối với cái chế độ lương thưởng phúc lợi hiện có của công ty thì tuy nhiên bên cạnh đó bên cạnh những cái.",
+    "sach": "các vấn đề cũng như là cái hạn chế và đề xuất ra cái giải pháp cải tiến phù hợp đối với cái chế độ lương thưởng phúc lợi hiện có của công ty thì tuy nhiên bên cạnh đó bên cạnh những cái.",
+    "tach_tu": "các vấn_đề cũng như là cái hạn_chế và đề_xuất ra cái giải_pháp cải_tiến phù_hợp đối_với cái chế_độ lương thưởng phúc_lợi hiện có của công_ty thì tuy_nhiên bên cạnh đó bên cạnh những cái .",
+    "xa_giao": false
+  },
+  {
+    "stt": 11,
+    "speaker": "A",
+    "start": 110.08,
+    "end": 121.22,
+    "goc": "những cái mục tiêu mà chúng ta đang được thì cũng có những cái hạn chế thì cái hạn chế đó chính là vẫn còn một số nhân viên chưa tham gia cái khảo sát này hoặc là trả lời khảo sát chỉ mang tính đối phó thôi nên",
+    "sach": "những cái mục tiêu mà chúng ta đang được thì cũng có những cái hạn chế thì cái hạn chế đó chính là vẫn còn một số nhân viên chưa tham gia cái khảo sát này hoặc là trả lời khảo sát chỉ mang tính đối phó thôi nên",
+    "tach_tu": "những cái mục_tiêu mà chúng_ta đang được thì cũng có những cái hạn_chế thì cái hạn_chế đó chính là vẫn còn một_số nhân_viên chưa tham_gia cái khảo_sát này hoặc là trả_lời khảo_sát chỉ mang tính đối_phó thôi nên",
+    "xa_giao": false
+  },
+  {
+    "stt": 12,
+    "speaker": "A",
+    "start": 121.22,
+    "end": 132.24,
+    "goc": "là cái kết quả khảo sát đưa ra nó vẫn chưa thực sự là mang tính toàn diện và điều này phần nào nó cũng ảnh hưởng đến mức độ chính xác khi mà đề xuất các giải pháp để có thể nâng cao được mức độ hài lòng.",
+    "sach": "là cái kết quả khảo sát đưa ra nó vẫn chưa thực sự là mang tính toàn diện và điều này phần nào nó cũng ảnh hưởng đến mức độ chính xác khi mà đề xuất các giải pháp để có thể nâng cao được mức độ hài lòng.",
+    "tach_tu": "là cái kết_quả khảo_sát đưa ra nó vẫn chưa thực_sự là mang tính toàn_diện và điều này phần_nào nó cũng ảnh_hưởng đến mức_độ chính_xác khi mà đề_xuất các giải_pháp để có_thể nâng cao được mức_độ hài_lòng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 13,
+    "speaker": "A",
+    "start": 132.46,
+    "end": 134.32,
+    "goc": "về lương hưởng phúc lợi của nhân viên.",
+    "sach": "về lương hưởng phúc lợi của nhân viên.",
+    "tach_tu": "về lương hưởng phúc_lợi của nhân_viên .",
+    "xa_giao": false
+  },
+  {
+    "stt": 14,
+    "speaker": "C",
+    "start": 137.08,
+    "end": 154.32,
+    "goc": "thì dù là kí kết quả khảo sát cho thấy là kí tỷ lệ đạt được kí mục tiêu á nó đang cao hơn kí mục tiêu mà chúng ta đề ra ban đầu là tám mươi phần trăm tức là cao hơn hai phần trăm ờ tuy nhiên thì dựa vào kí kết quả mà ngân vừa nói á thì tôi cho rằng là con số này chưa thực sự phản ánh đầy đủ và chính xác thực tế.",
+    "sach": "thì dù là kí kết quả khảo sát cho thấy là kí tỷ lệ đạt được kí mục tiêu á nó đang cao hơn kí mục tiêu mà chúng ta đề ra ban đầu là tám mươi phần trăm tức là cao hơn hai phần trăm tuy nhiên thì dựa vào kí kết quả mà ngân vừa nói á thì tôi cho rằng là con số này chưa thực sự phản ánh đầy đủ và chính xác thực tế.",
+    "tach_tu": "thì dù là kí_kết_quả khảo_sát cho thấy là kí tỷ_lệ đạt được kí mục_tiêu á nó đang cao hơn kí mục_tiêu mà chúng_ta đề ra ban_đầu là tám_mươi phần_trăm tức_là cao hơn hai phần_trăm tuy_nhiên thì dựa vào kí_kết_quả mà ngân vừa nói á thì tôi cho rằng là con_số này chưa thực_sự phản_ánh đầy_đủ và chính_xác_thực_tế .",
+    "xa_giao": false
+  },
+  {
+    "stt": 15,
+    "speaker": "C",
+    "start": 154.32,
+    "end": 171.12,
+    "goc": "rồi nguyên nhân có thể đến từ cái việc là công tác truyền thông và cách thức triển khai khảo sát chưa có đủ hấp dẫn chưa có tạo được sự quan tâm và khuyến khích cho nhân viên tham gia một cách tích cực thì cái điều này có thể ảnh hưởng đến cả cái số lượng người tham gia lẫn cái chất lượng câu trả lời ờ vì vậy.",
+    "sach": "rồi nguyên nhân có thể đến từ cái việc là công tác truyền thông và cách thức triển khai khảo sát chưa có đủ hấp dẫn chưa có tạo được sự quan tâm và khuyến khích cho nhân viên tham gia một cách tích cực thì cái điều này có thể ảnh hưởng đến cả cái số lượng người tham gia lẫn cái chất lượng câu trả lời vì vậy.",
+    "tach_tu": "rồi nguyên_nhân có_thể đến từ cái việc là công_tác truyền_thông và cách_thức triển_khai khảo_sát chưa có đủ hấp_dẫn chưa có tạo được sự quan_tâm và khuyến_khích cho nhân_viên tham_gia một_cách tích_cực thì cái điều này có_thể ảnh_hưởng đến cả cái số_lượng người tham_gia lẫn cái chất_lượng câu trả_lời vì_vậy .",
+    "xa_giao": false
+  },
+  {
+    "stt": 16,
+    "speaker": "C",
+    "start": 171.31,
+    "end": 187.13,
+    "goc": "trong cái thời gian tới tôi nghĩ là chúng ta cần phải rà soát lại và cải thiện các hình thức truyền thông đồng thời là tăng cường cái sự đa dạng và hiệu quả trong cái cách tiếp cận nhằm thu hút là nhiều nhân viên tham gia hơn và đảm bảo cái kết quả khảo sát phản ánh đúng thực trạng hơn.",
+    "sach": "trong cái thời gian tới tôi nghĩ là chúng ta cần phải rà soát lại và cải thiện các hình thức truyền thông đồng thời là tăng cường cái sự đa dạng và hiệu quả trong cái cách tiếp cận nhằm thu hút là nhiều nhân viên tham gia hơn và đảm bảo cái kết quả khảo sát phản ánh đúng thực trạng hơn.",
+    "tach_tu": "trong cái thời_gian tới tôi nghĩ là chúng_ta cần phải rà_soát lại và cải_thiện các hình_thức truyền_thông_đồng_thời là tăng_cường cái sự đa_dạng và hiệu_quả trong cái cách tiếp_cận nhằm thu_hút là nhiều nhân_viên tham_gia hơn và đảm_bảo cái kết_quả khảo_sát phản_ánh đúng thực_trạng hơn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 17,
+    "speaker": "B",
+    "start": 190.93,
+    "end": 201.81,
+    "goc": "đối với cái kết quả là tỷ lệ tám mươi hai phần trăm nhân viên tham gia khảo sát thì đây có thể xem như là một tín hiệu hết sức tích cực nó không chỉ phản ánh phản ánh cái mức độ hợp tác cao",
+    "sach": "đối với cái kết quả là tỷ lệ tám mươi hai phần trăm nhân viên tham gia khảo sát thì đây có thể xem như là một tín hiệu hết sức tích cực nó không chỉ phản ánh phản ánh cái mức độ hợp tác cao",
+    "tach_tu": "đối_với cái kết_quả là tỷ_lệ tám mươi hai phần_trăm nhân_viên tham_gia khảo_sát thì đây có_thể xem như là một tín_hiệu hết_sức tích_cực nó không chỉ phản_ánh phản_ánh cái mức_độ hợp_tác cao",
+    "xa_giao": false
+  },
+  {
+    "stt": 18,
+    "speaker": "B",
+    "start": 201.81,
+    "end": 212.33,
+    "goc": "của người lao động và còn cho thấy cái dự án của chúng ta đã vượt qua cái mục tiêu ban đầu thì điều này góp phần quan trọng trong việc nâng cao chế độ tin cậy cũng như là cái giá trị khoa học của.",
+    "sach": "của người lao động và còn cho thấy cái dự án của chúng ta đã vượt qua cái mục tiêu ban đầu thì điều này góp phần quan trọng trong việc nâng cao chế độ tin cậy cũng như là cái giá trị khoa học của.",
+    "tach_tu": "của người lao_động và còn cho thấy cái dự_án của chúng_ta đã vượt qua cái mục_tiêu ban_đầu thì điều này góp_phần quan_trọng trong việc nâng cao chế_độ tin_cậy cũng như là cái giá_trị khoa_học của .",
+    "xa_giao": false
+  },
+  {
+    "stt": 19,
+    "speaker": "B",
+    "start": 212.86,
+    "end": 224.5,
+    "goc": "dự án này thì tuy nhiên trong quá trình rà soát và xử lý dữ liệu thì tôi vẫn ghi nhận một số phiếu khảo sát trả lời chỉ mang tính hình thức qua loa điều này có thể dẫn đến là phải loại",
+    "sach": "dự án này thì tuy nhiên trong quá trình rà soát và xử lý dữ liệu thì tôi vẫn ghi nhận một số phiếu khảo sát trả lời chỉ mang tính hình thức qua loa điều này có thể dẫn đến là phải loại",
+    "tach_tu": "dự_án này thì tuy_nhiên trong quá_trình rà_soát và xử_lý dữ_liệu thì tôi vẫn ghi_nhận một_số phiếu khảo_sát trả_lời chỉ mang tính hình_thức qua_loa điều này có_thể dẫn đến là phải loại",
+    "xa_giao": false
+  },
+  {
+    "stt": 20,
+    "speaker": "B",
+    "start": 224.5,
+    "end": 236.48,
+    "goc": "bỏ những cái phiếu trả lời không hợp lệ này thực tế này thì cho thấy là vẫn còn có một số bộ phận nhân viên chưa thực sự quan tâm và chưa nhận thức đầy đủ về ý nghĩa tầm quan trọng của việc.",
+    "sach": "bỏ những cái phiếu trả lời không hợp lệ này thực tế này thì cho thấy là vẫn còn có một số bộ phận nhân viên chưa thực sự quan tâm và chưa nhận thức đầy đủ về ý nghĩa tầm quan trọng của việc.",
+    "tach_tu": "bỏ những cái phiếu trả_lời không hợp_lệ này thực_tế này thì cho thấy là vẫn còn có một_số bộ_phận nhân_viên chưa thực_sự quan_tâm và chưa nhận_thức đầy_đủ về ý_nghĩa tầm quan_trọng của việc .",
+    "xa_giao": false
+  },
+  {
+    "stt": 21,
+    "speaker": "B",
+    "start": 236.34,
+    "end": 253.72,
+    "goc": "sảo sát của dự án này từ đó có thể gây ảnh hưởng ít nhiều đến cái chất lượng dữ liệu thu thập được thì bên cạnh đó thì về việc phân tích dữ liệu ngoài cái việc mà tiếp tục sử dụng cái phần mềm sg đáp như thường lệ thì tôi đề xuất thì cân nhắc.",
+    "sach": "sảo sát của dự án này từ đó có thể gây ảnh hưởng ít nhiều đến cái chất lượng dữ liệu thu thập được thì bên cạnh đó thì về việc phân tích dữ liệu ngoài cái việc mà tiếp tục sử dụng cái phần mềm sg đáp như thường lệ thì tôi đề xuất thì cân nhắc.",
+    "tach_tu": "sảo sát của dự_án này từ đó có_thể gây ảnh_hưởng ít_nhiều đến cái chất_lượng dữ_liệu thu_thập được thì bên cạnh đó thì về việc phân_tích dữ_liệu ngoài cái việc mà tiếp_tục sử_dụng cái phần_mềm sg đáp như_thường_lệ thì tôi đề_xuất thì cân_nhắc .",
+    "xa_giao": false
+  },
+  {
+    "stt": 22,
+    "speaker": "B",
+    "start": 254.02,
+    "end": 271.78,
+    "goc": "kết hợp thêm các phần mềm khác điển hình như là smar p i o ét vi sử dụng song song hai công cụ có thể giúp là đa dạng hoá các phương pháp tiếp cận cũng như có thể kiểm tra chéo đối với kết quả giữa các mô hình phân tích thì nhờ đó có thể là có được các mối quan hệ tương quan và tác động giữa các biến có thể đánh giá một cách toàn diện và chính xác",
+    "sach": "kết hợp thêm các phần mềm khác điển hình như là smar p i o ét vi sử dụng song song hai công cụ có thể giúp là đa dạng hoá các phương pháp tiếp cận cũng như có thể kiểm tra chéo đối với kết quả giữa các mô hình phân tích thì nhờ đó có thể là có được các mối quan hệ tương quan và tác động giữa các biến có thể đánh giá một cách toàn diện và chính xác",
+    "tach_tu": "kết_hợp thêm các phần_mềm khác điển_hình_như là smar p i o ét vi sử_dụng song_song hai công_cụ có_thể giúp là đa_dạng_hoá các phương_pháp tiếp_cận cũng như có_thể kiểm_tra chéo đối_với kết_quả giữa các mô_hình phân_tích thì nhờ đó có_thể là có được các mối quan_hệ tương_quan và tác_động giữa các biến có_thể đánh_giá một_cách toàn_diện và chính_xác",
+    "xa_giao": false
+  },
+  {
+    "stt": 23,
+    "speaker": "D",
+    "start": 271.78,
+    "end": 284.0,
+    "goc": "hơn.",
+    "sach": "hơn.",
+    "tach_tu": "hơn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 24,
+    "speaker": "D",
+    "start": 275.84,
+    "end": 295.58,
+    "goc": "theo tôi thì mặc dù tổng chi phí thực hiện đã được tối ưu hóa và giảm khoảng mười phần trăm so với mức chi phí dự trù ban đầu tuy nhiên bên cạnh đó thì trong quá trình triển khai kế hoạch vẫn xuất hiện một số khoản chi phát sinh cần được xem xét và điều chỉnh kịp thời cụ thể là để đảm bảo được tiến độ thực hiện cũng như là chất lượng của công tác phương thức dữ liệu.",
+    "sach": "theo tôi thì mặc dù tổng chi phí thực hiện đã được tối ưu hóa và giảm khoảng mười phần trăm so với mức chi phí dự trù ban đầu tuy nhiên bên cạnh đó thì trong quá trình triển khai kế hoạch vẫn xuất hiện một số khoản chi phát sinh cần được xem xét và điều chỉnh kịp thời cụ thể là để đảm bảo được tiến độ thực hiện cũng như là chất lượng của công tác phương thức dữ liệu.",
+    "tach_tu": "theo tôi thì mặc_dù tổng_chi_phí thực_hiện đã được tối_ưu_hóa và giảm khoảng mười phần_trăm so với mức chi_phí dự_trù ban_đầu tuy_nhiên bên cạnh đó thì trong quá_trình triển_khai kế_hoạch vẫn xuất_hiện một_số khoản chi phát_sinh cần được xem_xét và điều_chỉnh kịp_thời cụ_thể là để đảm_bảo được tiến_độ thực_hiện cũng như là chất_lượng của công_tác phương_thức dữ_liệu .",
+    "xa_giao": false
+  },
+  {
+    "stt": 25,
+    "speaker": "D",
+    "start": 295.73,
+    "end": 300.21,
+    "goc": "nhóm thực hiện cần phải bố trí thêm nhân công làm thêm thời gian ngoài giờ.",
+    "sach": "nhóm thực hiện cần phải bố trí thêm nhân công làm thêm thời gian ngoài giờ.",
+    "tach_tu": "nhóm thực_hiện cần phải bố_trí thêm nhân_công làm thêm thời_gian ngoài giờ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 26,
+    "speaker": "D",
+    "start": 300.91,
+    "end": 314.87,
+    "goc": "ưm...kéo theo chi phí như là tiền lương phát sinh tương ứng với lại cái việc làm thêm ngoài giờ đó bên cạnh thì trong bối cảnh quá trình triển khai có sử dụng thêm các thiết bị cũng như là công",
+    "sach": "ưm...kéo theo chi phí như là tiền lương phát sinh tương ứng với lại cái việc làm thêm ngoài giờ đó bên cạnh thì trong bối cảnh quá trình triển khai có sử dụng thêm các thiết bị cũng như là công",
+    "tach_tu": "ưm ... kéo_theo chi_phí như là tiền_lương phát_sinh tương_ứng với lại cái việc_làm thêm ngoài giờ đó bên cạnh thì trong bối_cảnh quá_trình triển_khai có sử_dụng thêm các thiết_bị cũng như là công",
+    "xa_giao": false
+  },
+  {
+    "stt": 27,
+    "speaker": "D",
+    "start": 314.87,
+    "end": 325.27,
+    "goc": "cụ kỹ thuật hỗ trợ thì việc dự trù khoản chi phí rủi ro là rất cần thiết nhằm chủ động ứng phó được với các tình huống không mong muốn như là hư hỏng trục trặc hoặc là cần thay thế thiết bị.",
+    "sach": "cụ kỹ thuật hỗ trợ thì việc dự trù khoản chi phí rủi ro là rất cần thiết nhằm chủ động ứng phó được với các tình huống không mong muốn như là hư hỏng trục trặc hoặc là cần thay thế thiết bị.",
+    "tach_tu": "cụ kỹ_thuật hỗ_trợ thì việc dự_trù khoản chi_phí rủi_ro là rất cần_thiết nhằm chủ_động ứng_phó được với các tình_huống không mong_muốn như là hư_hỏng trục_trặc hoặc là cần thay_thế thiết_bị .",
+    "xa_giao": false
+  },
+  {
+    "stt": 28,
+    "speaker": "D",
+    "start": 325.28,
+    "end": 340.08,
+    "goc": "việc bổ sung các khoản chi này không chỉ giúp chúng ta có thể đảm bảo được tính liên tục của hoạt động triển khai mà còn có thể góp phần nâng cao được tính khả thi cũng như thực tế của kế hoạch thực hiện trong các điều kiện mà lỡ có phát sinh rủi ro.",
+    "sach": "việc bổ sung các khoản chi này không chỉ giúp chúng ta có thể đảm bảo được tính liên tục của hoạt động triển khai mà còn có thể góp phần nâng cao được tính khả thi cũng như thực tế của kế hoạch thực hiện trong các điều kiện mà lỡ có phát sinh rủi ro.",
+    "tach_tu": "việc bổ_sung các khoản chi này không chỉ giúp chúng_ta có_thể đảm_bảo được tính liên_tục của hoạt_động triển_khai mà còn có_thể góp_phần nâng cao được tính khả_thi cũng như thực_tế của kế_hoạch thực_hiện trong các điều_kiện mà lỡ có phát_sinh rủi_ro .",
+    "xa_giao": false
+  },
+  {
+    "stt": 29,
+    "speaker": "D",
+    "start": 340.08,
+    "end": 342.14,
+    "goc": "tôi xin hết ạ.",
+    "sach": "tôi xin hết.",
+    "tach_tu": "tôi xin hết .",
+    "xa_giao": false
+  },
+  {
+    "stt": 30,
+    "speaker": "A",
+    "start": 342.33,
+    "end": 354.31,
+    "goc": "ờ tôi rất là cảm mơn và các ý kiến người đóng góp của mọi người thì hy vọng là thông qua cái dự án này thì mỗi người mỗi thành viên của chúng ta có thể rút ra được những cái bài học kinh nghiệm và cũng như",
+    "sach": "tôi rất là cảm mơn và các ý kiến người đóng góp của mọi người thì hy vọng là thông qua cái dự án này thì mỗi người mỗi thành viên của chúng ta có thể rút ra được những cái bài học kinh nghiệm và cũng như",
+    "tach_tu": "tôi rất là cảm_mơn và các ý_kiến người đóng_góp của mọi người thì hy_vọng là thông_qua cái dự_án này thì mỗi người mỗi thành_viên của chúng_ta có_thể rút ra được những cái bài_học kinh_nghiệm và cũng như",
+    "xa_giao": false
+  },
+  {
+    "stt": 31,
+    "speaker": "A",
+    "start": 354.31,
+    "end": 366.83,
+    "goc": "là cái nhận nhìn nhận được cái ưu nhược điểm của bản thân mình trong cái dự án này thì hy vọng là trong dự án sắp tới nếu chúng ta có hợp tác với nhau thì sẽ hạn chế được những cái hạn chế mà chúng ta đã gặp.",
+    "sach": "là cái nhận nhìn nhận được cái ưu nhược điểm của bản thân mình trong cái dự án này thì hy vọng là trong dự án sắp tới nếu chúng ta có hợp tác với nhau thì sẽ hạn chế được những cái hạn chế mà chúng ta đã gặp.",
+    "tach_tu": "là cái nhận nhìn_nhận được cái ưu nhược_điểm của bản_thân mình trong cái dự_án này thì hy_vọng là trong dự_án sắp tới nếu chúng_ta có hợp_tác với nhau thì sẽ hạn_chế được những cái hạn_chế mà chúng_ta đã gặp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 32,
+    "speaker": "A",
+    "start": 365.84,
+    "end": 379.74,
+    "goc": "phải âu dự án này cũng như là hoàn thiện tốt hơn so với dự án sắp tới và sau cùng thì rất cám ơn mọi người đã đồng hành cũng như là hợp tác trong dự án này ạ cám ơn mọi người đã tham gia ạ ờ chúng ta cám ơn cô đã lắng nghe.",
+    "sach": "phải âu dự án này cũng như là hoàn thiện tốt hơn so với dự án sắp tới và sau cùng thì rất cám ơn mọi người đã đồng hành cũng như là hợp tác trong dự án này cám ơn mọi người đã tham gia chúng ta cám ơn cô đã lắng nghe.",
+    "tach_tu": "phải âu dự_án này cũng như là hoàn_thiện tốt hơn so với dự_án sắp tới và sau_cùng thì rất cám_ơn mọi người đã đồng_hành cũng như là hợp_tác trong dự_án này cám_ơn mọi người đã tham_gia chúng_ta cám_ơn cô đã lắng_nghe .",
+    "xa_giao": false
+  }
+]

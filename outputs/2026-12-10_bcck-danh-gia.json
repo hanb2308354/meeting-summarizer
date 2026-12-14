@@ -1,0 +1,118 @@
+{
+  "source": "2026-12-10_bcck-danh-gia.json",
+  "topic": "Đánh giá kết quả khảo sát và chi phí dự án",
+  "summary": "Cuộc họp bàn về kết quả khảo sát nhân viên và chi phí triển khai dự án. Tỷ lệ nhân viên tham gia khảo sát đạt 82%, được xem là tín hiệu tích cực, tuy nhiên một số phiếu trả lời mang tính hình thức, cần rà soát lại công tác truyền thông và cải thiện cách thức triển khai để thu hút nhân viên tham gia tích cực hơn. Tổng chi phí thực hiện giảm khoảng 10% so với dự trù ban đầu, nhưng cần bổ sung khoản chi phí rủi ro và bố trí nhân công làm thêm giờ để đảm bảo tiến độ và chất lượng. Các đề xuất chưa được chốt gồm việc cải thiện truyền thông, sử dụng phần mềm hỗ trợ và dự trù chi phí rủi ro.",
+  "decisions": [
+    {
+      "text": "việc bổ sung các khoản chi này không chỉ giúp chúng ta có thể đảm bảo được tính liên tục của hoạt động triển khai mà còn có thể góp phần nâng cao được tính khả thi cũng như thực tế của kế hoạch thực hiện",
+      "start": 325.28
+    }
+  ],
+  "tasks": [
+    {
+      "task": "[Đề xuất] rà soát lại và cải thiện các hình thức truyền thông",
+      "owner": null,
+      "deadline": null,
+      "start": 171.31
+    },
+    {
+      "task": "[Đề xuất] tăng cường sự đa dạng và hiệu quả trong cách tiếp cận nhằm thu hút nhiều nhân viên tham gia hơn",
+      "owner": null,
+      "deadline": null,
+      "start": 171.31
+    },
+    {
+      "task": "[Đề xuất] Thì cân nhắc",
+      "owner": null,
+      "deadline": null,
+      "start": 236.34
+    },
+    {
+      "task": "[Đề xuất] kiểm tra chéo kết quả giữa các mô hình phân tích bằng cách sử dụng song song hai công cụ",
+      "owner": null,
+      "deadline": null,
+      "start": 254.02
+    },
+    {
+      "task": "bố trí thêm nhân công làm thêm thời gian ngoài giờ",
+      "owner": "nhóm thực hiện",
+      "deadline": null,
+      "start": 295.73
+    },
+    {
+      "task": "[Đề xuất] Dự trù khoản chi phí rủi ro là rất cần thiết nhằm chủ động ứng phó được với các tình huống không mong muốn",
+      "owner": null,
+      "deadline": null,
+      "start": 300.91
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 2,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "C",
+        "noi_dung": "rà soát lại và cải thiện các hình thức truyền thông",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          16
+        ]
+      },
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "C",
+        "noi_dung": "tăng cường sự đa dạng và hiệu quả trong cách tiếp cận nhằm thu hút nhiều nhân viên tham gia hơn",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          16
+        ]
+      },
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "B",
+        "noi_dung": "kiểm tra chéo kết quả giữa các mô hình phân tích bằng cách sử dụng song song hai công cụ",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          22
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 1,
+    "viec_tu_de_xuat": 3,
+    "viec_tu_the": 1,
+    "viec_tu_cau": 1,
+    "chan_doan_viec": {
+      "viec_llm_tho": 5,
+      "viec_de_xuat": 3,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 1,
+      "thu_lai_cua_so": true,
+      "viec_sau_xac_minh": 5,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": []}",
+        "{\"tasks\": []}",
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"C\", \"noi_dung\": \"rà soát lại và cải thiện các hình thức truyền thông\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [16]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"C\", \"noi_dung\": \"tăng cường sự đa dạng và hiệu quả trong cách tiếp cận nhằm thu hút nhiều nhân viên tham gia hơn\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [16]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"B\", \"noi_dung\": \"kiểm tra chéo kết quả giữa các mô hình phân tích bằng cách sử dụng song song hai công cụ\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [22]}, {\"nguoi_thuc_hien\": [\"nhóm thực hiện\"], \"nguoi_giao\": \"D\", \"noi_dung\": \"bố trí thêm nhân công làm thêm thời gian ngoài giờ\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [25]}, {\"nguoi_thuc_hien\": [\"nhóm thực hiện\"], \"nguoi_giao\": \"D\", \"noi_dung\": \"dự trù khoản chi phí rủi ro nhằm chủ động ứng phó với các tình huống không mong muốn\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [26]}]}"
+      ]
+    },
+    "bam": "445ff0c6049bcde9d71b5db0c9fa8fcdfbb8c317",
+    "may_chu": "Colab"
+  }
+}

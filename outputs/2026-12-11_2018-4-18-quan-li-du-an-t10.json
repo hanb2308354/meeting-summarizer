@@ -1,0 +1,92 @@
+{
+  "source": "2026-12-11_2018-4-18-quan-li-du-an-t10.json",
+  "topic": "Bàn về việc phân chia và thực hiện các nhiệm vụ",
+  "summary": "Cuộc họp bàn về việc phân chia và thực hiện các nhiệm vụ. Một số ý kiến đề xuất cần xem xét lại phần imbalemen của cd neo và thêm một số nội dung vào báo cáo, tuy nhiên các ý kiến này chưa được chốt. Cuộc họp thống nhất chia ra bốn việc chính và chấp nhận phương án để như hiện tại. Ngoài ra, có đề xuất chia nhỏ các nhiệm vụ để tránh không hoàn thành trong tuần. Về lịch trình, người tham gia đề xuất nghỉ vào ba mươi tháng tư và sẽ về quê trong thời gian đó.",
+  "decisions": [
+    {
+      "text": "được thì cứ để thế là cũng được",
+      "start": 129.6
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cập nhật và sửa đổi kế hoạch trong dự án lập kế hoạch kiểm thử",
+      "owner": null,
+      "deadline": null,
+      "start": 21.42
+    },
+    {
+      "task": "kiểm soát tiến độ dự án phụ thuộc công việc cho các thành viên khác",
+      "owner": null,
+      "deadline": null,
+      "start": 21.42
+    },
+    {
+      "task": "lập trình sản phẩm của thảo hiện thực phần mềm",
+      "owner": "thảo",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "thiết kế giao diện",
+      "owner": "mạnh",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "phân tích hệ thống",
+      "owner": "vân",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "[Đề xuất] thêm một số cái cho báo cáo",
+      "owner": null,
+      "deadline": null,
+      "start": 99.44
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 0,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "thêm một số cái cho báo cáo",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          18
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 5,
+    "viec_tu_de_xuat": 1,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 0,
+    "chan_doan_viec": {
+      "viec_llm_tho": 6,
+      "viec_de_xuat": 1,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 2,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 6,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"tôi\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"cập nhật và sửa đổi kế hoạch trong dự án lập kế hoạch kiểm thử\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [3]}, {\"nguoi_thuc_hien\": [\"tôi\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"kiểm soát tiến độ dự án phụ thuộc công việc cho các thành viên khác\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [3]}, {\"nguoi_thuc_hien\": [\"thảo\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"lập trình sản phẩm của thảo hiện thực phần mềm\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [\"mạnh\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"thiết kế giao diện\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [\"vân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"phân tích hệ thống\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"A\", \"noi_dung\": \"thêm một số cái cho báo cáo\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [18]}]}"
+      ]
+    },
+    "bam": "3654807a5891e17e4cd245ac84303db5a93871e4",
+    "may_chu": "Colab"
+  }
+}

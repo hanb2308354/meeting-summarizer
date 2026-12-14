@@ -1,0 +1,68 @@
+{
+  "source": "2026-12-10_2018-4-4-quan-li-du-an-t8.json",
+  "topic": "Phân công nhiệm vụ và trách nhiệm trong dự án",
+  "summary": "Cuộc họp bàn về phân công các nhiệm vụ liên quan đến thiết kế, báo cáo và kiểm tra. Thiết kế sẽ do người nói A đảm nhận, kiểm tra thiết kế phù hợp yêu cầu do Mạnh thực hiện. Thảo và Vân sẽ hỗ trợ thiết kế, làm bảo vệ, báo cáo và thực hiện báo cáo pha concert, thiết kế tổng thể, báo cáo pha display. Lan sẽ thực hiện báo cáo pha concert và thiết kế tổng thể. Việc xét lỗi và duyệt báo cáo do người nói A làm mực dàn bài. Viết báo cáo do Thảo và Vân đảm nhiệm, cần tìm hiểu kiến thức tổng báo cáo nghề vẽ hoa. Công việc thiết kế chi tiết sẽ được phân trong nhóm nhám xích mực. Các nhiệm vụ cần phân biệt rõ trong quá trình làm báo cáo.",
+  "decisions": [],
+  "tasks": [
+    {
+      "task": "kiểm tra thiết kế đã phù hợp yêu cầu chưa",
+      "owner": "mạnh",
+      "deadline": null,
+      "start": 0.0
+    },
+    {
+      "task": "làm báo cáo",
+      "owner": "Người nói A",
+      "deadline": null,
+      "start": 23.71
+    },
+    {
+      "task": "làm báo cáo pha concert và thực hiện thiết kế tổng thể",
+      "owner": "lan",
+      "deadline": null,
+      "start": 23.71
+    },
+    {
+      "task": "viết báo cáo",
+      "owner": null,
+      "deadline": null,
+      "start": 55.57
+    },
+    {
+      "task": "tìm hiểu về kiến thức tổng báo cáo nghề vẽ hoa",
+      "owner": "thảo, vân",
+      "deadline": null,
+      "start": 63.27
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 2,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [],
+    "viec_tu_mo_hinh": 5,
+    "viec_tu_de_xuat": 0,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 0,
+    "chan_doan_viec": {
+      "viec_llm_tho": 5,
+      "viec_de_xuat": 0,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 2,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 5,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"thảo\", \"vân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"làm báo cáo\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [2]}, {\"nguoi_thuc_hien\": [\"lan\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"làm báo cáo pha concert và thực hiện thiết kế tổng thể\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [2]}, {\"nguoi_thuc_hien\": [\"thảo\", \"vân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"viết báo cáo\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [\"mạnh\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"kiểm tra thiết kế đã phù hợp yêu cầu chưa\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [0]}, {\"nguoi_thuc_hien\": [\"thảo\", \"vân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"tìm hiểu về kiến thức tổng báo cáo nghề vẽ hoa\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [9]}]}"
+      ]
+    },
+    "bam": "eb05e75540981cfdb8c74621915e74b2cdd34b7c",
+    "may_chu": "Colab"
+  }
+}

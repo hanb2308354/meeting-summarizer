@@ -1,0 +1,74 @@
+{
+  "source": "2026-12-09_hop-nhom-quan-ly-du-an-cntt-tuan-10-18-4-2018-manh-nguyen-dinh.json",
+  "topic": "Cuộc họp bàn về việc chỉnh sửa phần imbalemen, thêm công việc hàng ngày và lập trình trang",
+  "summary": "Cuộc họp bàn về việc chỉnh sửa phần imbalemen của cd neo, xem có cần thiết không và nội dung cần sửa. Người nói B đề xuất thêm công việc hàng ngày. Người nói A đề xuất việc lập trình trang sử dụng thiết kế giao diện viên trực thuộc và viết báo cáo. Một số ý kiến cho rằng báo cáo chưa rõ ràng theo cơ sở nào. Tổng quan nội dung đã được phân chia thành bốn phần. Người nói A đề xuất điều chỉnh chương trình nếu có lấy cốt kia thì đủ đúng. Chủ nhiệm đề xuất kiểm tra vào tối nay, nếu không thì kiểm tra vào tuần sau.",
+  "decisions": [],
+  "tasks": [
+    {
+      "task": "phân tích hệ thống",
+      "owner": "thảo",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "thiết kế giao diện",
+      "owner": "mạnh",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "hỗ trợ thành viên",
+      "owner": "vân",
+      "deadline": null,
+      "start": 53.33
+    },
+    {
+      "task": "[Đề xuất] xác định cái gì cái gì",
+      "owner": null,
+      "deadline": null,
+      "start": 93.26
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "tai_may",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 0,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "C",
+        "noi_dung": "xác định cái gì cái gì",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          15
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 3,
+    "viec_tu_de_xuat": 1,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 0,
+    "chan_doan_viec": {
+      "viec_llm_tho": 6,
+      "viec_de_xuat": 1,
+      "viec_bo_sau_kiem": 2,
+      "viec_sua_sau_kiem": 0,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 6,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\n  \"tasks\": [\n    {\n      \"nguoi_thuc_hien\": [\"thảo\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"lập kế hoạch xe máy\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [3]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"thảo\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"phân tích hệ thống\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [5]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"mạnh\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"thiết kế giao diện\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [5]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"vân\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"hỗ trợ thành viên\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [5]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"thảo\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"cập nhật kế hoạch\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [14]\n    },\n    {\n      \"nguoi_thuc_hien\": [],\n      \"nguoi_giao\": \"C\",\n      \"noi_dung\": \"xác định cái gì cái gì\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"de_xuat\",\n      \"stt\": [15]\n    }\n  ]\n}"
+      ]
+    },
+    "bam": "42f42719584c162667ceae33d73499b3cab51c1f"
+  }
+}

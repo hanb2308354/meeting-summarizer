@@ -1,0 +1,11 @@
+{
+ "transcript": "data/transcripts/2026-12-10_bcck-danh-gia.json",
+ "van_ban_sach": "data/processed/2026-12-10_bcck-danh-gia.json",
+ "ket_qua_json": "outputs/2026-12-10_bcck-danh-gia.json",
+ "ket_qua_md": "outputs/2026-12-10_bcck-danh-gia.md",
+ "thoi_gian": {
+  "nghe": 1455.4,
+  "lam_sach": 0.2,
+  "tom_tat": 277.2
+ }
+}

@@ -1,0 +1,10 @@
+# Cai TAT CA trong mot lan: pip install -r requirements_day_du.txt
+# (ASCII-only on purpose: old pip on Windows cannot read Vietnamese text in this file.)
+# torch cai rieng truoc bang Cai_dat_day_du.bat (ban CPU, nhe hon). Neu cai tay: pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+-r requirements_tach_nguoi.txt
+-r requirements_giao_dien.txt
+-r requirements_nlp_moi.txt
+# Chi de chuyen model PhoWhisper sang faster-whisper (src/asr/chuyen_doi_model.py)
+transformers
+huggingface_hub

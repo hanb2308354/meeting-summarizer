@@ -1,0 +1,99 @@
+{
+  "source": "2026-12-10_2018-4-18-quan-li-du-an-t10.json",
+  "topic": "Bàn về việc chia nhỏ công việc và thời gian thực hiện",
+  "summary": "Cuộc họp bàn về việc chia nhỏ công việc và thời gian thực hiện. Một bên đề xuất chia nhỏ thêm các việc để tránh không làm xong trong tuần, bên kia cho rằng chia ra bốn việc là đủ. Việc chia nhỏ được đồng ý để thực hiện. Một số ý kiến cho rằng cần thêm thông tin vào báo cáo nhưng chưa rõ theo tiêu chí nào. Thời gian thực hiện được đề cập là một tuần cho mỗi phần việc. Việc kiểm tra sẽ được thực hiện vào chiều tuần sau, đầu tuần đi, cuối tuần trở về quê nghỉ 30 tháng 4.",
+  "decisions": [],
+  "tasks": [
+    {
+      "task": "cập nhật và sửa đổi kế hoạch trong dự án lập kế hoạch kiểm thử",
+      "owner": null,
+      "deadline": null,
+      "start": 21.84
+    },
+    {
+      "task": "lập kế hoạch xe máy làm việc theo cách đề ra và kiểm soát tiến độ",
+      "owner": "tôi",
+      "deadline": null,
+      "start": 36.59
+    },
+    {
+      "task": "thảo luận phần cũng chưa được năm phần đầu tiên lập trình sản phẩm",
+      "owner": "thảo",
+      "deadline": null,
+      "start": 53.35
+    },
+    {
+      "task": "thiết kế giao diện của tôi phân tích hệ thống",
+      "owner": "mạnh",
+      "deadline": null,
+      "start": 53.35
+    },
+    {
+      "task": "đề xuất chia nhỏ ra thêm để làm",
+      "owner": null,
+      "deadline": null,
+      "start": 140.52
+    },
+    {
+      "task": "đề xuất xem có cái gì cần chỉnh sửa không",
+      "owner": null,
+      "deadline": null,
+      "start": 182.83
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 0,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "đề xuất chia nhỏ ra thêm để làm",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          24
+        ]
+      },
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "đề xuất xem có cái gì cần chỉnh sửa không",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          29
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 4,
+    "viec_tu_de_xuat": 2,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 0,
+    "chan_doan_viec": {
+      "viec_llm_tho": 6,
+      "viec_de_xuat": 2,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 1,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 6,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"tôi\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"cập nhật và sửa đổi kế hoạch trong dự án lập kế hoạch kiểm thử\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [3]}, {\"nguoi_thuc_hien\": [\"tôi\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"lập kế hoạch xe máy làm việc theo cách đề ra và kiểm soát tiến độ\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [4]}, {\"nguoi_thuc_hien\": [\"thảo\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"thảo luận phần cũng chưa được năm phần đầu tiên lập trình sản phẩm\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [\"mạnh\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"thiết kế giao diện của tôi phân tích hệ thống\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"A\", \"noi_dung\": \"đề xuất chia nhỏ ra thêm để làm\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [24]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"A\", \"noi_dung\": \"đề xuất xem có cái gì cần chỉnh sửa không\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [29]}]}"
+      ]
+    },
+    "bam": "e87465707297a560ee3efb712042b6d4ee6441dc",
+    "may_chu": "Colab"
+  }
+}

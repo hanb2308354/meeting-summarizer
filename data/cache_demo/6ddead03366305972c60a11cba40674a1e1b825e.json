@@ -1,0 +1,11 @@
+{
+ "transcript": "data/transcripts/2026-12-10_2018-4-4-quan-li-du-an-t8.json",
+ "van_ban_sach": "data/processed/2026-12-10_2018-4-4-quan-li-du-an-t8.json",
+ "ket_qua_json": "outputs/2026-12-10_2018-4-4-quan-li-du-an-t8.json",
+ "ket_qua_md": "outputs/2026-12-10_2018-4-4-quan-li-du-an-t8.md",
+ "thoi_gian": {
+  "nghe": 615.6,
+  "lam_sach": 0.3,
+  "tom_tat": 148.1
+ }
+}

@@ -1,0 +1,146 @@
+{
+  "source": "2026-11-20_bcck-phan-cong.json",
+  "topic": "Phân công nhiệm vụ và quy định mục tiêu khảo sát",
+  "summary": "Quỳnh vân sẽ là người lập bản dự trù chi phí cho dự án. Thoa sẽ là người kiểm tra dữ liệu, xử lý dữ liệu và phân tích dữ liệu. Phương nghi sẽ là người thiết kế poster và viết nội dung truyền thông. Việc hoàn thiện kế hoạch và hỗ trợ mọi người trong thời gian sắp tới do A phụ trách. Ý kiến chưa chốt: Cần bổ sung phân tích theo cấp bậc và phòng ban; Tối ưu hóa khâu sàng lọc dữ liệu tự động để giảm nhân công; Giữ nguyên dự toán chi phí nhân công để đảm bảo chất lượng phân tích.",
+  "decisions": [
+    {
+      "text": "quỳnh vân sẽ là người lập bản dự trù chi phí cho dự án",
+      "start": 75.13
+    },
+    {
+      "text": "thoa sẽ là người kiểm tra dữ liệu, xử lý dữ liệu và phân tích dữ liệu",
+      "start": 96.7
+    },
+    {
+      "text": "phương nghi sẽ là người thiết kế poster và viết nội dung truyền thông",
+      "start": 108.96
+    },
+    {
+      "text": "việc hoàn thiện kế hoạch và hỗ trợ mọi người trong thời gian sắp tới do A phụ trách",
+      "start": 123.38
+    }
+  ],
+  "tasks": [
+    {
+      "task": "lập bản dự trù chi phí cho dự án",
+      "owner": "quỳnh vân",
+      "deadline": null,
+      "start": 75.13
+    },
+    {
+      "task": "Thoa sẽ là người kiểm tra dữ liệu, xử lý dữ liệu và phân tích dữ liệu",
+      "owner": null,
+      "deadline": null,
+      "start": 96.7
+    },
+    {
+      "task": "Phương nghi sẽ là người thiết kế poster và viết nội dung truyền thông",
+      "owner": null,
+      "deadline": null,
+      "start": 108.96
+    },
+    {
+      "task": "hoàn thiện kế hoạch và hỗ trợ mọi người trong thời gian sắp tới",
+      "owner": "Người nói A",
+      "deadline": null,
+      "start": 123.38
+    },
+    {
+      "task": "Hoàn thiện kế hoạch",
+      "owner": "Người nói A",
+      "deadline": null,
+      "start": 123.38
+    },
+    {
+      "task": "[Đề xuất] dành thêm một ngày làm việc với bộ phận cnp để rà soát lại các chính sách lương thưởng phúc lợi đang áp dụng tại tập đoàn",
+      "owner": null,
+      "deadline": null,
+      "start": 174.55
+    },
+    {
+      "task": "[Đề xuất] Cần xây dựng thêm các câu hỏi mở để hiểu rõ hơn vì sao nhân viên hiện tại lại cảm thấy chưa hài lòng lắm với cơ cấu phúc lợi hiện nay",
+      "owner": null,
+      "deadline": null,
+      "start": 190.21
+    },
+    {
+      "task": "[Đề xuất] bổ sung phân tích theo cấp bậc và phòng ban",
+      "owner": null,
+      "deadline": null,
+      "start": 203.71
+    },
+    {
+      "task": "Tối ưu hóa cái khâu sàng lọc dữ liệu tự động để có thể giảm cái về cái nhân công",
+      "owner": "Người nói B",
+      "deadline": null,
+      "start": 215.94
+    },
+    {
+      "task": "[Đề xuất] Phối hợp thêm với lại",
+      "owner": null,
+      "deadline": null,
+      "start": 242.77
+    },
+    {
+      "task": "[Đề xuất] Sử dụng là hai mươi vô trời mua sắm",
+      "owner": null,
+      "deadline": null,
+      "start": 253.67
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 1,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "D",
+        "noi_dung": "dành thêm một ngày làm việc với bộ phận cnp để rà soát lại các chính sách lương thưởng phúc lợi đang áp dụng tại tập đoàn",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          16
+        ]
+      },
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "B",
+        "noi_dung": "bổ sung phân tích theo cấp bậc và phòng ban",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          18
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 2,
+    "viec_tu_de_xuat": 2,
+    "viec_tu_the": 3,
+    "viec_tu_cau": 4,
+    "chan_doan_viec": {
+      "viec_llm_tho": 6,
+      "viec_de_xuat": 2,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 0,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 6,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"quỳnh vân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"lập bản dự trù chi phí cho dự án\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [8]}, {\"nguoi_thuc_hien\": [\"thoa\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"kiểm tra dữ liệu hoàn hồn từ phương khảo sát, xử lý dữ liệu và phân tích dữ liệu\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [10]}, {\"nguoi_thuc_hien\": [\"phương nghi\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"thiết kế poster cho dự án và viết nội dung truyền thông để thu hút mọi người thực hiện khảo sát\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [11]}, {\"nguoi_thuc_hien\": [\"A\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"hoàn thiện kế hoạch và hỗ trợ mọi người trong thời gian sắp tới\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"tu_nhan\", \"stt\": [12]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"D\", \"noi_dung\": \"dành thêm một ngày làm việc với bộ phận cnp để rà soát lại các chính sách lương thưởng phúc lợi đang áp dụng tại tập đoàn\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [16]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"B\", \"noi_dung\": \"bổ sung phân tích theo cấp bậc và phòng ban\", \"deadline_goc\": \"\", \"tra"
+      ]
+    },
+    "bam": "7bde3a5ea16513765137d4b8a958f6c9137a537c",
+    "may_chu": "Colab"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "source": "2026-10-10_hop-nhom.json",
+  "topic": "Cuộc họp bàn về tình hình hoạt động và kế hoạch tuyển dụng",
+  "summary": "Cuộc họp bàn về tình hình hoạt động và kế hoạch tuyển dụng. Trong tháng hai, nhóm đã hoàn thành kế hoạch, đạt được 113 về tuyển dụng, 6 lượt số hoạt động và 19 lượng lớn hoạt động. Từ tháng ba đến nay, nhóm đã hoạt động hơn nửa tháng, hiện tại là ngày 20. Dự kiến hội nghị tập trung vào ngày 27 tại nhà hàng Hương Lộc Phát, có sự tham dự của bác sĩ Vũ Đình Thắng và 10 khách hàng. Ngoài ra, có đề xuất về việc tài trợ cho thiện trường cao cao cao tới năm lần chục triệu, nhưng chưa chốt.",
+  "decisions": [],
+  "tasks": [
+    {
+      "task": "đánh giá lại hoạt động trong tháng hai",
+      "owner": "thanh",
+      "deadline": null,
+      "start": 5.04
+    },
+    {
+      "task": "[Đề xuất] tổ chức hội nghị tập trung vào ngày 27",
+      "owner": null,
+      "deadline": "27",
+      "start": 101.74
+    },
+    {
+      "task": "[Đề xuất] cần có hoạt động trong tháng này",
+      "owner": null,
+      "deadline": null,
+      "start": 136.46
+    },
+    {
+      "task": "hoàn thành cái bãi hồng",
+      "owner": "thắng",
+      "deadline": "cuối tháng",
+      "start": 210.04
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "may_chu",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 0,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "cần có hoạt động trong tháng này",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          9
+        ]
+      },
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "tổ chức hội nghị tập trung vào ngày 27",
+        "deadline_goc": "27",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "tuong_doi_chua_giai",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          7
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 2,
+    "viec_tu_de_xuat": 2,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 0,
+    "chan_doan_viec": {
+      "viec_llm_tho": 5,
+      "viec_de_xuat": 2,
+      "viec_bo_sau_kiem": 1,
+      "viec_sua_sau_kiem": 0,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 5,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"thanh\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"đánh giá lại hoạt động trong tháng hai\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [0]}, {\"nguoi_thuc_hien\": [\"mình\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"lên kế hoạch cho tháng ba\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [1]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"A\", \"noi_dung\": \"cần có hoạt động trong tháng này\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [9]}, {\"nguoi_thuc_hien\": [], \"nguoi_giao\": \"A\", \"noi_dung\": \"tổ chức hội nghị tập trung vào ngày 27\", \"deadline_goc\": \"27\", \"trang_thai_giao_viec\": \"de_xuat\", \"stt\": [7]}, {\"nguoi_thuc_hien\": [\"thắng\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"hoàn thành cái bãi hồng\", \"deadline_goc\": \"cuối tháng\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [18]}]}"
+      ]
+    },
+    "bam": "41809e06d27d19528e61bf6d7e0b8b050bd24d03",
+    "may_chu": "Colab"
+  }
+}

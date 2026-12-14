@@ -1,0 +1,27 @@
+{
+  "source": "kiem_thu_he_thong_tam.json",
+  "topic": "Cuộc họp bắt đầu với nội dung: Hôm nay mình họp để chia việc cho tuần sau. B:",
+  "summary": "Mình đã chốt là dùng React cho phần giao diện. B:.",
+  "decisions": [
+    {
+      "text": "Mình đã chốt là dùng React cho phần giao diện. B:",
+      "start": 7.8
+    }
+  ],
+  "tasks": [],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "mo_phong",
+    "phien_ban": "p10",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 0,
+    "viec_sao_chep_bo": 0,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [
+      "ten file khong co ngay hop dang YYYY-MM-DD_ten.json; deadline tuong doi se de chua giai"
+    ],
+    "viec_de_xuat": [],
+    "bam": "e4a9d618f0821272eb57eda81bdf7e3300d8afaa"
+  }
+}

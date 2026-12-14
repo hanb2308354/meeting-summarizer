@@ -1,0 +1,852 @@
+[
+  {
+    "stt": 0,
+    "speaker": "A",
+    "start": 6.13,
+    "end": 23.43,
+    "goc": "xin chào các anh chị trong nhóm marketing hôm nay chúng ta sẽ có buổi họp online do tình hình dịch bệnh hiện đây diễn biến khá phức tạp nội dung cuộc họp sẽ liên quan đến dự án ca hai của nhóm chúng ta tiếp đây giám đốc sẽ phổ biến cụ thể với mọi người ạ.",
+    "sach": "xin chào các anh chị trong nhóm marketing hôm nay chúng ta sẽ có buổi họp online do tình hình dịch bệnh hiện đây diễn biến khá phức tạp nội dung cuộc họp sẽ liên quan đến dự án ca hai của nhóm chúng ta tiếp đây giám đốc sẽ phổ biến cụ thể với mọi người.",
+    "tach_tu": "xin chào các anh_chị trong nhóm marketing hôm_nay chúng_ta sẽ có buổi họp online do tình_hình dịch_bệnh hiện đây diễn_biến khá phức_tạp nội_dung cuộc_họp sẽ liên_quan đến dự_án ca hai của nhóm chúng_ta tiếp đây giám_đốc sẽ phổ_biến cụ_thể với mọi người .",
+    "xa_giao": false
+  },
+  {
+    "stt": 1,
+    "speaker": "B",
+    "start": 25.43,
+    "end": 37.51,
+    "goc": "cảm ơn mọi người đã tham gia đầy đủ cuộc họp ngày hôm nay ba tháng vừa qua á thì tôi thấy là nhóm mình đã liên tục không có đạt ta ghép như là cái a.",
+    "sach": "cảm ơn mọi người đã tham gia đầy đủ cuộc họp ngày hôm nay ba tháng vừa qua á thì tôi thấy là nhóm mình đã liên tục không có đạt ta ghép như là cái a.",
+    "tach_tu": "cảm_ơn mọi người đã tham_gia đầy_đủ cuộc_họp ngày hôm_nay ba tháng vừa_qua á thì tôi thấy là nhóm mình đã liên_tục không có đạt ta ghép như là cái a .",
+    "xa_giao": false
+  },
+  {
+    "stt": 2,
+    "speaker": "B",
+    "start": 38.58,
+    "end": 47.74,
+    "goc": "như cái báo cáo mà mình gửi cho mọi người ở trong file á thì trưởng phòng hãy cho tôi biết lý do.",
+    "sach": "như cái báo cáo mà mình gửi cho mọi người ở trong file á thì trưởng phòng hãy cho tôi biết lý do.",
+    "tach_tu": "như cái báo_cáo mà mình gửi cho mọi người ở trong file á thì trưởng_phòng hãy cho tôi biết lý_do .",
+    "xa_giao": false
+  },
+  {
+    "stt": 3,
+    "speaker": "C",
+    "start": 48.94,
+    "end": 60.36,
+    "goc": "dạ thưa giám đốc theo báo cáo mà các trưởng nhóm đã gửi tới đa phần đối thủ chúng rất mạnh họ treo bánh đơ ở các vị trí tốt và có chiến lược họ có chiến lược đưa ra rất hiệu quả.",
+    "sach": "dạ thưa giám đốc theo báo cáo mà các trưởng nhóm đã gửi tới đa phần đối thủ chúng rất mạnh họ treo bánh đơ ở các vị trí tốt và có chiến lược họ có chiến lược đưa ra rất hiệu quả.",
+    "tach_tu": "dạ thưa giám_đốc theo báo_cáo mà các trưởng nhóm đã gửi tới đa_phần đối_thủ chúng rất mạnh họ treo bánh đơ ở các vị_trí tốt và có chiến_lược họ có chiến_lược đưa ra rất hiệu_quả .",
+    "xa_giao": false
+  },
+  {
+    "stt": 4,
+    "speaker": "C",
+    "start": 60.36,
+    "end": 60.92,
+    "goc": "nghe",
+    "sach": "nghe",
+    "tach_tu": "nghe",
+    "xa_giao": false
+  },
+  {
+    "stt": 5,
+    "speaker": "D",
+    "start": 60.92,
+    "end": 65.78,
+    "goc": "tiếng",
+    "sach": "tiếng",
+    "tach_tu": "tiếng",
+    "xa_giao": false
+  },
+  {
+    "stt": 6,
+    "speaker": "B",
+    "start": 63.79,
+    "end": 79.01,
+    "goc": "ừm tôi cảm thấy cái lý do mà các đối thủ nó không có thỏa đáng chẳng phải là trước đây mình vẫn làm rất là tốt dù là các đối thủ là rất là đáng gờm hay sao ơ thư ký em hãy đọc cho các bạn nghe cái những cái vấn đề mà",
+    "sach": "tôi cảm thấy cái lý do mà các đối thủ nó không có thỏa đáng chẳng phải là trước đây mình vẫn làm rất là tốt dù là các đối thủ là rất là đáng gờm hay sao thư ký em hãy đọc cho các bạn nghe cái những cái vấn đề mà",
+    "tach_tu": "tôi cảm_thấy cái lý_do mà các đối_thủ nó không có thỏa_đáng chẳng phải là trước đây mình vẫn làm rất là tốt dù là các đối_thủ là rất là đáng gờm hay sao thư_ký em hãy đọc cho các bạn nghe cái những cái vấn_đề mà",
+    "xa_giao": false
+  },
+  {
+    "stt": 7,
+    "speaker": "A",
+    "start": 79.01,
+    "end": 87.05,
+    "goc": "mình tìm thấy ơ trong bản báo cáo đi dạ vâng thưa mọi người sau khi đã xem qua bản báo cáo cũng như quan sát quá trình làm việc của bộ phận.",
+    "sach": "mình tìm thấy trong bản báo cáo đi dạ vâng thưa mọi người sau khi đã xem qua bản báo cáo cũng như quan sát quá trình làm việc của bộ phận.",
+    "tach_tu": "mình tìm thấy trong bản báo_cáo đi dạ vâng thưa mọi người sau khi đã xem qua bản báo_cáo cũng như quan_sát quá_trình làm_việc của bộ_phận .",
+    "xa_giao": false
+  },
+  {
+    "stt": 8,
+    "speaker": "A",
+    "start": 87.14,
+    "end": 88.58,
+    "goc": "giám đốc nhận thấy.",
+    "sach": "giám đốc nhận thấy.",
+    "tach_tu": "giám_đốc nhận thấy .",
+    "xa_giao": false
+  },
+  {
+    "stt": 9,
+    "speaker": "A",
+    "start": 90.79,
+    "end": 100.03,
+    "goc": "giám đốc nhận thấy là vấn đề lớn nhất dẫn đến việc không giá trị tiêu đó là các chiến lược marketing đưa ra không hiệu quả lý do chính là các mảng nhỏ trong chiến",
+    "sach": "giám đốc nhận thấy là vấn đề lớn nhất dẫn đến việc không giá trị tiêu đó là các chiến lược marketing đưa ra không hiệu quả lý do chính là các mảng nhỏ trong chiến",
+    "tach_tu": "giám_đốc nhận thấy là vấn_đề lớn nhất dẫn đến việc không giá_trị tiêu đó là các chiến_lược marketing đưa ra không hiệu_quả lý_do chính là các mảng nhỏ trong chiến",
+    "xa_giao": false
+  },
+  {
+    "stt": 10,
+    "speaker": "A",
+    "start": 100.03,
+    "end": 111.13,
+    "goc": "lược đó đều không được hoàn thành tốt ví dụ như nhân viên nhận mảng thiết kế ba lô chẩn mảng làm cho có khiến cho việc quảng cáo sản phẩm đến khách hàng bị thất bại.",
+    "sach": "lược đó đều không được hoàn thành tốt ví dụ như nhân viên nhận mảng thiết kế ba lô chẩn mảng làm cho có khiến cho việc quảng cáo sản phẩm đến khách hàng bị thất bại.",
+    "tach_tu": "lược đó đều không được hoàn_thành tốt ví_dụ như nhân_viên nhận mảng thiết_kế ba_lô chẩn mảng làm cho có khiến cho việc quảng_cáo sản_phẩm đến khách_hàng bị thất_bại .",
+    "xa_giao": false
+  },
+  {
+    "stt": 11,
+    "speaker": "A",
+    "start": 112.05,
+    "end": 128.57,
+    "goc": "các nhân viên thường xuyên đi trễ về sớm một số nhân viên thậm chí còn vắng mặt nhiều hơn mà không có lý do chính đáng có rất nhiều khách hàng đã phàn nàn về thái độ làm việc của nhân viên chúng ta bao gồm cả dịch vụ bao gồm cả giao dịch và chất lượng dịch vụ nói chung ạ.",
+    "sach": "các nhân viên thường xuyên đi trễ về sớm một số nhân viên thậm chí còn vắng mặt nhiều hơn mà không có lý do chính đáng có rất nhiều khách hàng đã phàn nàn về thái độ làm việc của nhân viên chúng ta bao gồm cả dịch vụ bao gồm cả giao dịch và chất lượng dịch vụ nói chung.",
+    "tach_tu": "các nhân_viên thường_xuyên đi trễ về sớm một_số nhân_viên thậm_chí còn vắng_mặt nhiều hơn mà không có_lý_do chính_đáng có rất nhiều khách_hàng đã phàn_nàn về thái_độ làm_việc của nhân_viên chúng_ta bao_gồm cả dịch_vụ bao_gồm cả giao_dịch và chất_lượng dịch_vụ nói_chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 12,
+    "speaker": "B",
+    "start": 129.9,
+    "end": 141.8,
+    "goc": "ờ cảm ơn em chị các bạn có nghe rõ thư ký nói không ha điều đó có nghĩa là gì nghĩa là sự thất bại của chúng ta đến không phải là từ đối thủ mà là",
+    "sach": "cảm ơn em chị các bạn có nghe rõ thư ký nói không ha điều đó có nghĩa là gì nghĩa là sự thất bại của chúng ta đến không phải là từ đối thủ mà là",
+    "tach_tu": "cảm_ơn em chị các bạn có nghe rõ thư_ký nói không ha điều đó có_nghĩa_là gì nghĩa_là sự thất_bại của chúng_ta đến không phải là từ đối_thủ mà là",
+    "xa_giao": false
+  },
+  {
+    "stt": 13,
+    "speaker": "B",
+    "start": 141.8,
+    "end": 153.34,
+    "goc": "do sự trễ mãn trong công việc của chúng ta lý do ở trên á các anh chị có phát biểu gì không nếu như sai các anh chị có thể phản bác lại và đưa ra ý kiến.",
+    "sach": "do sự trễ mãn trong công việc của chúng ta lý do ở trên á các anh chị có phát biểu gì không nếu như sai các anh chị có thể phản bác lại và đưa ra ý kiến.",
+    "tach_tu": "do sự trễ mãn trong công_việc của chúng_ta lý_do ở trên á các anh_chị có phát_biểu gì không nếu_như sai các anh_chị có_thể phản_bác lại và đưa ra ý_kiến .",
+    "xa_giao": false
+  },
+  {
+    "stt": 14,
+    "speaker": "B",
+    "start": 157.26,
+    "end": 169.04,
+    "goc": "nếu như mà không có ai phản bác thì mọi người có thể cho tôi biết là tại vì sao có những sự trễ mãn trong công việc này không các anh chị có gặp khó khăn gì trong công việc không.",
+    "sach": "nếu như mà không có ai phản bác thì mọi người có thể cho tôi biết là tại vì sao có những sự trễ mãn trong công việc này không các anh chị có gặp khó khăn gì trong công việc không.",
+    "tach_tu": "nếu_như mà không có ai phản_bác thì mọi người có_thể cho tôi biết là tại vì_sao có những sự trễ mãn trong công_việc này không các anh_chị có gặp khó_khăn gì trong công_việc không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 15,
+    "speaker": "C",
+    "start": 170.74,
+    "end": 180.34,
+    "goc": "thưa sếp em nghĩ là công ty nên tăng lương cho nhân viên bởi vì nếu như mà do bất bản về lương nên nhân viên có sự chểnh mảng trong công việc.",
+    "sach": "thưa sếp em nghĩ là công ty nên tăng lương cho nhân viên bởi vì nếu như mà do bất bản về lương nên nhân viên có sự chểnh mảng trong công việc.",
+    "tach_tu": "thưa sếp em nghĩ là công_ty nên tăng lương cho nhân_viên bởi_vì nếu_như mà do bất_bản về lương nên nhân_viên có sự chểnh_mảng trong công_việc .",
+    "xa_giao": false
+  },
+  {
+    "stt": 16,
+    "speaker": "B",
+    "start": 182.26,
+    "end": 191.32,
+    "goc": "chị tuyền cho cho tôi biết là chính sách lương của công ty đối với bộ phận của phòng marketing ta đi",
+    "sach": "chị tuyền cho cho tôi biết là chính sách lương của công ty đối với bộ phận của phòng marketing ta đi",
+    "tach_tu": "chị tuyền cho cho tôi biết là chính_sách lương của công_ty đối_với bộ_phận của phòng marketing ta đi",
+    "xa_giao": false
+  },
+  {
+    "stt": 17,
+    "speaker": "C",
+    "start": 191.32,
+    "end": 195.04,
+    "goc": "dạ lương khởi điểm là bắt đầu từ thứ hai đến mười lăm triệu bao gồm có lương thưởng.",
+    "sach": "dạ lương khởi điểm là bắt đầu từ thứ hai đến mười lăm triệu bao gồm có lương thưởng.",
+    "tach_tu": "dạ lương khởi_điểm là bắt_đầu_từ thứ hai đến mười lăm triệu bao_gồm có lương thưởng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 18,
+    "speaker": "C",
+    "start": 195.04,
+    "end": 196.1,
+    "goc": "dạ.",
+    "sach": "dạ.",
+    "tach_tu": "dạ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 19,
+    "speaker": "B",
+    "start": 197.42,
+    "end": 208.92,
+    "goc": "đúng rồi đó mà với cái mức luân đó thì là không thấp so với lại tình hình ở thời điểm trung ở các công ty hiện bây giờ thì với giả sử tăng luân thì mọi người có bảo đảm",
+    "sach": "đúng rồi đó mà với cái mức luân đó thì là không thấp so với lại tình hình ở thời điểm trung ở các công ty hiện bây giờ thì với giả sử tăng luân thì mọi người có bảo đảm",
+    "tach_tu": "đúng rồi đó mà với cái mức luân đó thì là không thấp so với lại tình_hình ở thời_điểm trung ở các công_ty hiện bây_giờ thì với giả_sử tăng luân thì mọi người có bảo_đảm",
+    "xa_giao": false
+  },
+  {
+    "stt": 20,
+    "speaker": "B",
+    "start": 208.92,
+    "end": 220.78,
+    "goc": "được là cái hiệu quả công việc nó sẽ thay đổi theo hướng tích cực trong lâu dài hay không tôi thực sự rất là muốn lắng nghe cảm nghĩ của mọi người vì sao mọi người thiếu động lực như vậy.",
+    "sach": "được là cái hiệu quả công việc nó sẽ thay đổi theo hướng tích cực trong lâu dài hay không tôi thực sự rất là muốn lắng nghe cảm nghĩ của mọi người vì sao mọi người thiếu động lực như vậy.",
+    "tach_tu": "được là cái hiệu_quả công_việc nó sẽ thay_đổi theo hướng tích_cực trong lâu_dài hay không tôi thực_sự rất là muốn lắng_nghe cảm_nghĩ của mọi người vì_sao mọi người thiếu động_lực như_vậy .",
+    "xa_giao": false
+  },
+  {
+    "stt": 21,
+    "speaker": "E",
+    "start": 222.07,
+    "end": 241.59,
+    "goc": "dạ hưa sếp em có ý kiến ạ dạ em thấy theo em thấy chính sách lương của công ty của chúng ta thì em rất là hài lòng nhưng mà em không đồng tình với cái chính sách mà thưởng lương cho nhân viên ạ quyết cụ thể như là mọi cú dự án thì.",
+    "sach": "dạ hưa sếp em có ý kiến dạ em thấy theo em thấy chính sách lương của công ty của chúng ta thì em rất là hài lòng nhưng mà em không đồng tình với cái chính sách mà thưởng lương cho nhân viên quyết cụ thể như là mọi cú dự án thì.",
+    "tach_tu": "dạ hưa sếp em có ý_kiến dạ em thấy theo em thấy chính_sách lương của công_ty của chúng_ta thì em rất là hài_lòng nhưng mà em không đồng_tình với cái chính_sách mà thưởng lương cho nhân_viên quyết cụ_thể như là mọi cú dự_án thì .",
+    "xa_giao": false
+  },
+  {
+    "stt": 22,
+    "speaker": "E",
+    "start": 241.59,
+    "end": 251.42,
+    "goc": "nhân dântiền thưởng sẽ được chia đều cho tất cả các nhân viên thực hiện dự án đó nhưng mà điều đó là không công bằng ạ tại vì",
+    "sach": "nhân dântiền thưởng sẽ được chia đều cho tất cả các nhân viên thực hiện dự án đó nhưng mà điều đó là không công bằng tại vì",
+    "tach_tu": "nhân dântiền thưởng sẽ được chia đều cho tất_cả các nhân_viên thực_hiện dự_án đó nhưng mà điều đó là không công_bằng tại vì",
+    "xa_giao": false
+  },
+  {
+    "stt": 23,
+    "speaker": "E",
+    "start": 251.42,
+    "end": 263.54,
+    "goc": "đối với những cái tại vì đó là mức độ tham gia tham gia cái dự án đó là của mọi người là đều khác nhau dạ em xin hết ạ",
+    "sach": "đối với những cái tại vì đó là mức độ tham gia tham gia cái dự án đó là của mọi người là đều khác nhau dạ em xin hết",
+    "tach_tu": "đối_với những cái tại vì đó là mức_độ tham_gia tham_gia cái dự_án đó là của mọi người là đều khác nhau dạ em xin hết",
+    "xa_giao": false
+  },
+  {
+    "stt": 24,
+    "speaker": "F",
+    "start": 263.54,
+    "end": 265.28,
+    "goc": "đúng rồi đó sếp ơi.",
+    "sach": "đúng rồi đó sếp ơi.",
+    "tach_tu": "đúng rồi đó sếp ơi .",
+    "xa_giao": false
+  },
+  {
+    "stt": 25,
+    "speaker": "F",
+    "start": 264.88,
+    "end": 280.1,
+    "goc": "có khi em còn phải làm luôn cả phần của nhân viên khác thậm chí nhiều khi chỉ vì phân việc của nhân viên đó mà kéo theo kết quả của dự án khiến bao công suất của nhân viên còn lại đổ sông đổ biển không đạt ta ghét không có lương thưởng em xin hết ạ.",
+    "sach": "có khi em còn phải làm luôn cả phần của nhân viên khác thậm chí nhiều khi chỉ vì phân việc của nhân viên đó mà kéo theo kết quả của dự án khiến bao công suất của nhân viên còn lại đổ sông đổ biển không đạt ta ghét không có lương thưởng em xin hết.",
+    "tach_tu": "có khi em còn phải làm luôn cả phần của nhân_viên khác thậm_chí nhiều khi chỉ vì phân việc của nhân_viên đó mà kéo_theo kết_quả của dự_án khiến bao công_suất của nhân_viên còn lại đổ sông đổ biển không đạt ta ghét không có lương thưởng em xin hết .",
+    "xa_giao": false
+  },
+  {
+    "stt": 26,
+    "speaker": "B",
+    "start": 282.69,
+    "end": 300.43,
+    "goc": "lúc đầu đưa ra cái chính sách như vậy là vì muốn tạo sự công bằng cho các nhân viên nghĩa là trong các dự án của mình không phải chỉ có các nhân viên tham gia không mà có nhiều cát bực tham gia nên là mới chia đều như vậy thì sẽ không vì cát bực khác nhau mà người này ít người kia nhiều.",
+    "sach": "lúc đầu đưa ra cái chính sách như vậy là vì muốn tạo sự công bằng cho các nhân viên nghĩa là trong các dự án của mình không phải chỉ có các nhân viên tham gia không mà có nhiều cát bực tham gia nên là mới chia đều như vậy thì sẽ không vì cát bực khác nhau mà người này ít người kia nhiều.",
+    "tach_tu": "lúc đầu đưa ra cái chính_sách như_vậy là vì muốn tạo sự công_bằng cho các nhân_viên nghĩa_là trong các dự_án của mình không phải chỉ có các nhân_viên tham_gia không mà có nhiều cát bực tham_gia nên là mới chia đều như_vậy thì sẽ không vì cát bực khác nhau mà người này ít người kia nhiều .",
+    "xa_giao": false
+  },
+  {
+    "stt": 27,
+    "speaker": "B",
+    "start": 300.62,
+    "end": 313.82,
+    "goc": "nhưng mà nếu như mọi người cảm thấy cái chính sách đó không tốt vậy thì chúng ta sẽ chuyển sang cái chính sách là thưởng dựa trên nhân ai làm tốt hơn người còn lại thì cái tiền thưởng sẽ cao hơn cái người người kia.",
+    "sach": "nhưng mà nếu như mọi người cảm thấy cái chính sách đó không tốt vậy thì chúng ta sẽ chuyển sang cái chính sách là thưởng dựa trên nhân ai làm tốt hơn người còn lại thì cái tiền thưởng sẽ cao hơn cái người người kia.",
+    "tach_tu": "nhưng mà nếu_như mọi người cảm_thấy cái chính_sách đó không tốt vậy thì chúng_ta sẽ chuyển sang cái chính_sách là thưởng dựa trên nhân ai làm tốt hơn người còn lại thì cái tiền thưởng sẽ cao hơn cái người_người kia .",
+    "xa_giao": false
+  },
+  {
+    "stt": 28,
+    "speaker": "B",
+    "start": 317.48,
+    "end": 318.7,
+    "goc": "mọi người thấy như thế nào.",
+    "sach": "mọi người thấy như thế nào.",
+    "tach_tu": "mọi người thấy như thế_nào .",
+    "xa_giao": false
+  },
+  {
+    "stt": 29,
+    "speaker": "G",
+    "start": 319.47,
+    "end": 321.97,
+    "goc": "dạ giám đốc có thể làm rõ vấn đề này được",
+    "sach": "dạ giám đốc có thể làm rõ vấn đề này được",
+    "tach_tu": "dạ giám_đốc có_thể làm rõ vấn_đề này được",
+    "xa_giao": false
+  },
+  {
+    "stt": 30,
+    "speaker": "B",
+    "start": 321.97,
+    "end": 322.95,
+    "goc": "không ạ.",
+    "sach": "không.",
+    "tach_tu": "không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 31,
+    "speaker": "B",
+    "start": 324.4,
+    "end": 336.16,
+    "goc": "nghĩa là cái mức phần trăm thưởng sẽ được chia theo cái số nhân viên tham gia dự án ví dụ như dự án đó được thực hiện bởi ba nhân viên và cái mức lương thưởng mà công ty đưa ra cho dự án đó là mười",
+    "sach": "nghĩa là cái mức phần trăm thưởng sẽ được chia theo cái số nhân viên tham gia dự án ví dụ như dự án đó được thực hiện bởi ba nhân viên và cái mức lương thưởng mà công ty đưa ra cho dự án đó là mười",
+    "tach_tu": "nghĩa_là cái mức phần_trăm thưởng sẽ được chia theo cái số_nhân_viên tham_gia dự_án ví_dụ như dự_án đó được thực_hiện bởi ba nhân_viên và cái mức lương thưởng mà công_ty đưa ra cho dự_án đó là mười",
+    "xa_giao": false
+  },
+  {
+    "stt": 32,
+    "speaker": "B",
+    "start": 336.16,
+    "end": 348.72,
+    "goc": "lăm phần trăm thì mười lăm phần trăm đó sẽ được chia điều hành chia điều hành ba phần nếu như mà cái mức độ làm việc và cái kết quả làm việc của ba nhân viên đó là như nhau còn nếu như mà ba nhân viên đó.",
+    "sach": "lăm phần trăm thì mười lăm phần trăm đó sẽ được chia điều hành chia điều hành ba phần nếu như mà cái mức độ làm việc và cái kết quả làm việc của ba nhân viên đó là như nhau còn nếu như mà ba nhân viên đó.",
+    "tach_tu": "lăm phần_trăm thì mười lăm phần_trăm đó sẽ được chia điều_hành chia điều_hành ba phần nếu_như mà cái mức_độ làm_việc và cái kết_quả làm_việc của ba nhân_viên đó là như nhau còn nếu_như mà ba nhân_viên đó .",
+    "xa_giao": false
+  },
+  {
+    "stt": 33,
+    "speaker": "B",
+    "start": 348.75,
+    "end": 358.87,
+    "goc": "làm việc cái hiệu quả khác nhau thì mười lăm phần trăm đó sẽ chia thành ba phần khác nhau dựa trên cái năng suất mười lăm đó là việc em hiểu chưa.",
+    "sach": "làm việc cái hiệu quả khác nhau thì mười lăm phần trăm đó sẽ chia thành ba phần khác nhau dựa trên cái năng suất mười lăm đó là việc em hiểu chưa.",
+    "tach_tu": "làm_việc cái hiệu_quả khác nhau thì mười lăm phần_trăm đó sẽ chia thành ba phần khác nhau dựa trên cái năng_suất mười lăm đó là việc em hiểu chưa .",
+    "xa_giao": false
+  },
+  {
+    "stt": 34,
+    "speaker": "B",
+    "start": 362.1,
+    "end": 376.66,
+    "goc": "dạ em hiểu rồi sếp em cảm thấy chính sách này rất tốt ạ các bạn khác thì như thế nào ha dạ tụi em cũng thấy vậy ạ vậy a.",
+    "sach": "dạ em hiểu rồi sếp em cảm thấy chính sách này rất tốt các bạn khác thì như thế nào ha dạ tụi em cũng thấy vậy vậy a.",
+    "tach_tu": "dạ em hiểu rồi sếp em cảm_thấy chính_sách này rất tốt các bạn khác thì như thế_nào ha dạ tụi em cũng thấy vậy_vậy a .",
+    "xa_giao": false
+  },
+  {
+    "stt": 35,
+    "speaker": "B",
+    "start": 377.31,
+    "end": 383.45,
+    "goc": "ờ trưởng phòng chị thấy chính sách này có thỏa đáng không có cần chỉnh sửa chỗ nào không.",
+    "sach": "trưởng phòng chị thấy chính sách này có thỏa đáng không có cần chỉnh sửa chỗ nào không.",
+    "tach_tu": "trưởng_phòng chị thấy chính_sách này có thỏa_đáng không có cần chỉnh_sửa chỗ nào không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 36,
+    "speaker": "C",
+    "start": 384.25,
+    "end": 395.59,
+    "goc": "dạ em thấy chính sách này được ạ chính sách này tạo động lực cho mọi người cố gắng hơn đó xếp vì ai làm việc càng tốt thì lưu thưởng cho càng nhiều và các nhân viên sẽ cố gắng thi hưu hoàn thành công việc của mình hơn.",
+    "sach": "dạ em thấy chính sách này được chính sách này tạo động lực cho mọi người cố gắng hơn đó xếp vì ai làm việc càng tốt thì lưu thưởng cho càng nhiều và các nhân viên sẽ cố gắng thi hưu hoàn thành công việc của mình hơn.",
+    "tach_tu": "dạ em thấy chính_sách này được chính_sách này tạo động_lực cho mọi người cố_gắng hơn đó xếp vì ai làm_việc càng tốt thì lưu thưởng cho càng nhiều và các nhân_viên sẽ cố_gắng thi hưu hoàn_thành_công_việc của mình hơn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 37,
+    "speaker": "C",
+    "start": 396.11,
+    "end": 399.01,
+    "goc": "đã đạt được hướng cao",
+    "sach": "đã đạt được hướng cao",
+    "tach_tu": "đã đạt được hướng cao",
+    "xa_giao": false
+  },
+  {
+    "stt": 38,
+    "speaker": "B",
+    "start": 399.01,
+    "end": 402.23,
+    "goc": "thư ký em ghi nhận lại và cụ thể hóa nội dung nha.",
+    "sach": "thư ký em ghi nhận lại và cụ thể hóa nội dung.",
+    "tach_tu": "thư_ký em ghi_nhận lại và cụ_thể hóa nội_dung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 39,
+    "speaker": "A",
+    "start": 402.74,
+    "end": 408.46,
+    "goc": "dạ em đã ghi chép lại đầy đủ bắt đầu công bố và áp dụng chính sách từ ngày mai ạ.",
+    "sach": "dạ em đã ghi chép lại đầy đủ bắt đầu công bố và áp dụng chính sách từ ngày mai.",
+    "tach_tu": "dạ em đã ghi_chép lại đầy_đủ bắt_đầu công_bố và áp_dụng chính_sách từ ngày_mai .",
+    "xa_giao": false
+  },
+  {
+    "stt": 40,
+    "speaker": "B",
+    "start": 409.46,
+    "end": 417.1,
+    "goc": "à dạ tốt lắm còn alo bạn chuyên viên google có ở đây không ạ",
+    "sach": "dạ tốt lắm còn alo bạn chuyên viên google có ở đây không",
+    "tach_tu": "dạ tốt lắm còn alo bạn chuyên_viên google có ở đây không",
+    "xa_giao": false
+  },
+  {
+    "stt": 41,
+    "speaker": "H",
+    "start": 417.1,
+    "end": 418.24,
+    "goc": "dạ có sếp.",
+    "sach": "dạ có sếp.",
+    "tach_tu": "dạ có sếp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 42,
+    "speaker": "B",
+    "start": 420.21,
+    "end": 430.37,
+    "goc": "ngoài những vấn đề trong các bản báo cáo gần đây của mình thì nãy giờ bạn cũng đã nghe rồi đúng không thì ngoài những vấn đề trên thì còn cái vấn đề nào mà dẫn đến sự thất bại của dự án của bạn",
+    "sach": "ngoài những vấn đề trong các bản báo cáo gần đây của mình thì nãy giờ bạn cũng đã nghe rồi đúng không thì ngoài những vấn đề trên thì còn cái vấn đề nào mà dẫn đến sự thất bại của dự án của bạn",
+    "tach_tu": "ngoài những vấn_đề trong các bản báo_cáo gần đây của mình thì nãy_giờ bạn cũng đã nghe rồi đúng không thì ngoài những vấn_đề trên thì còn cái vấn_đề nào mà dẫn đến sự thất_bại của dự_án của bạn",
+    "xa_giao": false
+  },
+  {
+    "stt": 43,
+    "speaker": "H",
+    "start": 430.37,
+    "end": 441.77,
+    "goc": "dạ thưa sếp các chiến dịch tiếp thị khá là hiệu quả có rất nhiều bình luận trên blog hoặc chia sẻ trên facebook đa phần phản hồi trong số đó đều rất là hay rất là tích cực.",
+    "sach": "dạ thưa sếp các chiến dịch tiếp thị khá là hiệu quả có rất nhiều bình luận trên blog hoặc chia sẻ trên Facebook đa phần phản hồi trong số đó đều rất là hay rất là tích cực.",
+    "tach_tu": "dạ thưa sếp các chiến_dịch tiếp_thị khá là hiệu_quả có rất nhiều bình_luận trên blog hoặc chia_sẻ trên Facebook đa_phần phản_hồi trong số đó đều rất là hay rất là tích_cực .",
+    "xa_giao": false
+  },
+  {
+    "stt": 44,
+    "speaker": "H",
+    "start": 441.9,
+    "end": 453.86,
+    "goc": "tuy nhiên em nhận thấy một số vấn đề nhỏ là các bài đăng chủ yếu sử dụng hình ảnh sẵn có trên internet em cảm thấy nếu chúng ta có thể dùng ảnh tự chụp độc đáo",
+    "sach": "tuy nhiên em nhận thấy một số vấn đề nhỏ là các bài đăng chủ yếu sử dụng hình ảnh sẵn có trên internet em cảm thấy nếu chúng ta có thể dùng ảnh tự chụp độc đáo",
+    "tach_tu": "tuy_nhiên em nhận thấy một_số vấn_đề nhỏ là các bài đăng chủ_yếu sử_dụng hình_ảnh sẵn có trên internet em cảm_thấy nếu chúng_ta có_thể dùng ảnh tự chụp độc_đáo",
+    "xa_giao": false
+  },
+  {
+    "stt": 45,
+    "speaker": "H",
+    "start": 453.86,
+    "end": 466.24,
+    "goc": "và chuyên nghiệp toàn bộ chiến dịch có thể hiệu quả hơn theo quan điểm của em thì em muốn tiếp thị sản phẩm dịch vụ của chúng ta theo hướng trực quan hóa hơn trực quan hóa hơn.",
+    "sach": "và chuyên nghiệp toàn bộ chiến dịch có thể hiệu quả hơn theo quan điểm của em thì em muốn tiếp thị sản phẩm dịch vụ của chúng ta theo hướng trực quan hóa hơn trực quan hóa hơn.",
+    "tach_tu": "và chuyên_nghiệp toàn_bộ chiến_dịch có_thể hiệu_quả hơn theo quan_điểm của em thì em muốn tiếp_thị sản_phẩm dịch_vụ của chúng_ta theo hướng trực_quan_hóa hơn trực_quan_hóa hơn .",
+    "xa_giao": false
+  },
+  {
+    "stt": 46,
+    "speaker": "H",
+    "start": 466.14,
+    "end": 477.36,
+    "goc": "trước đây em từng tiến hành một số thử nghiệm khác nhau và nhận ra rằng dùng hình ảnh đi đeo tự tạo giúp lượt chấp phích tăng từ mười đến mười lăm phần trăm so với nội dung tạo sẵn nó sẽ.",
+    "sach": "trước đây em từng tiến hành một số thử nghiệm khác nhau và nhận ra rằng dùng hình ảnh đi đeo tự tạo giúp lượt chấp phích tăng từ mười đến mười lăm phần trăm so với nội dung tạo sẵn nó sẽ.",
+    "tach_tu": "trước đây em từng tiến_hành một_số thử_nghiệm khác nhau và nhận ra rằng dùng hình_ảnh đi đeo tự tạo giúp lượt chấp phích tăng từ mười đến mười lăm phần_trăm so với nội_dung tạo sẵn nó sẽ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 47,
+    "speaker": "I",
+    "start": 480.4,
+    "end": 492.28,
+    "goc": "dạ dạ thưa sếp em là nhân viên đã thực hiện bản thiết kế pan đơ vừa rồi trước tiên em xin lỗi vì đã làm ảnh hưởng đến kết quả của toàn bộ dự án em hoàn toàn không biết là bản pan",
+    "sach": "dạ dạ thưa sếp em là nhân viên đã thực hiện bản thiết kế pan đơ vừa rồi trước tiên em xin lỗi vì đã làm ảnh hưởng đến kết quả của toàn bộ dự án em hoàn toàn không biết là bản pan",
+    "tach_tu": "dạ_dạ thưa sếp em là nhân_viên đã thực_hiện bản thiết_kế pan đơ vừa_rồi trước_tiên em xin_lỗi vì đã làm ảnh_hưởng đến kết_quả của toàn_bộ dự_án em hoàn_toàn không biết là bản pan",
+    "xa_giao": false
+  },
+  {
+    "stt": 48,
+    "speaker": "I",
+    "start": 492.28,
+    "end": 502.74,
+    "goc": "đơ đó sẽ là được offline lên dự án mà chỉ nghĩ nó là trình chiếu mẫu cho các nhân viên mới em chỉ biết về nhiệm vụ được giao chứ không biết về toàn bộ công việc nên đã dẫn đến kết quả trên.",
+    "sach": "đơ đó sẽ là được offline lên dự án mà chỉ nghĩ nó là trình chiếu mẫu cho các nhân viên mới em chỉ biết về nhiệm vụ được giao chứ không biết về toàn bộ công việc nên đã dẫn đến kết quả trên.",
+    "tach_tu": "đơ đó sẽ là được offline lên dự_án mà chỉ nghĩ nó là trình_chiếu mẫu cho các nhân_viên mới em chỉ biết về nhiệm_vụ được giao chứ không biết về toàn_bộ công_việc nên đã dẫn đến kết_quả trên .",
+    "xa_giao": false
+  },
+  {
+    "stt": 49,
+    "speaker": "G",
+    "start": 503.07,
+    "end": 521.63,
+    "goc": "em xin lỗi em thưa giám đốc em cũng có ý kiến về vấn đề này em lựa chọn marketing là đam mê với nghề nhưng mỗi nhiệm vụ sau khi làm xong đều phải thông qua cấp trên khiến cho nhiều ý tưởng bị hạn chế nhiều khi em không muốn phát huy sáng tạo nữa mà chỉ cần làm theo khuôn mẫu cấp trên là được có chuyện đó thật sao",
+    "sach": "em xin lỗi em thưa giám đốc em cũng có ý kiến về vấn đề này em lựa chọn marketing là đam mê với nghề nhưng mỗi nhiệm vụ sau khi làm xong đều phải thông qua cấp trên khiến cho nhiều ý tưởng bị hạn chế nhiều khi em không muốn phát huy sáng tạo nữa mà chỉ cần làm theo khuôn mẫu cấp trên là được có chuyện đó thật sao",
+    "tach_tu": "em xin_lỗi em thưa giám_đốc em cũng có ý_kiến về vấn_đề này em lựa_chọn marketing là đam_mê với nghề nhưng mỗi nhiệm_vụ sau khi làm xong đều phải thông_qua cấp trên khiến cho nhiều ý_tưởng bị hạn_chế nhiều khi em không muốn phát_huy sáng_tạo nữa mà chỉ cần làm theo khuôn_mẫu cấp trên là được có chuyện đó thật sao",
+    "xa_giao": false
+  },
+  {
+    "stt": 50,
+    "speaker": "B",
+    "start": 521.63,
+    "end": 522.01,
+    "goc": "chứ không.",
+    "sach": "chứ không.",
+    "tach_tu": "chứ không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 51,
+    "speaker": "C",
+    "start": 525.43,
+    "end": 537.69,
+    "goc": "dạ thưa giám đốc em nghĩ là nên có sự giám sát đối với nhân viên hay có sai đâu chứ nếu họ tự quyết định thì mọi việc sẽ không theo trình tự và đi ngược lại với cách thức mình trước đây thì phải làm sao bây giờ.",
+    "sach": "dạ thưa giám đốc em nghĩ là nên có sự giám sát đối với nhân viên hay có sai đâu chứ nếu họ tự quyết định thì mọi việc sẽ không theo trình tự và đi ngược lại với cách thức mình trước đây thì phải làm sao bây giờ.",
+    "tach_tu": "dạ thưa giám_đốc em nghĩ là nên có sự giám_sát đối_với nhân_viên hay có sai đâu chứ nếu họ tự_quyết_định thì mọi việc sẽ không theo trình_tự và đi ngược_lại với cách_thức mình trước đây thì phải làm_sao bây_giờ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 52,
+    "speaker": "B",
+    "start": 539.15,
+    "end": 554.63,
+    "goc": "không chị làm vậy là không có được cũng phải tùy trường hợp mà thực hiện giám sát hay là dân chủ đối với bộ phận marketing của mình thì sự sáng tạo là được đánh giá cao và cần phát huy hơn bao giờ hết chúng ta không thể nào mà lập trình cách làm việc của nhân viên và.",
+    "sach": "không chị làm vậy là không có được cũng phải tùy trường hợp mà thực hiện giám sát hay là dân chủ đối với bộ phận marketing của mình thì sự sáng tạo là được đánh giá cao và cần phát huy hơn bao giờ hết chúng ta không thể nào mà lập trình cách làm việc của nhân viên và.",
+    "tach_tu": "không chị làm vậy là không có được cũng phải tùy trường_hợp mà thực_hiện giám_sát hay là dân_chủ đối_với bộ_phận marketing của mình thì sự sáng_tạo là được đánh_giá cao và cần phát_huy hơn bao_giờ hết chúng_ta không_thể_nào mà lập_trình cách làm_việc của nhân_viên và .",
+    "xa_giao": false
+  },
+  {
+    "stt": 53,
+    "speaker": "B",
+    "start": 554.78,
+    "end": 565.06,
+    "goc": "ép họ đi theo một cái rập khuôn được mà để nên để họ tự chủ trong công việc có như vậy thì nhân viên mới cảm thấy có trách nhiệm hơn và có thể tự phát huy hết những cái",
+    "sach": "ép họ đi theo một cái rập khuôn được mà để nên để họ tự chủ trong công việc có như vậy thì nhân viên mới cảm thấy có trách nhiệm hơn và có thể tự phát huy hết những cái",
+    "tach_tu": "ép họ đi theo một cái rập_khuôn được mà để nên để họ tự_chủ trong công_việc có như_vậy thì nhân_viên mới cảm_thấy có trách_nhiệm hơn và có_thể tự_phát_huy hết những cái",
+    "xa_giao": false
+  },
+  {
+    "stt": 54,
+    "speaker": "B",
+    "start": 565.06,
+    "end": 576.38,
+    "goc": "sáng tạo của mình tại vì chúng ta không thể nào biết được là khi mà để họ được tự chủ trong công việc như vậy thì cái sự sáng tạo của họ còn có thể tốt hơn như thế nào nữa.",
+    "sach": "sáng tạo của mình tại vì chúng ta không thể nào biết được là khi mà để họ được tự chủ trong công việc như vậy thì cái sự sáng tạo của họ còn có thể tốt hơn như thế nào nữa.",
+    "tach_tu": "sáng_tạo của mình tại vì chúng_ta không_thể nào biết được là khi mà để họ được tự_chủ trong công_việc như_vậy thì cái sự sáng_tạo của họ còn có_thể tốt hơn như thế_nào nữa .",
+    "xa_giao": false
+  },
+  {
+    "stt": 55,
+    "speaker": "B",
+    "start": 576.67,
+    "end": 582.09,
+    "goc": "và có cái chiến lược quảng cáo mới lạ thì mới có sự thu hút đến với khách hàng chứ.",
+    "sach": "và có cái chiến lược quảng cáo mới lạ thì mới có sự thu hút đến với khách hàng chứ.",
+    "tach_tu": "và có cái chiến_lược quảng_cáo mới_lạ thì mới có sự thu_hút đến với khách_hàng chứ .",
+    "xa_giao": false
+  },
+  {
+    "stt": 56,
+    "speaker": "C",
+    "start": 583.76,
+    "end": 594.26,
+    "goc": "dạ vâng em hiểu rồi tôi xin lỗi mọi người về cách làm việc của mình khiến mọi người bất mãn vậy thì bây giờ về sau trước khi thực hiện dự án nào đó mình sẽ phổ biến lại toàn bộ từ đầu tới",
+    "sach": "dạ vâng em hiểu rồi tôi xin lỗi mọi người về cách làm việc của mình khiến mọi người bất mãn vậy thì bây giờ về sau trước khi thực hiện dự án nào đó mình sẽ phổ biến lại toàn bộ từ đầu tới",
+    "tach_tu": "dạ vâng em hiểu rồi tôi xin_lỗi mọi người về cách làm_việc của mình khiến mọi người bất_mãn vậy thì bây_giờ về sau trước khi thực_hiện dự_án nào đó mình sẽ phổ_biến lại toàn_bộ từ đầu tới",
+    "xa_giao": false
+  },
+  {
+    "stt": 57,
+    "speaker": "C",
+    "start": 594.26,
+    "end": 605.72,
+    "goc": "đuôi dự án đó và các bạn sẽ biết được cụ thể công việc mình làm là như thế nào và sẽ ảnh hưởng đến việc của ai và việc quan trọng là công việc sẽ ảnh hưởng như thế nào đến công việc chung.",
+    "sach": "đuôi dự án đó và các bạn sẽ biết được cụ thể công việc mình làm là như thế nào và sẽ ảnh hưởng đến việc của ai và việc quan trọng là công việc sẽ ảnh hưởng như thế nào đến công việc chung.",
+    "tach_tu": "đuôi dự_án đó và các bạn sẽ biết được cụ_thể công_việc mình làm là như thế_nào và sẽ ảnh_hưởng đến việc của ai và việc quan_trọng là công_việc sẽ ảnh_hưởng như thế_nào đến công_việc chung .",
+    "xa_giao": false
+  },
+  {
+    "stt": 58,
+    "speaker": "C",
+    "start": 605.71,
+    "end": 618.43,
+    "goc": "tuy nhiên các bạn sẽ được lựa chọn đảm nhận khoản nhậu trong dự án đó là cơ hội để các bạn phát huy tài năng và năng lực trước đây còn bị hạn chế các bạn thấy làm gì có được không ạ.",
+    "sach": "tuy nhiên các bạn sẽ được lựa chọn đảm nhận khoản nhậu trong dự án đó là cơ hội để các bạn phát huy tài năng và năng lực trước đây còn bị hạn chế các bạn thấy làm gì có được không.",
+    "tach_tu": "tuy_nhiên các bạn sẽ được lựa_chọn đảm_nhận khoản nhậu trong dự_án đó là cơ_hội để các bạn phát_huy tài_năng và năng_lực trước đây còn bị hạn_chế các bạn thấy làm gì có được không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 59,
+    "speaker": "C",
+    "start": 618.43,
+    "end": 619.01,
+    "goc": "nhà đậu.",
+    "sach": "nhà đậu.",
+    "tach_tu": "nhà đậu .",
+    "xa_giao": false
+  },
+  {
+    "stt": 60,
+    "speaker": "B",
+    "start": 623.41,
+    "end": 628.99,
+    "goc": "các bạn khác thì sao ha chính sách của trưởng phòng như vậy các bạn có thấy thỏa đáng",
+    "sach": "các bạn khác thì sao ha chính sách của trưởng phòng như vậy các bạn có thấy thỏa đáng",
+    "tach_tu": "các bạn khác thì sao ha chính_sách của trưởng_phòng như_vậy các bạn có thấy thỏa_đáng",
+    "xa_giao": false
+  },
+  {
+    "stt": 61,
+    "speaker": "H",
+    "start": 628.99,
+    "end": 629.11,
+    "goc": "chưa.",
+    "sach": "chưa.",
+    "tach_tu": "chưa .",
+    "xa_giao": false
+  },
+  {
+    "stt": 62,
+    "speaker": "H",
+    "start": 629.11,
+    "end": 630.15,
+    "goc": "quà được sếp ơi",
+    "sach": "quà được sếp ơi",
+    "tach_tu": "quà được sếp ơi",
+    "xa_giao": false
+  },
+  {
+    "stt": 63,
+    "speaker": "B",
+    "start": 630.15,
+    "end": 632.58,
+    "goc": "chè được ạ chè được sếp ạ.",
+    "sach": "chè được chè được sếp.",
+    "tach_tu": "chè được chè được sếp .",
+    "xa_giao": false
+  },
+  {
+    "stt": 64,
+    "speaker": "B",
+    "start": 633.55,
+    "end": 649.09,
+    "goc": "cách này rất là hay hy vọng là mọi người đều cố gắng hết sức tại vì dù mảng nào trong dự án thì đều quan trọng hết và đều có liên kết với nhau nếu như mà bạn đầu làm sai thì sẽ dẫn đến các bạn ở mảng khác.",
+    "sach": "cách này rất là hay hy vọng là mọi người đều cố gắng hết sức tại vì dù mảng nào trong dự án thì đều quan trọng hết và đều có liên kết với nhau nếu như mà bạn đầu làm sai thì sẽ dẫn đến các bạn ở mảng khác.",
+    "tach_tu": "cách này rất là hay hy_vọng là mọi người đều cố_gắng hết_sức tại vì dù mảng nào trong dự_án thì đều quan_trọng hết và đều có liên_kết với nhau nếu_như mà bạn đầu làm sai thì sẽ dẫn đến các bạn ở mảng khác .",
+    "xa_giao": false
+  },
+  {
+    "stt": 65,
+    "speaker": "B",
+    "start": 649.14,
+    "end": 659.64,
+    "goc": "cũng sẽ không có thể hoàn thành tốt được cái phần việc đó bây giờ thì thư ký sẽ thay tôi đề cập tới cái phần nội dung tiếp theo trong buổi họp ngày hôm nay",
+    "sach": "cũng sẽ không có thể hoàn thành tốt được cái phần việc đó bây giờ thì thư ký sẽ thay tôi đề cập tới cái phần nội dung tiếp theo trong buổi họp ngày hôm nay",
+    "tach_tu": "cũng sẽ không có_thể hoàn_thành tốt được_cái phần việc đó bây_giờ thì thư_ký sẽ thay tôi đề_cập tới cái phần nội_dung tiếp_theo trong buổi họp ngày hôm_nay",
+    "xa_giao": false
+  },
+  {
+    "stt": 66,
+    "speaker": "A",
+    "start": 659.64,
+    "end": 672.88,
+    "goc": "dạ thưa các anh chị trong thời điểm dịch bệnh như hiện tại sức khoẻ và kinh tế là sự lo lắng lớn nhất đối với mỗi người do đó tháng này các nhân viên phải nhận lương đầy đủ mặc dù.",
+    "sach": "dạ thưa các anh chị trong thời điểm dịch bệnh như hiện tại sức khoẻ và kinh tế là sự lo lắng lớn nhất đối với mỗi người do đó tháng này các nhân viên phải nhận lương đầy đủ mặc dù.",
+    "tach_tu": "dạ thưa các anh_chị trong thời_điểm dịch_bệnh như hiện_tại sức_khoẻ và kinh_tế là sự lo_lắng lớn nhất đối_với mỗi người do đó tháng này các nhân_viên phải nhận lương đầy_đủ mặc_dù .",
+    "xa_giao": false
+  },
+  {
+    "stt": 67,
+    "speaker": "A",
+    "start": 673.18,
+    "end": 676.96,
+    "goc": "mặc dù không đi làm hoặc đi làm ngày có ngày không.",
+    "sach": "mặc dù không đi làm hoặc đi làm ngày có ngày không.",
+    "tach_tu": "mặc_dù không đi làm hoặc đi làm ngày có ngày không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 68,
+    "speaker": "A",
+    "start": 678.54,
+    "end": 694.2,
+    "goc": "ngoài ra công ty sẽ gửi tặng nhân viên một phần quà nho nhỏ để chống dịch bao gồm mười hộp khẩu trang và năm chai nước rửa tay sát khuẩn đối với các nhân viên có thâm niên làm việc trên mười năm sẽ được hỗ trợ thêm hai triệu đồng ạ.",
+    "sach": "ngoài ra công ty sẽ gửi tặng nhân viên một phần quà nho nhỏ để chống dịch bao gồm mười hộp khẩu trang và năm chai nước rửa tay sát khuẩn đối với các nhân viên có thâm niên làm việc trên mười năm sẽ được hỗ trợ thêm hai triệu đồng.",
+    "tach_tu": "ngoài ra_công_ty sẽ gửi tặng nhân_viên một phần quà nho_nhỏ để chống dịch bao_gồm mười hộp khẩu_trang và năm chai nước rửa tay sát_khuẩn đối_với các nhân_viên có thâm_niên làm_việc trên mười năm sẽ được hỗ_trợ thêm hai triệu đồng .",
+    "xa_giao": false
+  },
+  {
+    "stt": 69,
+    "speaker": "J",
+    "start": 695.46,
+    "end": 700.78,
+    "goc": "trời tui cứ tưởng tháng này không có lương chứ ăn vịt tôm qua ngày như vậy là quá tốt rồi.",
+    "sach": "trời tui cứ tưởng tháng này không có lương chứ ăn vịt tôm qua ngày như vậy là quá tốt rồi.",
+    "tach_tu": "trời tui cứ tưởng tháng này không có lương chứ ăn vịt tôm qua_ngày như_vậy là quá tốt rồi .",
+    "xa_giao": false
+  },
+  {
+    "stt": 70,
+    "speaker": "K",
+    "start": 701.42,
+    "end": 713.2,
+    "goc": "dạ thực sự là quá tốt luôn chứ tôi thấy những công ty khác chỉ trả khoảng năm mươi đến bảy mươi phần trăm lương thôi còn ngoài ra thì có những doanh nghiệp vẫn trả đủ một trăm phần trăm lương nhưng",
+    "sach": "dạ thực sự là quá tốt luôn chứ tôi thấy những công ty khác chỉ trả khoảng năm mươi đến bảy mươi phần trăm lương thôi còn ngoài ra thì có những doanh nghiệp vẫn trả đủ một trăm phần trăm lương nhưng",
+    "tach_tu": "dạ thực_sự là quá tốt luôn chứ tôi thấy những công_ty khác chỉ trả khoảng năm mươi đến bảy_mươi phần_trăm lương thôi còn ngoài_ra thì có những doanh_nghiệp vẫn trả đủ một trăm phần_trăm lương nhưng",
+    "xa_giao": false
+  },
+  {
+    "stt": 71,
+    "speaker": "K",
+    "start": 713.2,
+    "end": 723.6,
+    "goc": "mà họ sẽ chia thành trả thành ba đợt đợt đầu thì sẽ trả khoảng ba mươi lăm phần trăm đợt tiếp theo là sẽ trả ba mươi phần trăm và đợt cuối cùng là sẽ trả ba mươi lăm phần trăm còn lại.",
+    "sach": "mà họ sẽ chia thành trả thành ba đợt đợt đầu thì sẽ trả khoảng ba mươi lăm phần trăm đợt tiếp theo là sẽ trả ba mươi phần trăm và đợt cuối cùng là sẽ trả ba mươi lăm phần trăm còn lại.",
+    "tach_tu": "mà họ sẽ chia thành trả thành ba đợt đợt đầu thì sẽ trả khoảng ba mươi lăm phần_trăm đợt tiếp_theo là sẽ trả ba_mươi phần_trăm và đợt cuối_cùng là sẽ trả ba mươi lăm phần_trăm còn lại .",
+    "xa_giao": false
+  },
+  {
+    "stt": 72,
+    "speaker": "K",
+    "start": 723.6,
+    "end": 733.69,
+    "goc": "à...em thấy những nhân viên trong những doanh nghiệp đó rất mất mảng chứ không được như doanh không như công ty của mình đâu ạ tiền này là quá tốt luôn rồi ạ.",
+    "sach": ".em thấy những nhân viên trong những doanh nghiệp đó rất mất mảng chứ không được như doanh không như công ty của mình đâu tiền này là quá tốt luôn rồi.",
+    "tach_tu": ". em thấy những nhân_viên trong những doanh_nghiệp đó rất mất mảng chứ không được như doanh không như công_ty của mình đâu tiền này là quá tốt luôn rồi .",
+    "xa_giao": false
+  },
+  {
+    "stt": 73,
+    "speaker": "D",
+    "start": 733.69,
+    "end": 734.79,
+    "goc": "n.",
+    "sach": "n.",
+    "tach_tu": "n .",
+    "xa_giao": false
+  },
+  {
+    "stt": 74,
+    "speaker": "D",
+    "start": 734.77,
+    "end": 740.89,
+    "goc": "à vậy còn chuyến du lịch vào hàng năm tổ chức vào cuối tháng sáu thì sao vậy ạ",
+    "sach": "vậy còn chuyến du lịch vào hàng năm tổ chức vào cuối tháng sáu thì sao vậy",
+    "tach_tu": "vậy còn chuyến du_lịch vào hàng năm tổ_chức vào cuối tháng sáu thì sao vậy",
+    "xa_giao": false
+  },
+  {
+    "stt": 75,
+    "speaker": "A",
+    "start": 740.89,
+    "end": 746.47,
+    "goc": "à vấn đề này tôi xin xin nhường ạ cho trưởng phòng nói về vấn đề này ạ.",
+    "sach": "vấn đề này tôi xin xin nhường cho trưởng phòng nói về vấn đề này.",
+    "tach_tu": "vấn_đề này tôi xin xin nhường cho trưởng_phòng nói về vấn_đề này .",
+    "xa_giao": false
+  },
+  {
+    "stt": 76,
+    "speaker": "C",
+    "start": 749.01,
+    "end": 767.05,
+    "goc": "vâng ạ theo dự định thì tới cuối tháng sáu này tổng doanh thu của công ty đạt chỉ tiêu hẹn hòi khi được tham gia một chuyến tu du lịch tới đi nha trang nhưng theo tình hình dịch bệnh thì công ty quyết định sẽ dời lại đến cuối năm đến lúc đó nếu tình hình chuyển biến tốt hơn thì chúng ta sẽ được tham gia một tu du lịch trong khu vực trong khu vực đông nam á.",
+    "sach": "vâng theo dự định thì tới cuối tháng sáu này tổng doanh thu của công ty đạt chỉ tiêu hẹn hòi khi được tham gia một chuyến tu du lịch tới đi nha trang nhưng theo tình hình dịch bệnh thì công ty quyết định sẽ dời lại đến cuối năm đến lúc đó nếu tình hình chuyển biến tốt hơn thì chúng ta sẽ được tham gia một tu du lịch trong khu vực trong khu vực đông nam á.",
+    "tach_tu": "vâng theo dự_định thì tới cuối tháng sáu này tổng_doanh_thu của công_ty đạt chỉ_tiêu hẹn hòi khi được tham_gia một chuyến tu du_lịch tới đi nha trang nhưng theo tình_hình dịch_bệnh thì công_ty quyết_định sẽ dời lại đến cuối năm đến lúc đó nếu tình_hình chuyển_biến tốt hơn thì chúng_ta sẽ được tham_gia một tu du_lịch trong khu_vực trong khu_vực đông nam á .",
+    "xa_giao": false
+  },
+  {
+    "stt": 77,
+    "speaker": "C",
+    "start": 767.14,
+    "end": 774.66,
+    "goc": "chi phí bao gồm có chi phí ăn ở vé máy bay hoặc hoàn toàn miễn phí đặc biệt chúng sẽ được bỏ phiếu theo lựa chọn của khu du lịch tới nước nào đó.",
+    "sach": "chi phí bao gồm có chi phí ăn ở vé máy bay hoặc hoàn toàn miễn phí đặc biệt chúng sẽ được bỏ phiếu theo lựa chọn của khu du lịch tới nước nào đó.",
+    "tach_tu": "chi_phí bao_gồm có chi_phí ăn_ở vé máy_bay hoặc hoàn_toàn miễn_phí đặc_biệt chúng sẽ được bỏ_phiếu theo lựa_chọn của khu du_lịch tới nước nào đó .",
+    "xa_giao": false
+  },
+  {
+    "stt": 78,
+    "speaker": "L",
+    "start": 779.86,
+    "end": 784.18,
+    "goc": "đạo bộ xã bộ phóng",
+    "sach": "đạo bộ xã bộ phóng",
+    "tach_tu": "đạo bộ xã bộ phóng",
+    "xa_giao": false
+  },
+  {
+    "stt": 79,
+    "speaker": "C",
+    "start": 785.14,
+    "end": 803.08,
+    "goc": "và dĩ nhiên là các phần thưởng sẽ đi kèm với các điều kiện của nó điều kiện ở đây là cuối năm và tổng doanh thu của các công ty phải đạt chỉ tiêu được đề ra chỉ tiết được để trong file đính kèm gửi đến kết mê của các bạn điều đó không khó nói như chúng ta cố gắng con rối đến làm việc đúng không.",
+    "sach": "và dĩ nhiên là các phần thưởng sẽ đi kèm với các điều kiện của nó điều kiện ở đây là cuối năm và tổng doanh thu của các công ty phải đạt chỉ tiêu được đề ra chỉ tiết được để trong file đính kèm gửi đến kết mê của các bạn điều đó không khó nói như chúng ta cố gắng con rối đến làm việc đúng không.",
+    "tach_tu": "và dĩ_nhiên là các phần_thưởng sẽ đi kèm với các điều_kiện của nó điều_kiện ở đây là cuối năm và tổng_doanh_thu của các công_ty phải đạt chỉ_tiêu được đề ra chỉ tiết được để trong file đính kèm gửi đến kết mê của các bạn điều đó không khó nói như chúng_ta cố_gắng con_rối đến làm_việc đúng không .",
+    "xa_giao": false
+  },
+  {
+    "stt": 80,
+    "speaker": "A",
+    "start": 805.1,
+    "end": 810.14,
+    "goc": "dạ đúng ạ dạ đúng anh rất quyết",
+    "sach": "dạ đúng dạ đúng anh rất quyết",
+    "tach_tu": "dạ đúng dạ đúng anh rất quyết",
+    "xa_giao": false
+  },
+  {
+    "stt": 81,
+    "speaker": "J",
+    "start": 810.14,
+    "end": 815.82,
+    "goc": "tâm dạ đúng rồi dạ em hiểu rồi dạ",
+    "sach": "tâm dạ đúng rồi dạ em hiểu rồi dạ",
+    "tach_tu": "tâm dạ đúng rồi dạ em hiểu rồi dạ",
+    "xa_giao": false
+  },
+  {
+    "stt": 82,
+    "speaker": "C",
+    "start": 815.82,
+    "end": 821.58,
+    "goc": "em hiểu ạ dạy các bạn hãy giữ vững thái độ tích cực này đến hết suy suốt công việc nha.",
+    "sach": "em hiểu dạy các bạn hãy giữ vững thái độ tích cực này đến hết suy suốt công việc.",
+    "tach_tu": "em hiểu dạy các bạn hãy giữ vững thái_độ tích_cực này đến hết suy suốt công_việc .",
+    "xa_giao": false
+  },
+  {
+    "stt": 83,
+    "speaker": "B",
+    "start": 823.15,
+    "end": 832.09,
+    "goc": "dạ vâng ạ trên em có ý kiến gì không em sao em cười hoài vậy em đoạn tới cái cái này để du lịch đó ạ.",
+    "sach": "dạ vâng trên em có ý kiến gì không em sao em cười hoài vậy em đoạn tới cái cái này để du lịch đó.",
+    "tach_tu": "dạ vâng trên em có ý_kiến gì không em sao em cười hoài_vậy em đoạn tới cái cái này để du_lịch đó .",
+    "xa_giao": false
+  },
+  {
+    "stt": 84,
+    "speaker": "B",
+    "start": 833.9,
+    "end": 844.44,
+    "goc": "rồi vậy cảm ơn các bạn nha buổi họp của mình hôm nay là kết thúc chúc các bạn cuối tuần vui vẻ và ở nhà thôi đừng đi đâu chơi nha tạm biệt mọi người...",
+    "sach": "rồi vậy cảm ơn các bạn buổi họp của mình hôm nay là kết thúc chúc các bạn cuối tuần vui vẻ và ở nhà thôi đừng đi đâu chơi tạm biệt mọi người...",
+    "tach_tu": "rồi vậy cảm_ơn các bạn buổi họp của mình hôm_nay là kết_thúc chúc các bạn cuối tuần vui_vẻ và ở nhà thôi đừng đi đâu chơi tạm_biệt mọi người ...",
+    "xa_giao": false
+  }
+]

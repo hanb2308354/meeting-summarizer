@@ -1,0 +1,8 @@
+{
+  "chat.tools.terminal.autoApprove": {
+    "/^python src/nlp/trich_xuat\\.py data/transcripts/giu_rieng_02\\.json --vet$/": {
+      "approve": true,
+      "matchCommandLine": true
+    }
+  }
+}

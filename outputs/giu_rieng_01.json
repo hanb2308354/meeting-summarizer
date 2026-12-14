@@ -1,0 +1,105 @@
+{
+  "source": "giu_rieng_01.json",
+  "topic": "Cuộc họp bàn về kế hoạch triển khai demo và phân công công việc",
+  "summary": "Cuộc họp bàn về kế hoạch triển khai demo và phân công công việc. Nhóm thống nhất demo chạy trên máy cục bộ, không phụ thuộc máy chủ bên ngoài. Buổi họp kế tiếp vào thứ Sáu ngày 9 tháng 10, lúc 15 giờ 30 tại phòng B.204. Đạt chuẩn bị dữ liệu mẫu trước thứ Tư 12 giờ, Nhiên sửa màn Figma trước thứ Sáu 18 giờ, Đặng Mỹ Duyên rà lại tài liệu tham khảo và định dạng trích dẫn trước thứ Năm 20 giờ, mình gửi báo cáo tiến độ trước thứ Năm 21 giờ. Thư tổng hợp phản hồi dùng thử trước thứ Năm 16 giờ.",
+  "decisions": [
+    {
+      "text": "Mình ghi đây là quyết định của nhóm",
+      "start": 344.5
+    }
+  ],
+  "tasks": [
+    {
+      "task": "Gửi phản hồi dùng thử của tám lượt",
+      "owner": "Thư",
+      "deadline": "trước thứ Năm lúc 16 giờ",
+      "start": 69.5
+    },
+    {
+      "task": "Chuẩn bị dữ liệu mẫu cho API",
+      "owner": "Đạt",
+      "deadline": "trước thứ Tư lúc 12 giờ",
+      "start": 116.1
+    },
+    {
+      "task": "Cập nhật màn Figma theo góp ý",
+      "owner": "Nhiên",
+      "deadline": "trước thứ Sáu lúc 18 giờ",
+      "start": 175.5
+    },
+    {
+      "task": "Rà lại tài liệu tham khảo và định dạng trích dẫn",
+      "owner": "Duyên",
+      "deadline": "trước thứ Năm lúc 20 giờ",
+      "start": 218.3
+    },
+    {
+      "task": "Gửi báo cáo tiến độ",
+      "owner": "Mình",
+      "deadline": "trước thứ Năm lúc 21 giờ",
+      "start": 270.0
+    },
+    {
+      "task": "[Đề xuất] Chạy bản trình diễn cuối trên máy cục bộ",
+      "owner": null,
+      "deadline": null,
+      "start": 344.5
+    },
+    {
+      "task": "Buổi họp kế tiếp vào thứ Sáu ngày 9 tháng 10, lúc 15 giờ 30 tại phòng B.204",
+      "owner": null,
+      "deadline": "thứ sáu",
+      "start": 503.5
+    },
+    {
+      "task": "Kiểm tra trong bản tổng hợp",
+      "owner": "Thư",
+      "deadline": null,
+      "start": 564.3
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "tai_may",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 2,
+    "viec_sao_chep_bo": 1,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [
+      "ten file khong co ngay hop dang YYYY-MM-DD_ten.json; deadline tuong doi se de chua giai"
+    ],
+    "viec_de_xuat": [
+      {
+        "nguoi_thuc_hien": [],
+        "nguoi_giao": "A",
+        "noi_dung": "Chạy bản trình diễn cuối trên máy cục bộ",
+        "deadline_goc": "",
+        "deadline_chuan_hoa": null,
+        "trang_thai_deadline": "khong_co",
+        "trang_thai_giao_viec": "de_xuat",
+        "stt": [
+          35
+        ]
+      }
+    ],
+    "viec_tu_mo_hinh": 6,
+    "viec_tu_de_xuat": 1,
+    "viec_tu_the": 0,
+    "viec_tu_cau": 1,
+    "chan_doan_viec": {
+      "viec_llm_tho": 6,
+      "viec_de_xuat": 1,
+      "viec_bo_sau_kiem": 0,
+      "viec_sua_sau_kiem": 0,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 6,
+      "cach_viec": "toan_van",
+      "tra_loi_tho": [
+        "{\n  \"tasks\": [\n    {\n      \"nguoi_thuc_hien\": [\"Thư\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"Gửi phản hồi dùng thử của tám lượt\",\n      \"deadline_goc\": \"trước thứ Năm lúc 16 giờ\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [7]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Đạt\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"Chuẩn bị dữ liệu mẫu cho API\",\n      \"deadline_goc\": \"trước thứ Tư lúc 12 giờ\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [12]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Nhiên\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"Cập nhật màn Figma theo góp ý\",\n      \"deadline_goc\": \"trước thứ Sáu lúc 18 giờ\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [17]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Duyên\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"Rà lại tài liệu tham khảo và định dạng trích dẫn\",\n      \"deadline_goc\": \"trước thứ Năm lúc 20 giờ\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [22]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Mình\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"Gửi báo cáo tiến độ\",\n      \"deadline_goc\": \"trước thứ Năm lúc 21 giờ\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [28]\n    },\n    {\n   "
+      ]
+    },
+    "bam": "3f021c99446f24f07029d7b561aa6238b3a6ba4b"
+  }
+}

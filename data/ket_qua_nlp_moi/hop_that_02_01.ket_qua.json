@@ -1,0 +1,790 @@
+{
+ "meeting": "2026-08-14_hop_that_02_01.json",
+ "summary": {
+  "cau": [
+   {
+    "text": "Cuộc họp đánh giá bài học hôm đó và các hoạt động của học sinh.",
+    "stt": [
+     2,
+     74,
+     75,
+     78,
+     80,
+     81,
+     82,
+     83,
+     84,
+     90,
+     98,
+     101
+    ]
+   },
+   {
+    "text": "Thiết kế bài dạy hôm đó có thể áp dụng được trong tổ chuyên môn.",
+    "stt": [
+     115,
+     116,
+     117
+    ]
+   },
+   {
+    "text": "Cách thức chuyển đổi từ công học sang nhiệm vụ của giáo viên được đánh giá là khoa học.",
+    "stt": [
+     78
+    ]
+   },
+   {
+    "text": "Công tác chuẩn bị cho bài học được thực hiện chu đáo.",
+    "stt": [
+     78
+    ]
+   },
+   {
+    "text": "Cách quan sát và phát hiện khó khăn của giáo viên đối với học sinh được cho là kịp thời.",
+    "stt": [
+     80,
+     81
+    ]
+   },
+   {
+    "text": "Trong quá trình tổ chức hoạt động, học sinh đã chủ động làm việc theo nhóm và trình bày đại diện.",
+    "stt": [
+     82
+    ]
+   },
+   {
+    "text": "Một số học sinh trong nhóm rất tích cực, ví dụ nhóm vòng ba và nhóm hai.",
+    "stt": [
+     82
+    ]
+   },
+   {
+    "text": "Sự phản biện của học sinh đối với giáo viên mang tính tích cực và được giáo viên hồi âm hiệu quả.",
+    "stt": [
+     83,
+     84
+    ]
+   },
+   {
+    "text": "Các em học sinh có khả năng tiếp thu tốt và rất chăm chỉ, ngoan.",
+    "stt": [
+     12
+    ]
+   },
+   {
+    "text": "Các em có thể dựa vào những bản đầm để giải thích hiện tượng trong bài học.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Một số học sinh có kết quả chậm hơn so với các bạn khác.",
+    "stt": [
+     43
+    ]
+   },
+   {
+    "text": "Các đồng chí góp ý rằng thiết kế bài dạy của nhà hoán cần được chia sẻ để áp dụng trong các bài học tiếp theo.",
+    "stt": [
+     4,
+     24,
+     28
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng sản phẩm của tổ chuyên môn có thể được áp dụng trong các bộ môn khác.",
+    "stt": [
+     90
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bản đầm trong bài giảng.",
+    "stt": [
+     22
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các bước trong bài giảng.",
+    "stt": [
+     10,
+     11
+    ]
+   },
+   {
+    "text": "Các đồng chí đề xuất rằng cần tiếp tục nghiên cứu và áp dụng các hoạt động trong bài giảng.",
+    "stt": [
+     15
+    ]
+   }
+  ]
+ },
+ "tasks": [],
+ "bang_so_lieu": [
+  {
+   "text": "đề thi trung học phổ thông quốc gia",
+   "stt": [
+    6
+   ]
+  },
+  {
+   "text": "đề thi tốt nghiệp những năm trước",
+   "stt": [
+    6
+   ]
+  },
+  {
+   "text": "các bước trong bài giảng",
+   "stt": [
+    10
+   ]
+  },
+  {
+   "text": "các bước các hoạt động mà bài giảng đã đưa ra",
+   "stt": [
+    11
+   ]
+  },
+  {
+   "text": "khả năng tiếp cung thu của các em",
+   "stt": [
+    12
+   ]
+  },
+  {
+   "text": "các em thì rất là chăm chỉ ngoan",
+   "stt": [
+    12
+   ]
+  },
+  {
+   "text": "các hoạt động",
+   "stt": [
+    15
+   ]
+  },
+  {
+   "text": "các em có thể là dựa vào những bản đầm",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "text": "các bản đầm",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "text": "các em có thể là dựa vào những bản đầm và có thể giải thích được tại sao lại có cái hiện tượng tạo nên hành lũ và núi đá trong hang động và lăng vật đấy là cái chúng tôi vẫn còn hơi lăng thăng một chút",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "text": "lớp mười hai a",
+   "stt": [
+    33
+   ]
+  },
+  {
+   "text": "các em ví dụ như là trấn lưu linh hoài quến",
+   "stt": [
+    34
+   ]
+  },
+  {
+   "text": "các học sinh như là hữu thành trấn lạnh hay lê phản",
+   "stt": [
+    38
+   ]
+  },
+  {
+   "text": "các cầu kín",
+   "stt": [
+    38
+   ]
+  },
+  {
+   "text": "hai nhóm khá phân loại",
+   "stt": [
+    40
+   ]
+  },
+  {
+   "text": "các bạn ấy rất là hoành tạng",
+   "stt": [
+    41
+   ]
+  },
+  {
+   "text": "các bạn ấy kết thu phải làm chậm so với những học sinh khác",
+   "stt": [
+    43
+   ]
+  },
+  {
+   "text": "một",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "text": "tổ chuyên môn",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "text": "hôm đó",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "text": "sản phẩm",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "text": "hoàn toàn có thể áp dụng",
+   "stt": [
+    116
+   ]
+  }
+ ],
+ "the": [
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "thống nhất kết luận về bài học hôm đó để xét thuyết nhất đề đứng và dạy hôm đó",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "A",
+   "stt": [
+    2
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "đối với chủ đề tiếp tục này về hoạt động của học sinh là tôi nhận xét chung đó là học sinh sẵn sàng nhận nhiệm vụ",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    74,
+    75
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "cách thức đạt công học chuyển sang nhiệm vụ của giáo viên rất là khoa học",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "",
+   "stt": [
+    78
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "công tác chuẩn bị chu đáo",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    78
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "cách quan sát theo dõi phát hiện những khó khăn của giáo viên đối với học sinh là rất là kịp thời",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    80,
+    81
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "trong quá trình tổ chức tham gia hoạt động do giáo viên điều hành là các em đã chủ động ngồi theo nhóm làm việc theo nhóm tự giác cử những thư ký đại diện nhóm lên trình bày giảng và phát biểu đại diện nhóm",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    82
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "có những đại diện trong nhóm rất là tích cực ví dụ nhóm của vòng ba vài nhóm hai",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    82
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "sự phản biện đối với lại cô giáo và sự phản biện đấy mang tính tích cực và sự hồi âm của cô giáo đã đưa lại kết luận trong bài giảng của cô nó rất là hiệu quả",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    83,
+    84
+   ]
+  },
+  {
+   "loai": "quyet_dinh",
+   "noi_dung": "thiết kế của bài dạy hôm đó sản phẩm của tổ chuyên môn một là hoàn toàn có thể áp dụng",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "A",
+   "stt": [
+    115,
+    116,
+    117
+   ]
+  },
+  {
+   "loai": "ket_luan",
+   "noi_dung": "cái tiết học đấy là cái sự vận dụng cái tiết học của bộ môn mãn thì sẽ có hiệu quả nhân rộng trong các bộ môn khác từ trong cầu chuyên môn một và có thể là lao động sang cầu chuyên môn hai",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "B",
+   "stt": [
+    90
+   ]
+  },
+  {
+   "loai": "ket_luan",
+   "noi_dung": "với cái sự tiếp tục và cái kết quả của bài dạy như vậy thì các đồng chí cho đuổi ý kiến luôn là với bài phim cuốn hãy các đồng chí cho ý kiến là chỉ đơn xét về cái bài bản thôi chưa có kết luận hầu như là đồng chí nhái là với cái thiết kế bài dẫn này với cái hoạt động như thế này thì chúng ta có thể là kết luận là",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    98
+   ]
+  },
+  {
+   "loai": "ket_luan",
+   "noi_dung": "đến kết luận mất xin mời các đồng chí",
+   "trang_thai": "da_thong_nhat",
+   "nguoi_noi": "D",
+   "stt": [
+    101
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "đề thi trung học phổ thông quốc gia",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    6
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "đề thi tốt nghiệp những năm trước",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    6
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các bước trong bài giảng",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    10
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các bước các hoạt động mà bài giảng đã đưa ra",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    11
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "khả năng tiếp cung thu của các em",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "A",
+   "stt": [
+    12
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các em thì rất là chăm chỉ ngoan",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    12
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các hoạt động",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    15
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các em có thể là dựa vào những bản đầm",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các bản đầm",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các em có thể là dựa vào những bản đầm và có thể giải thích được tại sao lại có cái hiện tượng tạo nên hành lũ và núi đá trong hang động và lăng vật đấy là cái chúng tôi vẫn còn hơi lăng thăng một chút",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    22
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "lớp mười hai a",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "D",
+   "stt": [
+    33
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các em ví dụ như là trấn lưu linh hoài quến",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "D",
+   "stt": [
+    34
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các học sinh như là hữu thành trấn lạnh hay lê phản",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "C",
+   "stt": [
+    38
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các cầu kín",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "C",
+   "stt": [
+    38
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "hai nhóm khá phân loại",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "C",
+   "stt": [
+    40
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các bạn ấy rất là hoành tạng",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "C",
+   "stt": [
+    41
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "các bạn ấy kết thu phải làm chậm so với những học sinh khác",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "C",
+   "stt": [
+    43
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "một",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "tổ chuyên môn",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "hôm đó",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "sản phẩm",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "loai": "so_lieu",
+   "noi_dung": "hoàn toàn có thể áp dụng",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    116
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "các đồng chí đã góp ý với lại thiết kế bài dạy của nhà hoán",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    4
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "trong kỳ họp tối nay thì cũng mong các đồng chí là chia sẻ để cho cái sản phẩm của tồn tang",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    24
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "trong những cái bài học tiếp theo chúng ta có thể áp dụng nên cái chia sẻ của tôi",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    28
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "thực ra ngoài thứ hai cũng có ưu điểm là nhiêu cái thành xíu mía đâm vào tạm giữ kinh doanh thi thể khá là thích thế thứ hai cũng xinh đẹp bởi vì nó luôn có sự xét thiếu và có thời điểm",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "C",
+   "stt": [
+    51
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "các đồng chí đã sắp tiếp họp theo chương trình này ma",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "F",
+   "stt": [
+    66
+   ]
+  },
+  {
+   "loai": "y_kien",
+   "noi_dung": "những góp ý của đồng chí là rất là xác thực với lại cái bà dạy hôm đấy thì qua ý kiến của các đồng chí tham gia tự giờ thì",
+   "trang_thai": "de_xuat",
+   "nguoi_noi": "A",
+   "stt": [
+    95
+   ]
+  },
+  {
+   "loai": "van_de_mo",
+   "noi_dung": "không phải một trăm phần trăm các em tiếp tục hết bởi vì ở trong đó vẫn có mỗi một nhóm có ít nhất ba đến bốn bạn và có nhóm là ỷ lại các bạn học sinh những bạn nào chuyên phát biểu thì chuyên lắm tức là các em đã chưa thể nhận sự tương lai hết nguyên nhân là sao nguyên nhân là giống như lúc nãy các đồng chí cũng đã phân tích",
+   "trang_thai": "chua_ket_luan",
+   "nguoi_noi": "B",
+   "stt": [
+    85,
+    86
+   ]
+  }
+ ],
+ "viec_de_xuat": [],
+ "tom_tat_gon": "Cuộc họp đánh giá bài học và thiết kế bài dạy đã thống nhất kết luận về bài học hôm đó để xét thuyết trình. Các ý kiến góp ý về thiết kế bài dạy của nhà hoán đã được trao đổi. Một số đề xuất như chia sẻ sản phẩm của tồn tang, áp dụng chia sẻ của người nói A vào bài học tiếp theo được nêu. Công tác chuẩn bị, cách thức chuyển đổi giữa học sinh và giáo viên được đánh giá là khoa học. Học sinh chủ động trong hoạt động nhóm, có đại diện tích cực. Tuy nhiên, vẫn còn một số nhóm chưa hoàn toàn tham gia. Kết luận cho rằng thiết kế bài dạy có thể áp dụng trong các bộ môn khác.",
+ "chu_de": "Cuộc họp đánh giá bài học và thiết kế bài dạy",
+ "tom_tat_cach": "mo_hinh",
+ "tom_tat_ly_do": [],
+ "tom_tat_ban_nhap": [
+  {
+   "doan": "Cuộc họp đánh giá bài học và thiết kế bài dạy đã thống nhất kết luận về bài học hôm đó để xét thuyết trình. Các ý kiến góp ý về thiết kế bài dạy của nhà hoán đã được trao đổi. Một số đề xuất như chia sẻ sản phẩm của tồn tang, áp dụng chia sẻ của người nói A vào bài học tiếp theo được nêu. Công tác chuẩn bị, cách thức chuyển đổi giữa học sinh và giáo viên được đánh giá là khoa học. Học sinh chủ động trong hoạt động nhóm, có đại diện tích cực. Tuy nhiên, vẫn còn một số nhóm chưa hoàn toàn tham gia. Kết luận cho rằng thiết kế bài dạy có thể áp dụng trong các bộ môn khác.",
+   "loi": []
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+  "source": "giu_rieng_02.json",
+  "topic": "Cuộc họp bàn về quy trình kiểm quầy, báo cáo tồn kho và điều chỉnh lịch ca",
+  "summary": "Cuộc họp thống nhất việc kiểm quầy hai lượt vào đầu và giữa ngày, ưu tiên hỗ trợ khách trước. Ngân đối chiếu tồn kho, lập phiếu chênh lệch. Bách điều chỉnh lịch ca tuần tới sang thứ Năm. Mỹ Linh chỉnh tem giá, Tín cập nhật phiếu nhận hàng. Hiếu làm báo cáo hao hụt vào thứ Sáu. Phiếu nhận hàng sửa xong trước thứ Năm. Mốc hoàn thành là thứ Bảy. Mọi người cập nhật sổ bàn giao cuối ca. Từ nay, chương trình giảm giá trên 20% phải được duyệt trước. Anh nhắc lại phân biệt lỗi nội dung với lỗi sắp bảng.",
+  "decisions": [
+    {
+      "text": "Mọi người nhớ kiểm quầy hai lượt vào đầu và giữa ngày, nhưng mình đừng làm kiểu chỉ nhìn thoáng qua rồi đánh dấu xong, nếu có khách đang cần hỗ trợ thì ưu tiên khách trước, quay lại kiểm sau.",
+      "start": 266.0
+    },
+    {
+      "text": "Từ nay, mọi chương trình giảm sâu trên hai mươi phần trăm phải được anh duyệt trước khi treo bảng",
+      "start": 1102.0
+    },
+    {
+      "text": "Anh muốn bình tĩnh phân biệt lỗi nội dung với lỗi sắp bảng, chứ thay cả quy trình sẽ làm ca nào cũng thêm thao tác",
+      "start": 1164.0
+    }
+  ],
+  "tasks": [
+    {
+      "task": "đối chiếu tồn kho ở khu hàng bán nhanh",
+      "owner": "Ngân",
+      "deadline": null,
+      "start": 84.0
+    },
+    {
+      "task": "xếp lịch ca tuần tới",
+      "owner": "Bách",
+      "deadline": null,
+      "start": 114.0
+    },
+    {
+      "task": "xem cách đặt lại bảng cho thoáng",
+      "owner": "Mỹ Linh",
+      "deadline": null,
+      "start": 167.0
+    },
+    {
+      "task": "Mọi người nhớ kiểm quầy hai lượt vào đầu và giữa ngày, nhưng mình đừng làm kiểu chỉ nhìn thoáng qua rồi đánh dấu xong, nếu có khách đang cần hỗ trợ thì ưu tiên khách trước, quay lại kiểm sau.",
+      "owner": null,
+      "deadline": "hôm qua",
+      "start": 266.0
+    },
+    {
+      "task": "[Đề xuất] Hỗ trợ",
+      "owner": null,
+      "deadline": "hôm qua",
+      "start": 266.0
+    },
+    {
+      "task": "Xem lại phần phiếu nhận hàng",
+      "owner": "Tín",
+      "deadline": null,
+      "start": 494.0
+    },
+    {
+      "task": "Bổ sung chỗ ghi số thùng móp và số món thiếu trước khi ký nhận",
+      "owner": "Tín",
+      "deadline": null,
+      "start": 494.0
+    },
+    {
+      "task": "Lo báo cáo hao hụt theo từng nhóm hàng",
+      "owner": "Hiếu",
+      "deadline": null,
+      "start": 646.0
+    },
+    {
+      "task": "Ghi thêm nguyên nhân nếu phiếu có nói rõ",
+      "owner": "Hiếu",
+      "deadline": null,
+      "start": 646.0
+    },
+    {
+      "task": "Báo cáo hao hụt gửi anh vào thứ Sáu, không cần chờ đủ cả tháng vì mình đang nhìn theo tuần, nếu có nhóm nào chưa ra số thì đánh dấu đang kiểm, sau đó bổ sung",
+      "owner": null,
+      "deadline": "thứ sáu",
+      "start": 684.0
+    },
+    {
+      "task": "Đổi hạn lịch ca tuần tới từ thứ Sáu sang thứ Năm",
+      "owner": "Bách",
+      "deadline": "thứ Sáu",
+      "start": 836.0
+    },
+    {
+      "task": "[Đề xuất] Xem trước để bổ sung ca trống",
+      "owner": null,
+      "deadline": "tuần tới",
+      "start": 836.0
+    },
+    {
+      "task": "Tổng hợp biên lợi nhuận tuần và gửi mọi người trước thứ Năm",
+      "owner": null,
+      "deadline": "thứ Năm",
+      "start": 988.0
+    },
+    {
+      "task": "làm phiếu chênh lệch",
+      "owner": "Ngân",
+      "deadline": null,
+      "start": 1444.0
+    },
+    {
+      "task": "sửa tem giá",
+      "owner": "Mỹ Linh",
+      "deadline": null,
+      "start": 1444.0
+    },
+    {
+      "task": "cập nhật phiếu nhận hàng",
+      "owner": "Tín",
+      "deadline": null,
+      "start": 1444.0
+    },
+    {
+      "task": "làm báo cáo hao hụt",
+      "owner": "Hiếu",
+      "deadline": null,
+      "start": 1444.0
+    },
+    {
+      "task": "Mang phần tổng hợp tuần còn mọi người cứ ghi lại điều gì thật sự vướng trong ca nhất là",
+      "owner": null,
+      "deadline": null,
+      "start": 1490.0
+    }
+  ],
+  "next_meeting": null,
+  "nlp": {
+    "ten": "nlp_moi",
+    "che_do": "tai_may",
+    "phien_ban": "p12",
+    "cau_trung_bo": 0,
+    "cau_sao_chep_bo": 1,
+    "viec_sao_chep_bo": 1,
+    "viec_khong_that_bo": 0,
+    "canh_bao": [
+      "ten file khong co ngay hop dang YYYY-MM-DD_ten.json; deadline tuong doi se de chua giai"
+    ],
+    "viec_de_xuat": [],
+    "viec_tu_mo_hinh": 14,
+    "viec_tu_de_xuat": 0,
+    "viec_tu_the": 1,
+    "viec_tu_cau": 3,
+    "chan_doan_viec": {
+      "viec_llm_tho": 19,
+      "viec_de_xuat": 0,
+      "viec_bo_sau_kiem": 2,
+      "viec_sua_sau_kiem": 8,
+      "thu_lai_cua_so": false,
+      "viec_sau_xac_minh": 19,
+      "cach_viec": "cua_so",
+      "tra_loi_tho": [
+        "{\n  \"tasks\": [\n    {\n      \"nguoi_thuc_hien\": [\"Ngân\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"đối chiếu tồn kho ở khu hàng bán nhanh\",\n      \"deadline_goc\": \"thứ Ba\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [7]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Bách\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"xếp lịch ca tuần tới\",\n      \"deadline_goc\": \"tạm thời gửi lịch ca tuần tới vào thứ Sáu\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [9]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Mỹ Linh\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"xem cách đặt lại bảng cho thoáng\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [13]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Mỹ Linh\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"chỉnh lại tem giá khuyến mại theo cùng một cỡ chữ\",\n      \"deadline_goc\": \"thứ Tư\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [29]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Mỹ Linh\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"sắp lại khoảng cách cho dễ đọc\",\n      \"deadline_goc\": \"thứ Tư\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [28]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Oanh\"],\n      \"ng",
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"Tín\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Xem lại phần phiếu nhận hàng\", \"deadline_goc\": \"trước thứ Năm\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [33]}, {\"nguoi_thuc_hien\": [\"Tín\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Bổ sung chỗ ghi số thùng móp và số món thiếu trước khi ký nhận\", \"deadline_goc\": \"trước thứ Năm\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [33]}, {\"nguoi_thuc_hien\": [\"Hiếu\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Lo báo cáo hao hụt theo từng nhóm hàng\", \"deadline_goc\": \"thứ Sáu\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [45]}, {\"nguoi_thuc_hien\": [\"Hiếu\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Ghi thêm nguyên nhân nếu phiếu có nói rõ\", \"deadline_goc\": \"thứ Sáu\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [45]}, {\"nguoi_thuc_hien\": [\"Hiếu\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Cần cả số món và giá trị ước tính\", \"deadline_goc\": \"thứ Sáu\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [46]}, {\"nguoi_thuc_hien\": [\"Bách\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Đổi hạn lịch ca tuần tới từ thứ Sáu sang thứ Năm\", \"deadline_goc\": \"thứ Sáu\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [58]}]}",
+        "{\"tasks\": [{\"nguoi_thuc_hien\": [\"Bách\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Đổi hạn lịch ca tuần tới từ thứ Sáu sang thứ Năm\", \"deadline_goc\": \"thứ Năm\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [58]}, {\"nguoi_thuc_hien\": [\"Ngân\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Đối chiếu xong rồi xem có cùng một món không\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [54]}, {\"nguoi_thuc_hien\": [\"A\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Tổng hợp biên lợi nhuận tuần và gửi mọi người trước thứ Năm\", \"deadline_goc\": \"thứ Năm\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [70]}, {\"nguoi_thuc_hien\": [\"A\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Đối chiếu hai tuần gần nhất trước\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [72]}, {\"nguoi_thuc_hien\": [\"Tín\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Xem lại bản cũ\", \"deadline_goc\": \"\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [78]}, {\"nguoi_thuc_hien\": [\"A\"], \"nguoi_giao\": \"A\", \"noi_dung\": \"Kiểm tra lại cách ghi sổ bàn giao cuối ca\", \"deadline_goc\": \"thứ Bảy\", \"trang_thai_giao_viec\": \"da_giao\", \"stt\": [74]}]}",
+        "{\n  \"tasks\": [\n    {\n      \"nguoi_thuc_hien\": [\"Ngân\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"làm phiếu chênh lệch\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [106]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Bách\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"gửi lịch ca tuần tới\",\n      \"deadline_goc\": \"thứ Năm\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [106]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Mỹ Linh\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"sửa tem giá\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [106]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Tín\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"cập nhật phiếu nhận hàng\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [106]\n    },\n    {\n      \"nguoi_thuc_hien\": [\"Hiếu\"],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"làm báo cáo hao hụt\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"da_giao\",\n      \"stt\": [106]\n    },\n    {\n      \"nguoi_thuc_hien\": [],\n      \"nguoi_giao\": \"A\",\n      \"noi_dung\": \"làm biên lợi nhuận tuần\",\n      \"deadline_goc\": \"\",\n      \"trang_thai_giao_viec\": \"tu_nhan\",\n     "
+      ]
+    },
+    "bam": "015aef145cff22e275358d19bdadf13c11deea4a"
+  }
+}

@@ -1,0 +1,55 @@
+venv/
+__pycache__/
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.ogg
+*.flac
+*.tmp
+.env
+# File ghi âm cuộc họp không đưa lên GitHub
+data/audio/*
+!data/audio/.gitkeep
+
+# Mẫu bộ dữ liệu tải về để đánh giá ASR (src/asr/tai_bo_danh_gia.py): giấy phép không cho phát tán lại
+data/bo_danh_gia/
+
+# Model tự chuyển đổi (src/asr/chuyen_doi_model.py), vài trăm MB tới vài GB
+models/
+
+# Báo cáo đánh giá chứa lời gốc của bộ dữ liệu (giấy phép không cho phát tán lại)
+outputs/danh_gia_asr/
+
+# File kết quả chạy đánh giá và gói chuyển code giữa các máy
+ket_qua_*.txt
+*.bundle
+
+
+# Thông số đo riêng cho từng máy (tốc độ tách người nói...): mỗi máy tự đo
+data/cau_hinh_may/
+
+# Ghi chép nháp khi đo đạc, không đưa lên git
+docs/nhat_ky_asr.md
+
+# File tạm của chương trình (chữ đã nghe để tách lại người nói...)
+data/tam/
+
+# Kết quả phụ của các script đánh giá phần tóm tắt (src/nlp, danh_gia/)
+.pytest_cache/
+danh_gia/tom_tat_ra/
+danh_gia/so_sanh_tat_ca.*
+danh_gia/cau_bi_loai_them.txt
+danh_gia/truy_vet.csv
+src/nlp/tom_tat_moi.py
+src/nlp/tom_tat_cu.py
+
+.env
+.env.*
+!.env.example
+node_modules/
+venv/
+.venv/
+__pycache__/
+dist/
+build/
